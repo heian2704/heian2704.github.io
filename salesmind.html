@@ -6,6 +6,7 @@
   <title>SalesMind AI: From landing page to booked call | Hein Thant</title>
   <meta name="description" content="How Hein Thant designed and shipped the SalesMind AI website, tested booking flows in PostHog and improved search and AI discovery.">
   <link rel="stylesheet" href="portfolio.css">
+  <script type="module" src="studio.js"></script>
   <link rel="icon" href="avatar.svg">
 </head>
 <body>
@@ -46,6 +47,10 @@
       <b>Pricing viewed</b><span>→</span><b>Booking opened</b><span>→</span><b>Time selected</b><span>→</span><b>Call booked</b>
     </div>
     <p>I excluded staff traffic and fixed the order of identification and confirmation events so a single booking journey stayed connected. That meant the team could compare the share of visitors who completed a booking for each design.</p>
+    <h3>Why I separated intent from completion</h3>
+    <p>A prominent call to action might attract more curious visitors without producing more calls. I needed to distinguish someone opening the calendar from someone picking a time, and both from a confirmed meeting. A single conversion event would hide where the experience broke down.</p>
+    <div class="prototype" data-demo="funnel"></div>
+    <p>I also separated how people reached the form. Opening a booking overlay from a button and encountering a calendar embedded in the page are different actions. Recording the trigger made it possible to compare similar journeys instead of treating every appearance of the calendar as a decision to book.</p>
     <img src="pricing.webp" loading="lazy" width="2160" height="1575" alt="SalesMind AI pricing comparison: Done With You, Done For You and White Label">
     <h3>What should the form ask first?</h3>
     <p>I built three intake variants and simplified the opening step to ask for email first. That decision reduced the amount someone had to enter before moving forward. I tracked form starts separately from completed appointments to see whether the simpler start carried through.</p>
@@ -60,6 +65,9 @@
     </div>
     <h3>Setting up Autopilot</h3>
     <p>I set up scheduled refreshes for booking and blog experiment dashboards using the team’s Autopilot scheduler. I connected the reporting workflow to PostHog and GoHighLevel, checked for missing booking data and removed a duplicate refresh job. That gave the team a repeatable way to review results without rebuilding the report each time.</p>
+    <h3>Where I kept a human decision</h3>
+    <p>Automation can refresh a dashboard, but a fresh timestamp doesn’t guarantee a fair comparison. I checked whether both designs were receiving traffic, whether an exposure preceded a booking and whether the booking reached the CRM. If those records disagreed, I treated it as a tracking question before drawing a design conclusion.</p>
+    <p>That distinction also shaped how I worked with AI. An agent could find every use of the booking component or draft the code for a new state. I still needed to read the message as a customer, test a slow response and decide whether the interface promised more than the system knew.</p>
     <h2>04 / Make the promise tangible</h2>
     <p>“AI sales agent” can mean anything from a writing assistant to a service that runs an entire campaign. I redesigned the homepage around a concrete example: an inbox conversation that shows an agent responding to a prospect.</p>
     <p>I worked on the chat animation, call to action and supporting copy. I also reviewed the same sections in light and dark mode, across languages, and on staging before shipping.</p>
@@ -68,6 +76,9 @@
     <p>That gave me a place to check themes, motion and accessibility before putting components into a page. I rebuilt a previous pricing layout with the same system so we could compare it with a new direction.</p>
     <h3>Load the story first</h3>
     <p>I moved the booking interface and analytics library out of the initial page load. The booking code could load on demand or when the browser was idle. In a local mobile comparison, the largest visible element rendered 0.8 seconds sooner. The tradeoff was that visits ending before analytics loaded could go unrecorded.</p>
+    <h3>Design system QA at website scale</h3>
+    <p>A desktop audit of 737 English pages found 405 below a perfect accessibility score. Fixing pages individually would have repeated the same work. I traced failures back to shared components, including a decorative reading indicator exposed to assistive technology and invalid markup around the pricing stars.</p>
+    <p>The pricing issue affected two of the three layouts. The browser and React disagreed about the page structure, so the interface had to render again. Fixing the shared markup removed that difference between variants. I added regression checks so future changes would flag the same issue before release.</p>
     <h2>05 / Make answers easier to find</h2>
     <p>The journey often begins before someone lands on the site. I worked on how search engines and AI assistants find and interpret SalesMind’s content.</p>
     <h3>SEO · Search engine optimization</h3>
