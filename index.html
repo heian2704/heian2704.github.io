@@ -2,13 +2,111 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" href="hein.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
-    <script type="module" crossorigin src="/assets/index-CQ7i8V_P.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-MCUhpigD.css">
+    <title>Hein Thant — Full-stack Developer in Thailand</title>
+    <meta name="description" content="Selected web and mobile projects by Hein Thant, a full-stack developer based in Thailand.">
+    <link rel="stylesheet" href="portfolio.css">
   </head>
   <body>
-    <div id="root"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    </svg>
+    <header id="top">
+      <a class="brand" href="#top" aria-label="Hein Thant home">HT<span>.</span></a>
+      <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+      <a class="github" href="https://github.com/heian2704">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.12-3.08 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.82 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.06.79 2.15v3.19c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7"/></svg>
+        GitHub <svg><use href="#arrow"/></svg>
+      </a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="role">Full-stack developer</div>
+          <h1>Hein Thant<span>.</span></h1>
+          <p>I build web and mobile apps that simplify everyday tasks, from tracking commissions to getting roadside help.</p>
+          <div class="actions">
+            <a class="button" href="#work">View my work <svg style="transform:rotate(135deg)"><use href="#arrow"/></svg></a>
+            <a class="button secondary" href="#contact"><svg><use href="#mail"/></svg> Get in touch</a>
+          </div>
+        </div>
+        <div class="art">
+          <div class="portrait">
+            <img src="hein.png" alt="Hein Thant" width="460" height="460">
+            <b aria-hidden="true">&lt;/&gt;</b>
+            <svg class="spark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 0v64M0 32h64M9 9l46 46M9 55 55 9"/></svg>
+          </div>
+          <div class="location"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg> Thailand <span>/</span> <time>UTC+7</time></div>
+        </div>
+      </section>
+      <section id="work">
+        <div class="heading">
+          <h2>Selected work<span>.</span></h2>
+          <a href="https://github.com/heian2704?tab=repositories">All repositories <svg><use href="#arrow"/></svg></a>
+        </div>
+        <div class="projects">
+          <a href="https://github.com/heian2704/pak-bung-commission">
+            <div class="cover mint" aria-hidden="true">
+              <div class="phone">
+                <small>9:41　 ▬　　　 ▮▮</small>
+                <strong>Commission</strong>
+                <div class="balance">This month<strong>฿12,480</strong>
+                  <svg viewBox="0 0 160 48"><path d="M0 47 15 31 27 35 42 20 60 27 78 14 91 21 101 16 119 22 140 6 150 9 160 1"/></svg>
+                </div>
+                <strong>Daily sales</strong>
+              </div>
+            </div>
+            <h3>Pak Bung <svg><use href="#arrow"/></svg></h3>
+            <p>Log daily sales, track commissions in Thai baht and export monthly records to CSV.</p>
+            <small>JavaScript · PWA · CSS</small>
+          </a>
+          <a href="https://github.com/heian2704/tda-hr-system-sp2">
+            <div class="cover lilac" aria-hidden="true">
+              <div class="dashboard">
+                <aside>◈ TDA<br><br>Overview<br>Employees<br><b>Applications</b>Settings</aside>
+                <div><strong>Applications</strong>
+                  <div class="stats">Applicants <b>248</b></div> <div class="stats">Interviews <b>36</b></div>
+                  <div class="chart"></div>
+                </div>
+              </div>
+            </div>
+            <h3>TDA HR System <svg><use href="#arrow"/></svg></h3>
+            <p>Review applications in a list or switch to a map to see where candidates are based.</p>
+            <small>React · TypeScript · Google Maps</small>
+          </a>
+          <a href="https://github.com/heian2704/Tow-Service">
+            <div class="cover blue" aria-hidden="true">
+              <svg viewBox="0 0 360 240">
+                <path stroke="#fff" opacity=".8" stroke-width="10" d="M-20 100 400 0M40 250 0 0M290 280 240-10M180 300 120-30M-20 210 400 110M320 260 40-20M-20 60 320 280"/>
+                <path stroke="#2359e5" stroke-width="5" d="M-10 214 159 168 148 110 233 89"/>
+                <path fill="#172035" stroke="none" d="M233 94Q207 68 207 55a26 26 0 1 1 52 0Q259 68 233 94"/>
+                <circle cx="233" cy="55" r="10" fill="white" stroke="none"/>
+              </svg>
+              <div class="dispatch">🚙　 Tow truck en route <b>8 min</b></div>
+            </div>
+            <h3>Tow Service <svg><use href="#arrow"/></svg></h3>
+            <p>Request roadside assistance and follow a service call from dispatch to completion.</p>
+            <small>Next.js · Node.js · MongoDB</small>
+          </a>
+        </div>
+      </section>
+      <section id="about">
+        <h2>About me<span>.</span></h2>
+        <p>I’m Hein, a developer based in Thailand. I like working on both sides of an app, from the database behind a service request to the screen someone uses on the side of the road. I work with React, TypeScript and Node.js on the web, and Swift and Kotlin on mobile.</p>
+      </section>
+      <section id="contact">
+        <h2>Get in touch<span>.</span></h2>
+        <a href="mailto:u6430047@au.edu">u6430047@au.edu <svg><use href="#arrow"/></svg></a>
+      </section>
+    </main>
+    <footer>© Hein Thant <a href="#top">Back to top ↑</a></footer>
+    <script>
+      const clock = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Bangkok', hour:'numeric', minute:'2-digit'});
+      function updateTime() { document.querySelector('time').textContent = clock.format(new Date()); }
+      updateTime();
+      setInterval(updateTime, 10000);
+    </script>
   </body>
 </html>
