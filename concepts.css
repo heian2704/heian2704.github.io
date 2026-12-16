@@ -57,8 +57,18 @@
 .quest-sky{height:59cqw;background:url(screens/campus.png) center / cover;image-rendering:pixelated;color:white;gap:4cqw;border:2px solid #27193e}
 .quest-sky b{background:#30194e;border:1px solid #ffd268;color:#ffdf85;padding:1cqw 4cqw;border-radius:4cqw;font:800 4cqw monospace}
 .quest-sky .pixel-face{outline:1.25cqw solid #241832;box-shadow:inset 0 5cqw #3b253a,0 3cqw #27193e}
-.quest-sky.grade{height:49cqw}
-.quest-sky strong{color:#ffed97;text-shadow:0 3px #241932,0 0 8px #241932;font-size:12cqw}
+.quest .grades-open{background:linear-gradient(#321955 0 18%,#eee5ff 18%)}
+.term-tabs{display:flex;gap:2cqw}
+.term-tabs button{flex:1;background:white;border:1px solid #664b92;border-radius:3cqw;font-size:4.2cqw}
+.term-tabs button[aria-pressed=true]{background:#ffdc71;color:#2b164b;box-shadow:0 2px #301751}
+.grade-list{background:white;padding:0 3cqw;border-radius:4cqw;border:1px solid #382060}
+.course{display:grid;grid-template-columns:1fr 18% 20%;gap:1cqw;align-items:center;min-height:13cqw;font-size:3.9cqw}
+.course+.course{border-top:1px solid #e2d9f6}
+.course span{text-align:right;font-weight:800;color:#572a98}
+.course:first-child{min-height:10cqw;font-weight:800;font-size:3.7cqw}
+.grades-open .app-content{gap:2cqw}
+.grades-open .app-title{font-size:7cqw}
+.quest .slab .skip{min-height:34px}
 .au-quest .concept .device-stage{background:linear-gradient(#20173d55,#20173d55),url(screens/campus.png) center / cover;image-rendering:pixelated}
 .pixel-face{position:relative;width:28cqw;height:25cqw;background:#ffcb92;box-shadow:inset 0 5cqw #3b253a,0 2cqw #27193e;border-radius:8cqw 8cqw 5cqw 5cqw}
 .pixel-face:before{content:"";position:absolute;width:2cqw;height:3.5cqw;background:#241832;top:10cqw;left:7cqw;box-shadow:12cqw 0 #241832}

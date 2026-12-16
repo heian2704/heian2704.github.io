@@ -16,9 +16,9 @@ const flows = {
   quest: {
     brand: 'AU Quest', symbol: '✦',
     steps: [
-      ['My progress', 'Start with one clear next step', 'A new result used to compete with several chapter cards. Now a student can check the latest course first, without opening the rewards store.', 'Check result'],
-      ['Course result', 'Show the grade first', 'The course result is separate from the points it earns. The progress bar shows the change without comparing the student to classmates.', 'Open wardrobe'],
-      ['Wardrobe', 'Preview before spending', 'Select an accessory. Only the gem balance changes when you confirm. The academic record stays visible throughout.', 'Equip item'],
+      ['My progress', 'Choose a chapter', 'Each chapter groups two terms. Choose a year to see the courses, grades and XP together. The avatar and rewards never block access to the academic record.', 'View all grades'],
+      ['My grades', 'Read the whole term', 'Switch chapters and terms to review all 24 course entries. Grades are inferred from the XP shown in the original Figma screens. A progress bar alone does not establish a grade.', 'Open wardrobe'],
+      ['Wardrobe', 'Preview before spending', 'Select an accessory. Only the gem balance changes when you confirm. XP stays separate from the cost of an item.', 'Equip item'],
       ['My profile', 'Protect earned progress', 'The selected item, remaining gems and unchanged XP are visible together. Students can check that their purchase did not cost academic progress.', 'Restart quest']
     ]
   },
@@ -51,6 +51,30 @@ const stepper = (n, max) => `<div class="stepper">
 const row = (label, value) => `<div class="line"><span>${label}</span><b>${value}</b></div>`;
 const choice = (id, label, selected) => `<button class="choice" aria-pressed="${id === selected}" data-choice="${id}">${label}</button>`;
 const money = value => `IDR ${value.toLocaleString('en-US')}`;
+// Figma chapter samples. An unfinished course has progress, not a final grade.
+const gradeXP = {'A':45,'A−':40,'B+':35,'B':30,'B−':25,'C+':20,'C':15,'D':10,'F':0,'W':0};
+const chapters = [
+  [
+    ['English 1','Programming','Computer Network','Business System','Maths','Ethics'],
+    ['English 2','Programming 2','Cloud Computing','Database System','Stats','ASEAN Way']
+  ],
+  [
+    ['English 3','Programming 3','Cisco Networking','Business Planning','Software Engineering','Design Thinking'],
+    ['English 4','Operating System','Computer Architecture','Data Structure','Software Engineering','iOS Development']
+  ]
+];
+function record({chapter,term}) {
+  const pending = chapter === 1 && term === 1;
+  const tabs = (type, values, active) => `<div class="term-tabs">${values.map((value,i)=>`<button data-${type}="${i}" aria-pressed="${active===i}">${value}</button>`).join('')}</div>`;
+  const courses = chapters[chapter][term].map((name,i)=>{
+    const grade = !chapter && !term && !i ? 'A−' : 'A';
+    return `<div class="course"><b>${name}</b><span>${pending ? 'Pending' : grade}</span><span>${pending ? '60%' : '+'+gradeXP[grade]}</span></div>`;
+  }).join('');
+  return `${tabs('chapter',['Ch. 1 · 2022','Ch. 2 · 2023'],chapter)}
+    ${tabs('term',['Term 1','Term 2'],term)}
+    <div class="grade-list"><div class="course"><b>Course</b><span>Grade</span><span>${pending ? 'Progress' : 'XP'}</span></div>${courses}</div>
+    <button class="skip" data-skip>Go to profile without spending</button>`;
+}
 const scene = `<div class="mountains" aria-hidden="true">
   <svg viewBox="0 0 320 150" preserveAspectRatio="none">
     <path fill="#9bd5f7" d="M0 110 76 39 168 124 252 30 320 98V150H0Z"/>
@@ -96,15 +120,15 @@ function screen(key, step, state) {
   }
   if (key === 'quest') {
     const hat = option === 'hat';
-    const xp = step ? 290 : 270;
+    const xp = 270;
     const gems = step === 3 && option ? (hat ? 50 : 100) : 200;
     const avatar = `<div class="quest-sky"><span class="pixel-face ${step >= 2 ? option : ''}"><i></i></span><b>LV. 02</b></div>`;
     const stats = `<div class="slab stats">${row(`✦ ${xp} XP`, `◆ ${gems} gems`)}<progress max="300" value="${xp}" aria-label="Level progress"></progress>${300-xp} XP to level 3</div>`;
     return [
-      `${avatar}${stats}<div class="slab"><small>New result · Chapter 2</small><strong>Cloud Computing</strong>Your course grade is ready.</div>`,
-      `<div class="quest-sky grade"><b>Cloud Computing</b><strong>Grade B</strong></div><div class="slab">${row('Previous progress','270 XP')}${row('Course reward','+20 XP')}</div>${stats}<button class="skip" data-skip>Go to profile without spending</button>`,
+      `${avatar}${stats}<div class="items">${choice('year1','Chapter 1 · 2022',`year${state.chapter+1}`)}${choice('year2','Chapter 2 · 2023',`year${state.chapter+1}`)}</div>`,
+      record(state),
       `${avatar}${stats}<div class="items">${choice('glasses','Glasses · 100 gems',option)}${choice('hat','Sun hat · 150 gems',option)}</div>`,
-      `${avatar}${stats}<div class="slab"><small>${option ? 'Equipped' : 'No gems spent'}</small><strong>${!option ? 'Classic look' : hat ? 'Sun hat' : 'Glasses'}</strong>${row('Cloud Computing','Grade B')}</div>`
+      `${avatar}${stats}<div class="slab"><small>${option ? 'Equipped' : 'No gems spent'}</small><strong>${!option ? 'Classic look' : hat ? 'Sun hat' : 'Glasses'}</strong><button class="skip" data-grades>Return to my grades</button></div>`
     ][step];
   }
   if (key === 'tow') {
@@ -166,7 +190,7 @@ export function mountConcept(original) {
   let state;
   let timer;
   function reset() {
-    state = {qty:1, budget:10, option:{quest:'glasses',tow:'main',kelapa:'standard'}[key], retry:false, rating:0};
+    state = {qty:1, budget:10, chapter:0, term:1, option:{quest:'glasses',tow:'main',kelapa:'standard'}[key], retry:false, rating:0};
   }
   const tabs = steps.map(([label],i)=>{
     const tab = document.createElement('button');
@@ -183,6 +207,7 @@ export function mountConcept(original) {
     get('.app-bar span').textContent = `${step+1} / ${steps.length}`;
     get('.app-title').textContent = title;
     get('.app-content').innerHTML = screen(key,step,state);
+    get('.app').classList.toggle('grades-open',key === 'quest' && step === 1);
     const clock = get('[role=timer]');
     if (clock) {
       const end = Date.now() + 180000;
@@ -201,7 +226,7 @@ export function mountConcept(original) {
     get('.position').textContent = `0${step+1} / ${title}`;
     get('h2').textContent = heading;
     get('p').textContent = key === 'quest' && step === 3 && !state.option
-      ? 'The student skipped the wardrobe. Their profile still shows the grade and earned XP, with all 200 gems available for later.'
+      ? 'The student skipped the wardrobe. Their earned XP and all 200 gems remain available. They can return to the same term from the profile.'
       : note;
     tabs.forEach((tab,i)=>tab.setAttribute('aria-current', i === step ? 'step' : 'false'));
   }
@@ -213,6 +238,13 @@ export function mountConcept(original) {
     const button = e.target.closest('button');
     if (!button) return;
     const {change, choice, rate} = button.dataset;
+    if (button.hasAttribute('data-grades')) {
+      render(1);
+      get('[data-chapter][aria-pressed=true]').focus({preventScroll:true});
+      return;
+    }
+    if ('chapter' in button.dataset) state.chapter = Number(button.dataset.chapter);
+    if ('term' in button.dataset) state.term = Number(button.dataset.term);
     if (button.hasAttribute('data-skip')) {
       state.option = '';
       render(3);
@@ -220,7 +252,10 @@ export function mountConcept(original) {
       return;
     }
     if (change) state.qty += Number(change);
-    if (choice && key==='snow') {
+    if (choice === 'year1' || choice === 'year2') {
+      state.chapter = choice === 'year1' ? 0 : 1;
+      state.term = 1;
+    } else if (choice && key==='snow') {
       state.budget = Number(choice);
       state.qty = Math.min(state.qty, state.budget / 2);
     } else if (choice) state.option = choice;

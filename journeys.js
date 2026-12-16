@@ -13,8 +13,8 @@ const journeys = {
   ],
   quest: [
     ['home', 'Student', 'Open a result', 'A student returning after grades are posted can go straight to the completed chapter from notifications.', 'Open Chapter 1', 47, 76],
-    ['normal', 'Progress', 'Trace the points', 'Course names, experience points and completion bars sit together. Switch difficulty to compare how the same chapter looks with different goals.', 'Compare hard mode', 50, 10],
-    ['hard', 'Progress', 'Check the next goal', 'The layout stays the same when the target changes. Now switch to the profile to see how progress connects to the character.', 'View profile', 6, 9],
+    ['normal', 'Chapter 1 · Normal', 'Review both terms in 2022', 'Each course has a progress bar and earned XP. English 1 earned 40 XP, while Cloud Computing earned 45 XP.', 'Open Chapter 2', 50, 9],
+    ['hard', 'Chapter 2 · Hard', 'Review both terms in 2023', 'The first term shows earned XP. The second term shows progress without final grades. Open the profile to see the character and inventory.', 'View profile', 6, 9],
     ['profile', 'Student', 'Separate XP from items', 'The level bar records academic progress. The inventory below holds items students can change without losing experience.', 'Edit avatar', 92, 10],
     ['avatar', 'Wardrobe', 'Pick an accessory', 'The wardrobe shows prices in gems. This sample lets you preview an item without changing the student’s record.', 'Try glasses', 13, 79, ['Try hat', 35, 79]]
   ],
@@ -145,3 +145,14 @@ player.addEventListener('keydown', event => {
 });
 show(0);
 mountConcept(player);
+document.querySelectorAll('[data-original]').forEach(link => {
+  link.onclick = event => {
+    event.preventDefault();
+    const switcher = document.getElementById('walkthrough');
+    switcher.lastElementChild.click();
+    const index = Number(link.dataset.original);
+    show(index);
+    tabs[index].focus({preventScroll:true});
+    switcher.scrollIntoView({block:'start'});
+  };
+});

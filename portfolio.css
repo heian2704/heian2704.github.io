@@ -143,6 +143,9 @@ dt{margin-bottom:7px}
 .verdict{background:var(--accent);border:2px solid;border-radius:24px;padding:clamp(24px,5vw,62px)}
 .verdict p{max-width:790px;color:var(--ink)}
 .story .player[hidden]{display:none}
+.review{border:var(--rule);border-left:8px solid var(--ink);background:white;border-radius:16px;padding:clamp(20px,4vw,44px);margin-bottom:48px}
+.review h2{font-size:clamp(28px,3vw,40px);margin:14px 0}
+.case .review p{max-width:78ch;font-size:clamp(16px,1.4vw,18px);margin-top:12px}
 @media(max-width:800px){
   .brief,.story .chapter:nth-child(n){grid-template-columns:1fr;gap:24px}
   .story .chapter:nth-child(n) figure{order:0;max-width:560px;justify-self:center;padding:6% 5%}

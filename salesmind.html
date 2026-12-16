@@ -156,7 +156,8 @@
     <h3>GEO · Generative engine optimization</h3>
     <p>I built a weekly check that ran 15 buyer questions through Perplexity and OpenAI web search. I compared which brands appeared and looked for details missing from answers about SalesMind. One gap was the meeting guarantee: buyers needed the terms, not just the price. That finding informed the FAQ update.</p>
     <p>I also expanded the site’s AI crawler list from 11 to 19 and added pricing and guide references to <code>llms.txt</code>. To evaluate the changes, I’d rerun the same questions and check whether the answers accurately described the offer and cited the right pages.</p>
-    <h2>What I took away</h2>
+    <h2>Design review / What if confirmation stalls?</h2>
+    <p>Showing dates and times together helps visitors compare openings without losing their place. “Reserving” and “Confirming” explain the wait, but neither tells someone what to do if the connection drops. I’d check for an existing appointment before offering a retry, then show the selected time and timezone again so the visitor can verify the booking.</p>
     <p>I now sketch the waiting, failure and confirmation states alongside the happy path. My next test would compare repeat submission attempts and confirmed appointments on mobile, especially for visitors on slow connections. That would tell me whether clearer feedback also reduced uncertainty.</p>
     <div class="actions"><a class="button" href="https://sales-mind.ai/">Visit SalesMind AI ↗</a><a class="text-link" href="recommendation.html">Read the CEO’s recommendation →</a></div>
     <a class="next" href="snowflake.html"><small>Next project</small>Snowflake Playground →</a>

@@ -20,28 +20,35 @@
     <h1>AU Quest<span>.</span></h1>
     <p>How can a student spend a reward without losing academic progress? I designed two balances: XP for coursework and gems for an avatar.</p>
     <div class="role"><b>VMS D’Code Hackathon winner</b> Lead UX/UI &amp; game systems design · September 2023</div>
-    <div class="story-links"><a class="button" href="#demo">Try the reward loop ↗</a><a href="#process">See the design process ↓</a></div>
+    <div class="story-links"><a class="button" href="#demo" data-screen="1">Explore all grades ↗</a><a href="#process">See the design process ↓</a></div>
     <img class="showcase" src="screens/quest-cover.webp" alt="AU Quest student progress on an illustrated pixel-art campus at dusk" width="1800" height="1120">
     <section class="brief" id="process">
       <div><small>01 / The challenge</small><h2>A grade is a result. What comes next?</h2></div>
       <div><p>During a two-day university hackathon, our team explored a reason to revisit a report card. I organized coursework into chapters and connected each result to the student’s character.</p>
-      <p>The original dashboard had chapter cards, rewards and notifications competing for attention. In this redesign, the newest result gets one clear entry point. A pixel-art campus carries the character across screens, while the gold action button always shows the next step.</p><a class="text-link" href="quest7.webp">View the hackathon screens ↗</a></div>
+      <p>The chapter cards made the experience feel like a game. To make it easier to find a specific grade, the walkthrough pairs each chapter with a year and keeps both terms accessible from the grade screen.</p><a class="text-link" href="quest7.webp">View the hackathon screens ↗</a></div>
+    </section>
+    <section class="review">
+      <small>Design review / Original Figma</small>
+      <h2>Can I find a grade without doing the math?</h2>
+      <p>The chapter view puts both terms together, so it’s easy to scan a year. But two home cards say “Chapter 2”, and the transcript shows XP instead of letter grades. A student looking for English 1 has to know that 40 XP means A−.</p>
+      <p>I’d keep the two-term view, check the chapter labels against the year and show the grade beside XP. The profile also needs to distinguish owned items from items for sale: the same glasses appear in inventory and in the editor with a price.</p>
+      <div class="sources"><a href="#demo" data-original="0">Chapter cards ↗</a><a href="#demo" data-original="1">2022 record ↗</a><a href="#demo" data-original="2">2023 record ↗</a><a href="#demo" data-original="3">Inventory ↗</a></div>
     </section>
     <div class="chapter">
-      <div><small>02 / Result → Progress</small><h2>Show the grade before the game.</h2>
-        <p>A student opens Cloud Computing and sees the grade first. Below it, the interface explains how 270 XP became 290. The bar shows how far the student is from their next level.</p>
-        <p>I chose a personal goal instead of a class ranking. A student with a disappointing result can still see their own next step.</p>
-        <a href="#demo" data-screen="0">Check a course result ↗</a></div>
-      <figure><img src="screens/quest-0.webp" alt="Student dashboard with new result notification" loading="lazy"><img src="screens/quest-1.webp" alt="Grade B with a twenty XP reward" loading="lazy"><figcaption>My progress <span>→</span> Course result</figcaption></figure>
+      <div><small>02 / Chapters → Terms</small><h2>Read the full academic record.</h2>
+        <p>Chapter 1 covers 2022. Chapter 2 covers 2023. Each term contains six courses. Students can switch terms directly to compare course results and earned XP.</p>
+        <p>My original screens showed progress and XP. Here, the grade column uses the original points table: 45 XP corresponds to A and 40 XP to A−. The six courses still at 60% show progress instead of an assumed grade.</p>
+        <a href="#demo" data-screen="1">Browse all four terms ↗</a></div>
+      <figure><img src="screens/quest-0.webp" alt="Chapter choices for 2022 and 2023" loading="lazy"><img src="screens/quest-1.webp" alt="Six course grades and XP in the second term of 2022" loading="lazy"><figcaption>Choose chapter <span>→</span> Term grades</figcaption></figure>
     </div>
     <div class="chapter">
       <div><small>03 / Preview → Equip</small><h2>Spend gems. Keep the XP.</h2>
         <p>Choosing an item previews it on the character. The student can switch between glasses and a hat before committing. The prices sit beside the items.</p>
         <p>After the purchase, the profile puts the new gem balance next to the unchanged XP. Students who only want their result can skip the wardrobe and keep all their gems.</p>
         <a href="#demo" data-screen="2">Try on the hat ↗</a></div>
-      <figure><img src="screens/quest-2.webp" alt="Avatar preview and two gem prices" loading="lazy"><img src="screens/quest-3.webp" alt="Glasses equipped with 290 XP unchanged" loading="lazy"><figcaption>Wardrobe <span>→</span> Profile</figcaption></figure>
+      <figure><img src="screens/quest-2.webp" alt="Avatar preview and two gem prices" loading="lazy"><img src="screens/quest-3.webp" alt="Glasses equipped with 270 XP unchanged" loading="lazy"><figcaption>Wardrobe <span>→</span> Profile</figcaption></figure>
     </div>
-    <section id="demo" class="try"><small>04 / Interactive redesign · 4 screens</small><h2>Choose your reward.</h2><p>Compare the cost of each accessory, then check which balance changed.</p></section>
+    <section id="demo" class="try"><small>04 / Interactive walkthrough · Sample record</small><h2>Explore both chapters.</h2><p>Choose a chapter and term, then open the wardrobe or go straight to the profile.</p></section>
     <div class="player" data-journey="quest"><img src="screens/quest-cover.webp" alt="AU Quest progress and wardrobe"></div>
     <section class="verdict"><small>05 / Team result and next test</small><h2>Winning was the start of the question.</h2>
       <p>Our team won the VMS D’Code Hackathon in September 2023. That recognized the original prototype. To test the redesign, I’d ask students to find a grade, explain the two balances and skip the wardrobe. I’d also ask how the experience feels after a disappointing grade.</p>
