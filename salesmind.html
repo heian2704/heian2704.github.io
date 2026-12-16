@@ -6,6 +6,8 @@
   <title>SalesMind AI: Search, booking and self-service onboarding | Hein Thant</title>
   <meta name="description" content="Hein Thant’s work on SalesMind AI: booking experiments, a 13-screen Storybook onboarding prototype and search discovery across SEO, AEO and GEO.">
   <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="experiments.css">
+  <script type="module" src="experiments.js"></script>
   <script type="module" src="studio.js"></script>
   <link rel="icon" href="mark.svg">
 </head>
@@ -19,6 +21,7 @@
     <small>SalesMind AI · B2B SaaS · Internship to full-time</small>
     <h1>From first search<br>to first campaign<span>.</span></h1>
     <p>Can a buyer understand the offer, book a call and set up a campaign without waiting for someone to walk them through each step? I worked on the public website and prototyped the setup experience inside the product.</p>
+    <div class="study-links"><a href="#booking" class="button">Try the booking tests ↓</a><a href="#tracking">Tracking Control ↓</a><a href="#onboarding">Onboarding ↓</a><a href="#discovery">SEO, AEO &amp; GEO ↓</a></div>
     <dl class="scope">
       <div><dt>My role</dt><dd>UX/UI Design Intern, June to November 2026<br>Website and Application Designer and Developer, full-time from December 2026</dd></div>
       <div><dt>My scope</dt><dd>Booking UX, self-service onboarding, design systems and search discovery</dd></div>
@@ -34,8 +37,72 @@
     <p>I joined as a UX/UI intern and took on much of the website’s day-to-day design and development. I followed the journey from the first sales pitch through pricing and into the calendar. Clicking a button told me someone was interested. A confirmed appointment told me they had actually finished.</p>
     <p>The last step exposed a problem: the interface showed one static message while a sequence of tasks ran. I split the feedback into two states, “Reserving” and “Confirming”, and kept the success message tied to a real appointment confirmation.</p>
     <p>I prepared contact details earlier and moved analytics and CRM notes out of the customer’s wait. The booking still had to succeed before anyone saw “Confirmed”.</p>
-    <h2>02 / Test the path to a call</h2>
-    <p>I used PostHog to compare three pricing designs. In a second round, I split traffic <b>50% / 50%</b> between two versions. I logged which one a visitor actually saw and attached that information to subsequent booking events.</p>
+    <h2 id="booking">02 / What should a booking form ask for?</h2>
+    <p>Asking for a phone number might help someone attend a meeting. It might also stop them from booking at all. I built two rounds of three-way form tests in PostHog to separate those questions.</p>
+    <section class="lab" aria-label="Interactive booking experiments">
+      <div class="settings">
+        <small>Interactive reconstruction</small>
+        <h3>Book a strategy call</h3>
+        <label>Experiment<select id="round"><option value="0">01 / Required fields</option><option value="1">02 / Phone number</option></select></label>
+        <div id="forms" class="options" role="group" aria-label="Form variant"></div>
+        <p id="hypothesis"></p>
+        <label>Calendar design<select id="layout"><option value="multi">C / Multi-day view</option><option value="panel">A / Single day</option><option value="soon">B / Soonest first</option><option value="control">D / Original picker</option></select></label>
+        <p id="rationale"></p>
+        <div class="disclosure">Sample details and times. No data is sent and no meeting is booked.</div>
+      </div>
+      <div class="booking-stage">
+        <div class="booking-window">
+          <div class="product-brand"><i></i> SalesMind</div>
+          <div id="intake">
+            <strong>Choose a time</strong>
+            <div id="fields"></div>
+            <div class="zone">30 min · Bangkok time (UTC+7)</div>
+            <div id="dates"></div>
+            <div id="selection" role="status"></div>
+          </div>
+          <div id="confirmed" hidden><small>Demo confirmation</small><strong>Meeting confirmed ✓</strong><p></p></div>
+          <button id="confirm" disabled>Confirm sample booking</button>
+        </div>
+      </div>
+    </section>
+    <h3>Round one: fewer fields or fewer requirements?</h3>
+    <p>I compared a required full form, work email alone and a full form with only email required. The third version let us distinguish the effort of typing from the impression of seeing a long form. I tracked confirmed meetings as well as form starts.</p>
+    <h3>Round two: would a phone number help attendance?</h3>
+    <p>Email alone became the control. I added a required email-and-phone version and kept the full form for comparison. The main question was whether booked visitors showed up. I also watched booking rate, because better attendance among a much smaller group could still mean fewer conversations.</p>
+    <h3>Four ways to find a time</h3>
+    <p>I implemented a single-day panel, a soonest-first list and a multi-day calendar alongside the original picker. The four-way test assigned visitors evenly and kept their layout consistent across visits. I pinned day labels while scrolling and grouped times in the visitor’s timezone so a late slot wouldn’t appear under the wrong date.</p>
+    <p>In the email-first flow, I brought the email, date and time onto one screen with a single confirmation button. The button became available only when both the email and time were ready.</p>
+    <h2 id="tracking">03 / Keep internal tests out of the results</h2>
+    <p>When teammates opened the booking form to check a release, their clicks could look like customer interest. I connected the website to SalesMind’s internal <b>Tracking Control</b> browser extension so staff could see the same randomized designs as customers without adding test activity to the reports.</p>
+    <section class="tracking-demo" aria-label="Tracking Control demonstration">
+      <div class="popup-preview">
+        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="popup-body">
+          <div class="popup-heading"><div class="product-brand"><i></i> SalesMind</div><small>Tracking Control</small></div>
+          <div class="signal"><i></i><div><strong>Staff signal active</strong>Approved sites exclude this browser from analytics.</div></div>
+          <div><small>Identity</small><p>No SalesMind session detected yet. This browser is already marked as staff. Open the SalesMind app to associate your work email.</p></div>
+          <div><small>Recent detections</small><button id="clear-list">Clear</button><ul id="detections" aria-live="polite"><li>sales-mind.ai <span>Firefox · 2 min ago</span></li><li>sales-mind.ai <span>Firefox · 1 hr ago</span></li></ul></div>
+        </div>
+      </div>
+      <div class="tracking-copy">
+        <small>Extension preview · Sample activity</small>
+        <h3>Same form. Different measurement.</h3>
+        <p>Simulate one form open in each browser. Both see the same design. Only the visitor adds an analytics event.</p>
+        <div class="test-actions"><button id="visit-staff">Open as staff</button><button id="visit-public">Open as visitor</button></div>
+        <div class="counters"><div>Form opens<b id="opens">0</b></div><div>Recorded<b id="recorded">0</b></div><div>Excluded<b id="excluded">0</b></div></div>
+        <p id="test-status" role="status">Try a staff visit first.</p>
+        <button id="reset-test">Reset demo ↺</button>
+      </div>
+    </section>
+    <h3>How the team uses it</h3>
+    <ol class="usage">
+      <li><b>Enable the extension.</b> In the browser profile used for testing, open Tracking Control and look for the green “Staff signal active” indicator. A missing account email doesn’t mean tracking is on.</li>
+      <li><b>Visit an approved site.</b> Open the SalesMind website and check Recent detections for the domain. Signing in to the SalesMind app can add work identity, but a staff session isn’t required for the initial exclusion.</li>
+      <li><b>Test the real flow.</b> Check form validation, time selection and the confirmation state. Clearing recent detections only clears the list. It doesn’t turn off staff exclusion.</li>
+    </ol>
+    <p>On the website, I handled the staff signal in Chrome and Firefox and suppressed GA4, PostHog and Clarity tracking, including experiment exposure events. I verified that the variants still rendered and that staff test sessions emitted no analytics events. This affects reporting only: a real booking still reaches the calendar.</p>
+    <h2>04 / Connect pricing to confirmed calls</h2>
+    <p>I also used PostHog to compare three pricing designs. In a second round, I split traffic <b>50% / 50%</b> between two versions. I logged which one a visitor actually saw and attached that information to subsequent booking events.</p>
     <div class="flow box" aria-label="Measurement flow">
       <b>Pricing viewed</b><span>→</span><b>Booking opened</b><span>→</span><b>Time selected</b><span>→</span><b>Call booked</b>
     </div>
@@ -45,11 +112,7 @@
     <div class="prototype" data-demo="funnel"></div>
     <p>I also separated how people reached the form. Opening a booking overlay from a button and encountering a calendar embedded in the page are different actions. Recording the trigger made it possible to compare similar journeys instead of treating every appearance of the calendar as a decision to book.</p>
     <img src="pricing.webp" loading="lazy" width="2160" height="1575" alt="SalesMind AI pricing comparison: Done With You, Done For You and White Label">
-    <h3>What should the form ask first?</h3>
-    <p>I built three intake variants and simplified the opening step to ask for email first. That decision reduced the amount someone had to enter before moving forward. I tracked form starts separately from completed appointments to see whether the simpler start carried through.</p>
-    <h3>How do you compare times across days?</h3>
-    <p>I implemented four scheduling layouts. For the multi-day view, I pinned day labels above the scrolling list and highlighted working hours. A visitor comparing Tuesday afternoon with Wednesday morning could still see which day each slot belonged to.</p>
-    <h2>03 / Put AI to work between releases</h2>
+    <h2>05 / Put AI to work between releases</h2>
     <p>I used AI for most of my day-to-day work at SalesMind. In OpenCode, I asked agents to trace existing components, explore layout alternatives, draft changes and check edge cases. I chose what to test, reviewed the result in the browser and checked staging before shipping.</p>
     <div class="process">
       <div><b>01</b><strong>Explore</strong>Compare existing flows and turn points of friction into testable questions.</div>
@@ -61,7 +124,7 @@
     <h3>Where I kept a human decision</h3>
     <p>Automation can refresh a dashboard, but a fresh timestamp doesn’t guarantee a fair comparison. I checked whether both designs were receiving traffic, whether an exposure preceded a booking and whether the booking reached the CRM. If those records disagreed, I treated it as a tracking question before drawing a design conclusion.</p>
     <p>That distinction also shaped how I worked with AI. An agent could find every use of the booking component or draft the code for a new state. I still needed to read the message as a customer, test a slow response and decide whether the interface promised more than the system knew.</p>
-    <h2>04 / Make the promise tangible</h2>
+    <h2>06 / Make the promise tangible</h2>
     <p>“AI sales agent” can mean anything from a writing assistant to a service that runs an entire campaign. I redesigned the homepage around a concrete example: an inbox conversation that shows an agent responding to a prospect.</p>
     <p>I worked on the chat animation, call to action and supporting copy. I also reviewed the same sections in light and dark mode, across languages, and on staging before shipping.</p>
     <h3>One component library across the journey</h3>
@@ -72,7 +135,7 @@
     <h3>Design system QA at website scale</h3>
     <p>A desktop audit of 737 English pages found 405 below a perfect accessibility score. Fixing pages individually would have repeated the same work. I traced failures back to shared components, including a decorative reading indicator exposed to assistive technology and invalid markup around the pricing stars.</p>
     <p>The pricing issue affected two of the three layouts. The browser and React disagreed about the page structure, so the interface had to render again. Fixing the shared markup removed that difference between variants. I added regression checks so future changes would flag the same issue before release.</p>
-    <h2>05 / Could setup work without a live walkthrough?</h2>
+    <h2 id="onboarding">07 / Could setup work without a live walkthrough?</h2>
     <p>A sales call helps a buyer decide whether the product fits. An onboarding call serves a different purpose: it helps a new customer get started. I wanted customers to be able to set up their first campaign without having to schedule that second meeting.</p>
     <p>I built a 13-screen interactive prototype in Storybook using the existing product as a reference. I focused on the decisions a specialist would normally explain, especially who to target and how the AI should sound.</p>
     <div class="process" aria-label="Three decisions in the onboarding prototype">
@@ -83,7 +146,7 @@
     <h3>Why I used Storybook</h3>
     <p>A static mockup could show the form, but I wanted the team to try editing a persona, regenerating a message and moving through the wizard. I documented reusable controls, added light and dark themes and ran automated accessibility checks across 130 Storybook examples. I then packaged the screens in the design system so the front-end team could reuse them in the app.</p>
     <p><b>How I’d measure success:</b> Track how many new customers launch a first campaign without a setup call, then check where others ask for help. Fewer meetings would only be a win if customers still finished setup.</p>
-    <h2>06 / Help buyers find an answer before they book</h2>
+    <h2 id="discovery">08 / Help buyers find an answer before they book</h2>
     <p>“Does it work with my CRM?” and “What counts as a qualified meeting?” are different buying questions. The first needs a page a buyer can find. The second needs a precise answer they can trust, even when they first see it in an AI assistant.</p>
     <h3>SEO · Search engine optimization</h3>
     <p>I used Google Search Console queries to see how buyers searched for integrations. I rewrote 144 page titles across 12 integrations and 12 locales, putting the relevant search terms first. I also fixed a repeated brand name that was taking up space in search results.</p>
