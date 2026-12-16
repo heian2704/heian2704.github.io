@@ -63,27 +63,9 @@ const studies = {
       ['Checkout','Keep delivery out of the item price.','One lamp costs IDR 50,000. Switching delivery changes the total from IDR 60,000 to IDR 70,000. The receipt explains the 5% profit pledge separately so it can’t be mistaken for another charge.','Compare totals',3,'Delivery choices and the separate item, shipping and total amounts']
     ]
   },
-  sales: {
-    file:'book',
-    focus:'Measuring the effect of a shorter form',
-    scope:'I worked across interface design, implementation and analytics. I linked the pricing version a visitor saw to booking events, excluded internal testing and used a separate Storybook prototype to explore the next task: setting up a first campaign.',
-    challenge:'Fewer fields might help people book, yet asking for a phone number might improve attendance. Staff testing the same variants could also distort the numbers. The design and the measurement plan had to answer different questions.',
-    paths:[
-      ['Prospect','Decide whether to book a call.','A visitor needs a clear offer, a suitable time and proof that the meeting is booked.',[['Find answers','discovery'],['Compare plans','pricing'],['Choose a time','booking'],['Confirmation','confirmation']]],
-      ['New customer','Launch a first campaign.','Setup starts after the buying decision. I prototyped the choices a specialist would normally walk through on a call.',[['Business','site'],['Identity','connect'],['Audience','audience'],['Launch','launch'],['Support','support']]],
-      ['Internal team','Test the experience and review the evidence.','The team needs to see the same variants as visitors, exclude its own activity and check the reporting before interpreting a result.',[['Try variants','full-flow'],['Exclude staff','tracking'],['Review reports','multica']]]
-    ],
-    title:'Three decisions in the booking flow',
-    example:'The form and calendar experiments asked different questions. I kept form starts, confirmed appointments and attendance separate so a shorter form wouldn’t automatically look like a better one.',
-    details:[
-      ['Intake','Is the phone field worth the effort?','I compared email alone, email with a required phone number and the full form. For the second round, attendance was the primary measure. Booking rate was the guardrail.','Try the forms','booking','Reconstructed full form with email, name and phone'],
-      ['Scheduling','Let visitors compare across days.','Changing dates can make a visitor forget a previous opening. I put days side by side, pinned the labels and kept availability in the visitor’s timezone. The cost is less room per column on small screens.','Compare calendars','full-flow','Multi-day picker with Monday morning selected'],
-      ['Confirmation','A selected slot isn’t an appointment.','I split the wait into reserving and confirming. The success state depends on a confirmed appointment. That same boundary determines which event I use to evaluate the experiment.','Inspect confirmation','confirmation','Sample confirmed appointment with local time']
-    ]
-  }
 };
 const board = document.querySelector('#full-flow');
-const study = studies[board.dataset.journey || 'sales'];
+const study = studies[board.dataset.journey];
 export const paths = study.paths;
 const href = target=>typeof target==='number'?`#screen-${target+1}`:`#${target}`;
 const process = document.createElement('section');
@@ -116,5 +98,3 @@ processLink.href='#design-process';
 processLink.textContent='Design process ↓';
 links.firstElementChild.after(processLink);
 processLink.insertAdjacentHTML('afterend','<a href="#user-flows">User flows ↓</a>');
-const confirmation = document.querySelector('[data-preview="confirmed"]');
-if (confirmation) confirmation.id='confirmation';

@@ -99,7 +99,7 @@ window.addEventListener('pointermove', event => {
   const position = `translate3d(${x}px,${y}px,0)`;
   aura.style.transform = ring.style.transform = position;
   aura.classList.add('tracking');
-  ring.classList.toggle('tracking',!event.target.closest('.device,.lab,.setup-grid,.tracking-demo'));
+  ring.classList.toggle('tracking',!event.target.closest('.device,.capture,.setup-grid,.tracking-demo'));
   ring.classList.toggle('over', !!event.target.closest('a,button'));
   art?.style.setProperty('--dx', x / innerWidth - .5);
   art?.style.setProperty('--dy', y / innerHeight - .5);
