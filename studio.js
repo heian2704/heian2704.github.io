@@ -1,4 +1,5 @@
 if (document.querySelector('.player')) import('./journeys.js');
+if (document.querySelector('.replay')) import('./replay.js');
 
 // Small, self-contained reconstructions. No live customer or experiment data.
 const demos = {

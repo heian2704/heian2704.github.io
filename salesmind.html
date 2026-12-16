@@ -34,13 +34,7 @@
     <h2>01 / Find the moment of doubt</h2>
     <p>I joined as a UX/UI intern and took on much of the website’s day-to-day design and development. I followed the journey from the first sales pitch through pricing and into the calendar. Clicking a button told me someone was interested. A confirmed appointment told me they had actually finished.</p>
     <p>The last step exposed a problem: the interface showed one static message while a sequence of tasks ran. I split the feedback into two states, “Reserving” and “Confirming”, and kept the success message tied to a real appointment confirmation.</p>
-    <div class="comparison box">
-      <div><small>Before · One waiting state</small><span>Booking…</span><p>The same message stayed on screen until the entire request finished.</p></div>
-      <div><small>After · Staged feedback</small><span id="status" aria-live="polite">Reserving…</span><p id="status-copy">The selected slot is being held.</p>
-        <button type="button" id="next">Next state →</button>
-      </div>
-    </div>
-    <p class="note">Interactive reconstruction of the button states. Select “Next state” to step through the flow.</p>
+    <section class="replay" id="replay" aria-label="Booking time comparison"></section>
     <p>I also changed when work happened. I prepared contact details earlier and moved analytics and CRM notes out of the customer’s wait. The booking still had to succeed before anyone saw “Confirmed”. In local tests, submission took about three seconds.</p>
     <h2>02 / Test the path to a call</h2>
     <p>I used PostHog to compare three pricing designs. In a second round, I split traffic <b>50% / 50%</b> between two versions. I logged which one a visitor actually saw and attached that information to subsequent booking events.</p>
@@ -94,19 +88,5 @@
     <a class="next" href="snowflake.html"><small>Next project</small>Snowflake Playground →</a>
   </main>
   <footer><div class="wrap"><a class="email" href="mailto:heinthant2704@gmail.com">heinthant2704@gmail.com ↗</a></div></footer>
-  <script>
-    const stages = [
-      ['Reserving…', 'The selected slot is being held.'],
-      ['Confirming…', 'The calendar is confirming the appointment.'],
-      ['Confirmed ✓', 'The appointment is on the calendar.']
-    ];
-    let stage = 0;
-    document.querySelector('#next').addEventListener('click', event => {
-      stage = (stage + 1) % stages.length;
-      document.querySelector('#status').textContent = stages[stage][0];
-      document.querySelector('#status-copy').textContent = stages[stage][1];
-      event.currentTarget.textContent = stage === stages.length - 1 ? 'Start over ↺' : 'Next state →';
-    });
-  </script>
 </body>
 </html>

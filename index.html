@@ -4,7 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hein Thant | AI UX UI Designer</title>
-  <meta name="description" content="Thailand-based AI UX UI designer who designs, builds and measures digital experiences. Explore SalesMind AI, mobile design and service design case studies.">
+  <meta name="description" content="Bangkok-based AI UX UI Designer. Replay my SalesMind AI booking redesign and try four interactive mobile projects, including a shipped iOS app and a hackathon winner.">
+  <meta property="og:title" content="Hein Thant | AI UX UI Designer in Bangkok">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://heian2704.github.io/">
+  <meta property="og:description" content="From Figma to production. Replay the SalesMind AI booking redesign and try four interactive mobile projects.">
+  <meta property="og:image" content="https://heian2704.github.io/portfolio-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hein Thant, AI UX UI Designer in Bangkok, illustrated wearing headphones.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="icon" href="mark.svg">
   <script type="module" src="studio.js"></script>
@@ -21,10 +30,10 @@
       <div class="aura" aria-hidden="true"></div>
       <section class="hero wrap">
         <div class="intro">
-          <small class="available">Open to work · Thailand</small>
+          <small class="available">Open to work · Bangkok, Thailand</small>
           <h1>Hein Thant<span>.</span></h1>
           <h2>AI UX UI Designer</h2>
-          <p>I design and build interfaces for AI software. At <b>SalesMind AI</b>, I took the booking flow from Figma to production and tested it with PostHog.</p>
+          <p>I design AI software and write the front-end code. At <b>SalesMind&nbsp;AI</b>, I took a booking flow from Figma to production and used PostHog to see where visitors got stuck.</p>
           <div class="actions"><a class="button" href="#work">Explore my work ↓</a><a class="button secondary" href="Hein-Thant-Resume.pdf">View résumé ↗</a></div>
         </div>
         <div class="art">
@@ -39,6 +48,18 @@
       </section>
       <button id="motion" hidden type="button">Pause motion</button>
     </div>
+    <aside class="replay-strip" aria-label="Featured design comparison">
+      <div class="wrap">
+        <div class="timing-icon" aria-hidden="true"><i></i><i></i></div>
+        <div><small>SalesMind AI · Local tests</small><strong>Booking time: 5.6–8.8s <span>→ ~3s</span></strong></div>
+        <a href="salesmind.html#replay" id="try-replay">▶ &nbsp; Replay before &amp; after</a>
+      </div>
+    </aside>
+    <dialog id="replay-dialog" aria-labelledby="replay-title">
+      <form method="dialog"><button aria-label="Close comparison" autofocus>×</button></form>
+      <section class="replay"></section>
+      <a href="salesmind.html" class="text-link">Read the SalesMind AI case study →</a>
+    </dialog>
     <section id="work" class="wrap block">
       <div class="section-title"><h2>Selected work<sup>05</sup></h2><small>Design · Development · Research</small></div>
       <a href="salesmind.html" class="featured">
@@ -48,7 +69,7 @@
         <div class="pitch">
           <small>01 / Featured · B2B SaaS</small>
           <h3>SalesMind AI</h3>
-          <p>Redesigning the journey from comparing plans to confirming a sales call.</p>
+          <p>I took the booking flow from Figma to production, tested pricing variants in PostHog and automated reporting with AI agents.</p>
           <div class="numbers">
             <div><strong>12%</strong>faster mobile LCP</div>
             <div><strong>~3s</strong>booking submission</div>
