@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SalesMind AI: From landing page to booked call — Hein Thant</title>
+  <meta name="description" content="How Hein Thant designed and shipped the SalesMind AI website, tested booking flows in PostHog and improved search and AI discovery.">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="icon" href="hein.png">
+</head>
+<body>
+  <header><nav class="wrap">
+    <a class="brand" href="./"><span aria-hidden="true">✳</span> Hein Thant</a>
+    <a href="./#work">← All work</a>
+  </nav></header>
+  <main class="wrap block case">
+    <small>SalesMind AI · June — December 2026</small>
+    <h1>From landing page<br>to booked call.</h1>
+    <p>SalesMind sells AI sales agents. My job was to help visitors understand what the agents do, compare service options and book a conversation with the team.</p>
+    <img src="home.webp" width="1440" height="735" alt="SalesMind AI homepage: an agent conversation sits beside the strategy call button">
+    <h2>01 / Show the agent at work</h2>
+    <p>“AI sales agent” can mean anything from a writing assistant to a service that runs an entire campaign. I redesigned the homepage around a concrete example: an inbox conversation that shows an agent responding to a prospect.</p>
+    <p>I worked on the chat animation, call to action and supporting copy. I also reviewed the same sections in light and dark mode, across languages, and on staging before shipping.</p>
+    <h2>02 / Design once, test in context</h2>
+    <p>Changing a pricing layout is hard to evaluate if the navigation, backgrounds and buttons change with it. I helped standardize those elements in our shared design system and brought website and onboarding examples together in Storybook.</p>
+    <p>That gave me a place to check themes, motion and accessibility before putting components into a page. I rebuilt a previous pricing layout with the same system so we could compare it with a new direction.</p>
+    <img src="pricing.webp" loading="lazy" width="1440" height="735" alt="SalesMind AI pricing comparison: Done With You, Done For You and White Label">
+    <h2>03 / Follow the booking, not just the click</h2>
+    <p>A pricing page could get more clicks simply by leaving people with more questions. I wanted to know which version visitors saw when they actually finished scheduling a call.</p>
+    <div class="flow box" aria-label="Measurement flow">
+      <b>Pricing variant</b><span>→</span><b>Exposure logged</b><span>→</span><b>Time selected</b><span>→</span><b>Call booked</b>
+    </div>
+    <h3>Pricing and attribution</h3>
+    <p>I implemented three pricing variants, then a second round with a 50/50 A/B split. I recorded exposure in PostHog and carried the pricing variant into booking events. I also excluded staff traffic so internal reviews wouldn’t count as customer behavior.</p>
+    <h3>Intake and scheduling</h3>
+    <p>I tested three intake forms and four time-picker layouts. I simplified the first step to ask for email, kept day labels visible during scrolling and highlighted working hours so visitors could compare times without losing their place.</p>
+    <h3>What changed</h3>
+    <p>The team could trace completed bookings back to the pricing experience. I also corrected the order of identification and booking confirmation so those events stayed tied to one visitor. That made the next design review about completed calls as well as clicks.</p>
+    <h2>04 / Make answers easier to find</h2>
+    <p>The journey often begins before someone lands on the site. I worked on how search engines and AI assistants find and interpret SalesMind’s content.</p>
+    <h3>SEO · Search engine optimization</h3>
+    <p>I used Google Search Console queries to guide integration page titles, removed redirects from the sitemap and aligned structured data with each page’s language.</p>
+    <h3>AEO · Answer engine optimization</h3>
+    <p>What exactly does a meeting guarantee cover? I helped publish the mechanics in the FAQ across 13 locales, giving readers a direct answer in their own language.</p>
+    <h3>GEO · Generative engine optimization</h3>
+    <p>I expanded access for AI crawlers, added a direct pricing reference to <code>llms.txt</code> and tracked questions where AI answers lacked useful information about SalesMind.</p>
+    <h2>What I took away</h2>
+    <p>I started as a UX/UI design intern and ended up owning much of the website’s day-to-day design and development. My biggest lesson was to decide what to measure while sketching a flow. Otherwise, the most important interaction might be the one nobody tracks.</p>
+    <div class="actions"><a class="button yellow" href="https://sales-mind.ai/">Visit SalesMind AI ↗</a><a class="button" href="./#about">Read the CEO’s recommendation →</a></div>
+  </main>
+  <footer><div class="wrap"><a class="email" href="mailto:heinthant2704@gmail.com">heinthant2704@gmail.com ↗</a></div></footer>
+</body>
+</html>
