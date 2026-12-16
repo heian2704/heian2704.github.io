@@ -130,6 +130,14 @@ dt{margin-bottom:7px}
 .case :is(.brief,.verdict,.decision-title) p{font-size:clamp(16px,1.32vw,18px);line-height:1.65;margin-top:16px}
 .brief p:first-child{margin-top:0}
 .design-process{margin:0 0 clamp(54px,7vw,94px)}
+.project-story{max-width:725px;margin:clamp(52px,6vw,86px) auto;scroll-margin-top:32px}
+.project-story small{display:block;letter-spacing:.06em}
+.project-story h2{margin:15px 0 24px;font-size:clamp(33px,3.7vw,50px);line-height:1.09}
+.project-story h3{margin:34px 0 14px;font-size:clamp(23px,2.1vw,29px);letter-spacing:-.035em;line-height:1.23}
+.project-story p{margin-top:18px;font-size:clamp(17px,1.42vw,19px);line-height:1.78;color:#39373c}
+.project-story h2+p{font-size:clamp(19px,1.6vw,22px);line-height:1.62;color:var(--ink)}
+.project-story .text-link{display:inline-block;margin-top:24px;font-size:16px}
+.project-story+.design-process{border-top:var(--rule)}
 .design-evidence{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:6%;padding:clamp(32px,5vw,64px) 0;border-top:var(--rule)}
 .design-evidence h3{margin:14px 0;line-height:1.13}
 .design-evidence p{font-size:17px;line-height:1.65;margin-top:16px}

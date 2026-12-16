@@ -28,6 +28,16 @@
       <div><dt>My tools</dt><dd>Figma, Storybook, OpenCode, PostHog and <a class="text-link" href="#multica">Multica Autopilot ↓</a></dd></div>
     </dl>
     <img src="home.webp" width="2160" height="1104" alt="SalesMind AI homepage: an agent conversation sits beside the strategy call button">
+    <section class="project-story" id="story">
+      <small>My role / From intern to full-time designer and developer</small>
+      <h2>What happens after someone clicks my button?</h2>
+      <p>I joined SalesMind AI as a UX/UI Design Intern in June 2026. As I took on more of the website’s design and development, I got to follow my work much further than the last frame in Figma. I could build a change, see how it behaved on a real phone and check what PostHog recorded when someone used it.</p>
+      <p>Take the strategy call button. I could change the wording, move it higher on the page and count how many people clicked it. But imagine you clicked it, found a time you liked and pressed confirm. The screen is still loading. Do you press again? Is there already a meeting on your calendar?</p>
+      <h3>That moment connected three parts of my job.</h3>
+      <p>As a designer, I needed to explain what was happening. As a developer, I needed to know when the calendar had actually accepted the appointment. And when I looked at the experiment, I needed to know whether we’d counted the click or the confirmed meeting.</p>
+      <p>When I moved into the full-time Website and Application Designer and Developer role in December, I was also thinking about what came after the call. Could a new customer set up a first campaign without waiting for another meeting? That’s the question behind the onboarding prototype further down this page.</p>
+      <a class="text-link" href="#lessons">What I learned from testing my own work ↓</a>
+    </section>
     <section class="design-evidence" aria-label="Experiment measurement plan">
       <div><small>Product analytics / Test design</small>
         <h3>Which design would I keep?</h3>
@@ -258,6 +268,13 @@
     <h3>GEO · Generative engine optimization</h3>
     <p>I built a weekly check that ran 15 buyer questions through Perplexity and OpenAI web search. I compared which brands appeared and looked for details missing from answers about SalesMind. One gap was the meeting guarantee: buyers needed the terms, not just the price. That finding informed the FAQ update.</p>
     <p>I also expanded the site’s AI crawler list from 11 to 19 and added pricing and guide references to <code>llms.txt</code>. To evaluate the changes, I’d rerun the same questions and check whether the answers accurately described the offer and cited the right pages.</p>
+    <section class="project-story" id="lessons">
+      <small>What I learned / Working with live analytics</small>
+      <h2>I was also a visitor on the website.</h2>
+      <p>To check a booking change, I might open the form on a laptop, try the same thing on a phone, switch variants and go through the calendar again. To me, that’s one design check. In an analytics report, those actions can look like several people trying to book.</p>
+      <p>That’s why the Tracking Control integration mattered to my design work. I wanted our team to see the same forms and availability a visitor would see. Sending everyone on staff to a special version of the page would have made it harder to catch a problem in one of the other variants.</p>
+      <p>I took a similar lesson from Sales Label. When the Slack digest stopped arriving, the team needed a way to tell that the reporting job had failed. A quiet day and a missing report can look exactly the same. Now, before I suggest a design change based on a number, I check who contributed to it and whether the report ran.</p>
+    </section>
     <h2>Design review / What if confirmation stalls?</h2>
     <p>Showing dates and times together helps visitors compare openings without losing their place. “Reserving” and “Confirming” explain the wait, but neither tells someone what to do if the connection drops. I’d check for an existing appointment before offering a retry, then show the selected time and timezone again so the visitor can verify the booking.</p>
     <p>I now sketch the waiting, failure and confirmation states alongside the happy path. My next test would compare repeat submission attempts and confirmed appointments on mobile, especially for visitors on slow connections. That would tell me whether clearer feedback also reduced uncertainty.</p>
