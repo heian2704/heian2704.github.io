@@ -28,10 +28,13 @@
       <p>Choose a chapter, check both terms and open your profile. Try an accessory in the wardrobe or go straight back to your grades.</p>
     </section>
     <section class="brief" id="process">
-      <div><small>Design decisions</small><h2>Can I find a grade without doing the math?</h2></div>
-      <div><p>During a two-day hackathon, I organized coursework into chapters. A chapter name makes the year feel like part of a game, but a student looking for a specific grade still needs the year and term. I put both in the navigation.</p>
-      <p>The grade column translates the sample XP using my points table: 45 XP corresponds to A and 40 XP to A−. Six courses show 60% progress without a final result, so I’ve marked those as pending.</p>
-      <p>I separated an accessory preview from the purchase. The profile shows what’s equipped and the wardrobe distinguishes owned items from items that still cost gems.</p></div>
+      <div><small>Game system / Scoring rules</small><h2>One number can’t tell the whole story.</h2>
+        <p>In my scoring model, A earns 45 XP and A− earns 40. But F and W both earn zero. A future connection to university records would need the actual grade, because XP alone can’t distinguish a withdrawal from a failed course.</p>
+      </div>
+      <div><table class="points"><caption>Grade to experience conversion</caption>
+        <thead><tr><th>Grade</th><th>XP</th><th>Grade</th><th>XP</th></tr></thead>
+        <tbody><tr><th>A</th><td>45</td><th>C+</th><td>20</td></tr><tr><th>A−</th><td>40</td><th>C</th><td>15</td></tr><tr><th>B+</th><td>35</td><th>D</th><td>10</td></tr><tr><th>B</th><td>30</td><th>F</th><td>0</td></tr><tr><th>B−</th><td>25</td><th>W</th><td>0</td></tr></tbody>
+      </table><p class="note">The 18 completed sample results use the points table. The profile shows a separate level-progress example.</p></div>
     </section>
     <section class="verdict"><small>Team result and next test</small><h2>Would students come back after a difficult term?</h2>
       <p>Our team won the VMS D’Code Hackathon in September 2023. This walkthrough refines the competition prototype. I’d ask students to find a grade, explain the two balances and skip the wardrobe, then ask how the experience feels after a disappointing result.</p>

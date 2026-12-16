@@ -88,3 +88,25 @@
   .test-actions button{font-size:13px;padding:10px}
   .booking-window{padding:15px}
 }
+.setup{border:2px solid;background:#f0ebff;padding:clamp(14px,3vw,32px);border-radius:22px;margin:40px 0}
+.setup h2{font-size:clamp(32px,4vw,48px);margin:16px 0}
+.setup>p{max-width:720px;font-size:17px}
+.setup-grid{counter-reset:step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.setup-grid h3{grid-column:1/-1;margin:26px 0 4px;border-top:1px solid;padding-top:22px;font-size:26px}
+.setup-grid article{counter-increment:step;display:flex;flex-direction:column;gap:14px;padding:20px;background:#191624;color:white;border-radius:16px;overflow-wrap:anywhere}
+.setup-grid article:before{content:'SalesMind    /    ' counter(step,decimal-leading-zero) ' of 13';font:700 12px monospace;white-space:pre;color:#ffa7ce}
+.setup-grid article strong{color:white;letter-spacing:-.03em;font-size:21px;line-height:1.22}
+.setup-grid article p,.setup-grid label,.setup-line,.setup-grid a{font-size:14px;line-height:1.55;color:#e4deef}
+.setup-grid :is(select,textarea,button),.setup-line{display:block;background:#30293f;color:white;border:1px solid #77698a;border-radius:9px;font-weight:600;padding:11px;width:100%;font-size:14px;line-height:1.45}
+.setup-grid :is(select,textarea){margin-top:5px;font-family:inherit;scroll-margin-top:100px}
+.setup-grid textarea{resize:vertical}
+.setup-grid button{background:#ffb1d3;color:#23102a;font-weight:800;margin-top:auto}
+.setup-grid button:hover{background:white}
+.setup-grid a{text-decoration:underline}
+.setup-grid article:first-of-type,.setup-grid article:nth-of-type(5){grid-column:1/-1}
+@media(min-width:901px){
+  .setup-grid article:first-of-type,.setup-grid article:nth-of-type(5){display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}
+  .setup-grid article:is(:first-of-type,:nth-of-type(5)):before{grid-column:1/-1}
+}
+@media(max-width:900px){.setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.setup-grid{grid-template-columns:minmax(0,1fr)}}

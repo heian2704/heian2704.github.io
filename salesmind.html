@@ -118,7 +118,7 @@
       <li><b>Test the real flow.</b> Check form validation, time selection and the confirmation state. Clearing recent detections only clears the list. It doesn’t turn off staff exclusion.</li>
     </ol>
     <p>On the website, I handled the staff signal in Chrome and Firefox and suppressed GA4, PostHog and Clarity tracking, including experiment exposure events. I verified that the variants still rendered and that staff test sessions emitted no analytics events. This affects reporting only: a real booking still reaches the calendar.</p>
-    <h2>04 / Connect pricing to confirmed calls</h2>
+    <h2 id="pricing">04 / Connect pricing to confirmed calls</h2>
     <p>I also used PostHog to compare three pricing designs. In a second round, I split traffic <b>50% / 50%</b> between two versions. I logged which one a visitor actually saw and attached that information to subsequent booking events.</p>
     <div class="flow box" aria-label="Measurement flow">
       <b>Pricing viewed</b><span>→</span><b>Booking opened</b><span>→</span><b>Time selected</b><span>→</span><b>Call booked</b>
@@ -155,11 +155,72 @@
     <h2 id="onboarding">07 / Could setup work without a live walkthrough?</h2>
     <p>A sales call helps a buyer decide whether the product fits. An onboarding call serves a different purpose: it helps a new customer get started. I wanted customers to be able to set up their first campaign without having to schedule that second meeting.</p>
     <p>I built a 13-screen interactive prototype in Storybook using the existing product as a reference. I focused on the decisions a specialist would normally explain, especially who to target and how the AI should sound.</p>
-    <div class="process" aria-label="Three decisions in the onboarding prototype">
-      <div><b>01 / Audience</b><strong>Who should I contact?</strong>Start with an AI-generated customer profile or build one manually. Review the persona before using it.</div>
-      <div><b>02 / Voice</b><strong>Does this sound like me?</strong>Preview an outreach message, edit the tone or regenerate the example before launch.</div>
-      <div><b>03 / Launch</b><strong>What happens next?</strong>Review outreach settings and see what to expect after launch, with an option to book a support call.</div>
-    </div>
+    <section class="setup" aria-label="Interactive onboarding reconstruction">
+      <small>Storybook prototype / 13 screens</small>
+      <h2>Set up a first campaign.</h2>
+      <p>These compact reconstructions follow the four phases of my prototype. Change the voice, audience or schedule and follow the choices into the recap. All examples are fictional. No account connects, messages go out or calls get booked.</p>
+      <div class="setup-grid">
+        <h3>01 / Business</h3>
+        <article><strong>Where can we learn about you?</strong>
+          <label>Company website<select id="site"><option>northstudio.example</option><option>No website yet</option></select></label>
+          <p id="source-note">Use the site as a starting point for the company profile.</p>
+        </article>
+        <h3>02 / Identity</h3>
+        <article><strong>Who’s sending the message?</strong>
+          <div class="setup-line">Alex Chen<br>North Studio · Founder</div>
+          <button id="connect" aria-pressed="false">Connect sample LinkedIn</button>
+        </article>
+        <article><strong>Where should replies lead?</strong>
+          <label>Meeting preference<select id="meeting"><option>15-minute intro</option><option>30-minute demo</option><option>Reply by email</option></select></label>
+          <p id="meeting-note"></p>
+        </article>
+        <article><strong>Does this sound like you?</strong>
+          <label>Voice<select id="voice"><option>Conversational</option><option>Direct</option></select></label>
+          <label>Sample message<textarea id="message" rows="4"></textarea></label>
+          <button id="regenerate">Regenerate example ↻</button>
+        </article>
+        <article><strong>What are you offering?</strong>
+          <label>Service<select id="offer"><option>Onboarding review</option><option>Product design sprint</option></select></label>
+          <p id="offer-note"></p>
+        </article>
+        <h3>03 / Audience</h3>
+        <article><strong>Who is a good fit?</strong>
+          <label>Ideal customer<select id="audience"><option>Product leads</option><option>Founders</option></select></label>
+          <label>Company size<select id="size"><option>11–50 people</option><option>51–200 people</option></select></label>
+        </article>
+        <article><strong>Who should we exclude?</strong>
+          <label class="setup-line"><input type="checkbox" id="exclude" checked> Existing customers</label>
+          <p id="exclusion"></p>
+        </article>
+        <article><strong>Is this a good match?</strong>
+          <div class="setup-line" id="match"></div>
+          <label>Review decision<select id="fit"><option>Include this profile</option><option>Exclude this profile</option></select></label>
+        </article>
+        <h3>04 / Launch</h3>
+        <article><strong>When should outreach run?</strong>
+          <label>Weekdays · Bangkok time<select id="schedule"><option>09:00 to 17:00</option><option>10:00 to 15:00</option></select></label>
+          <p>Keep messages inside the selected window.</p>
+        </article>
+        <article><strong>Review campaign activity</strong>
+          <p id="activity"></p>
+          <button id="launch">Simulate launch →</button>
+        </article>
+        <article><strong>What happens next?</strong>
+          <div class="setup-line" id="launch-state" role="status">Preview · Awaiting launch</div>
+          <a hidden id="fix-launch" href="#connect">Connect sample account ↑</a>
+          <p>Review matches first. Then check outreach activity and follow up on replies.</p>
+        </article>
+        <article><strong>Your setup recap</strong>
+          <p id="recap" aria-live="polite"></p>
+          <a href="#audience">Edit audience ↑</a>
+        </article>
+        <article><strong>Want a setup call?</strong>
+          <label>Optional support<select id="support"><option>Continue on my own</option><option>Tuesday · 10:30</option><option>Thursday · 14:00</option></select></label>
+          <p id="support-note"></p>
+          <button id="reset-setup">Reset walkthrough ↺</button>
+        </article>
+      </div>
+    </section>
     <h3>Why I used Storybook</h3>
     <p>A static mockup could show the form, but I wanted the team to try editing a persona, regenerating a message and moving through the wizard. I documented reusable controls, added light and dark themes and ran automated accessibility checks across 130 Storybook examples. I then packaged the screens in the design system so the front-end team could reuse them in the app.</p>
     <p><b>How I’d measure success:</b> Track how many new customers launch a first campaign without a setup call, then check where others ask for help. Fewer meetings would only be a win if customers still finished setup.</p>

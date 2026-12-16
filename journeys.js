@@ -1,3 +1,5 @@
+import './case-study.js';
+
 // Each case study renders one sequence. All screens share the same sample session.
 const board = document.querySelector('[data-journey]');
 const key = board.dataset.journey;
@@ -165,6 +167,8 @@ grid.className = 'flow-grid';
 board.append(grid);
 const phones = build().map((_,i)=>{
   const article = document.createElement('article');
+  article.id = `screen-${i+1}`;
+  article.tabIndex = -1;
   article.innerHTML = `<div class="device"><div class="app ${key==='quest' && i===1?'grades-open':''}">
     <div class="app-bar"><b>${brand}</b><span></span></div>
     <div class="app-title"></div><div class="app-content"></div>
@@ -256,7 +260,7 @@ if (key==='quest') {
 }
 render();
 const bookmark = location.hash;
-if (['#demo','#walkthrough','#originals','#grades','#process','#full-flow'].includes(bookmark)) {
+if (['#demo','#walkthrough','#originals','#grades','#process','#full-flow','#design-process'].includes(bookmark) || /^#screen-\d+$/.test(bookmark)) {
   document.fonts.ready.then(()=>{
     if (location.hash===bookmark) (document.querySelector(bookmark)||board).scrollIntoView({behavior:'instant'});
   });

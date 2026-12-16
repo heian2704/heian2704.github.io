@@ -28,10 +28,15 @@
       <p>Set the budget as host, buy paper as a team and price the finished snowflake. Each choice updates the receipt and standings. The screens show a portfolio refinement of the released app.</p>
     </section>
     <section class="brief" id="process">
-      <div><small>Design decisions</small><h2>One clock. Two hosts. A queue of teams.</h2></div>
-      <div><p>At Assumption University, teams bought supplies, made paper snowflakes and sold them back to a student host. The host had to run the clock, serve the queue and update a spreadsheet. I divided the work so one host could manage time while another ran the shop.</p>
-      <p>Paying and collecting paper are separate events. Matching the team number and quantity on both sides of the counter gives the host a way to reconcile a disputed pickup.</p>
-      <p>At sale time, the host needs to inspect the photo without accidentally transferring tokens. I separated the photo, value selection and approval. The team can check the same amount in the final breakdown.</p></div>
+      <div><small>Iteration / Round controls</small><h2>One tap could end the round for everyone.</h2>
+        <p>During development I changed the next-round control from a tap to a swipe to make it harder to trigger accidentally. The tradeoff is that a gesture can be hard to discover.</p>
+      </div>
+      <div class="decision-note">
+        <small>Timekeeper / Decision point</small>
+        <h3>Are all trades settled?</h3>
+        <p>This walkthrough makes the decision explicit. The timekeeper can inspect pending trades and keep the shop open, or lock the scores and show the results.</p>
+        <a class="text-link" href="#screen-9">Try keeping the round open ↗</a>
+      </div>
     </section>
     <section class="verdict"><small>Release and next test</small><h2>Can the shop stay open during a dispute?</h2>
       <p>Our three-person team released the iOS app on the App Store. To evaluate these refinements, I’d give a new host three receipts, introduce a disputed order and time how long it takes to reconcile the trade without stopping the round.</p>

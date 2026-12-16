@@ -28,10 +28,14 @@
       <p>Check the vehicle, choose a pickup and see the job from the operator’s side. Try declining the first offer, then follow the replacement truck through to the service history.</p>
     </section>
     <section class="brief" id="process">
-      <div><small>Design decisions</small><h2>Who’s coming to help?</h2></div>
-      <div><p>Calling multiple hotlines means repeating the same location and problem. Even after a call, the customer might not know whether a truck is on the way. I mapped what each person needs to know at each handoff.</p>
-      <p>Two entrances can share an address. I paired the map with named pickup points and carried the chosen entrance into the operator’s report. Dispatch can reassign a declined job without asking the customer to start over.</p>
-      <p>Once accepted, the driver’s name, truck plate and arrival estimate take priority. The same service ID connects tracking, feedback and history so a customer can identify the right trip later.</p></div>
+      <div><small>Service design / Exception path</small><h2>What if the first truck can’t come?</h2>
+        <p>A driver declining the job is a dispatch problem. Treating it like a failed booking would ask a stranded customer to do the same work twice. I kept the service record and changed who needs to act.</p>
+        <a class="text-link" href="#screen-5">Try declining service #234 ↗</a>
+      </div>
+      <div><table class="points"><caption>Service #234 · Reassignment example</caption>
+        <thead><tr><th>State</th><th>Customer sees</th><th>Next action</th></tr></thead>
+        <tbody><tr><th>Sent</th><td>Searching</td><td>Dispatch offers the job.</td></tr><tr><th>Declined</th><td>Reassigning</td><td>Dispatch finds another truck.</td></tr><tr><th>Accepted</th><td>Nok · TW 508</td><td>Customer checks the plate.</td></tr><tr><th>Complete</th><td>Receipt</td><td>Customer can rate the trip.</td></tr></tbody>
+      </table></div>
     </section>
     <section class="verdict"><small>Proposed usability test</small><h2>Would you call again?</h2>
       <p>I’d ask a participant to request help from an unfamiliar exit and simulate a declined job. Can they tell who is responsible for the next step? I’d also test a dropped connection with dispatch staff to see whether a retry creates a duplicate request.</p>

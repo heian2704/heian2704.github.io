@@ -126,11 +126,60 @@ dt{margin-bottom:7px}
 .story-links .button:hover{color:white}
 .story>.showcase{width:100%;max-width:none;border:2px solid;border-radius:24px;box-shadow:5px 5px}
 .brief{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center;gap:6%;padding-block:clamp(42px,6vw,84px);scroll-margin-top:10px}
-.story :is(.brief,.verdict) h2{margin:16px 0 0;font-size:clamp(32px,3.4vw,48px);line-height:1.09}
-.story :is(.brief,.verdict) p{font-size:clamp(16px,1.32vw,18px);line-height:1.65;margin-top:16px}
+.case :is(.brief,.verdict,.decision-title) h2{margin:16px 0 0;font-size:clamp(32px,3.4vw,48px);line-height:1.09}
+.case :is(.brief,.verdict,.decision-title) p{font-size:clamp(16px,1.32vw,18px);line-height:1.65;margin-top:16px}
 .brief p:first-child{margin-top:0}
+.design-process{margin:0 0 clamp(54px,7vw,94px)}
+.design-process .brief{padding-top:clamp(24px,4vw,54px)}
+.stage-map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;padding:0;margin:16px 0 0;border:2px solid;border-radius:18px;overflow:hidden;box-shadow:4px 4px}
+.stage-map li+li{border-left:1.5px solid}
+.stage-map a{display:flex;flex-direction:column;gap:15px;padding:clamp(12px,1.5vw,20px);background:white;height:100%}
+.stage-map li:nth-child(odd) a{background:var(--accent)}
+.stage-map small{font-size:11px;letter-spacing:.025em}
+.stage-map strong{line-height:1.25;letter-spacing:-.04em;font-size:clamp(16px,1.45vw,20px)}
+.stage-map li a:is(:hover,:focus-visible){background:var(--ink);color:white;outline-offset:-4px}
+.stage-map li a:is(:hover,:focus-visible) strong{color:white}
+.decision-title{margin:clamp(56px,6vw,84px) 0 30px;max-width:755px}
+.decision-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.decision-grid article{display:flex;flex-direction:column;background:white;border:1.5px solid;border-radius:20px;overflow:hidden}
+.decision-grid article>div{display:flex;align-items:flex-start;flex-direction:column;flex:1;padding:clamp(17px,2vw,26px)}
+.decision-grid h3{font-size:clamp(23px,2vw,30px);margin:12px 0;line-height:1.13}
+.decision-grid p{font-size:16px;line-height:1.6;margin-bottom:24px}
+.decision-grid .text-link{margin-top:auto;font-size:15px}
+.detail-image{display:block;padding:7% 9%;background:radial-gradient(#1715252a 1px,transparent 1.2px) 0 0/12px 12px,var(--accent);border-bottom:1.5px solid}
+.detail-image img{width:100%;border:2px solid;border-radius:16px;box-shadow:4px 5px #19181c}
+.detail-image:is(:hover,:focus-visible) img{transform:translateY(-3px)}
+.detail-image:focus-visible{outline-offset:-4px}
+.flow-grid article{scroll-margin-top:26px}
+.flow-grid article:target .device{outline:3px solid #bb421a;outline-offset:4px}
+@media(max-width:900px){
+  .stage-map,.decision-grid{grid-template-columns:1fr}
+  .stage-map li+li{border-left:0;border-top:1px solid}
+  .stage-map a{flex-direction:row;align-items:center;justify-content:space-between;padding:16px}
+  .stage-map strong{text-align:right}
+  .decision-grid article{display:grid;grid-template-columns:40% 1fr}
+  .detail-image{border-bottom:0;border-right:1px solid;display:grid;align-items:center}
+}
+@media(max-width:620px){
+  .decision-grid article{display:flex}
+  .detail-image{border-bottom:1px solid;border-right:0}
+  .detail-image img{max-width:300px;margin:auto}
+}
 .verdict{background:var(--accent);border:2px solid;border-radius:24px;padding:clamp(24px,5vw,62px)}
 .verdict p{max-width:790px;color:var(--ink)}
+.story :is(.brief,.verdict) .text-link{margin-top:20px;font-size:16px}
+.points{width:100%;text-align:left;border-collapse:collapse;background:white;overflow-wrap:anywhere;font-size:clamp(13px,1.4vw,16px)}
+.points caption{background:var(--ink);color:white;padding:15px;font-weight:800;border-radius:16px 16px 0 0}
+.points :is(th,td){padding:clamp(7px,1vw,14px);border:1px solid #cbc9c6}
+.points thead{background:var(--accent)}
+.decision-note,.material-study{border:2px solid;border-radius:20px;overflow:hidden;box-shadow:4px 5px}
+.decision-note{padding:clamp(18px,3vw,36px);background:white}
+.decision-note h3{margin-top:12px}
+.material-study img{width:100%;height:clamp(190px,23vw,300px);object-fit:cover}
+.material-study figcaption{display:flex;text-align:left;margin:0}
+.material-study span{flex:1;background:#f8f6ec;color:#2d361e;padding:clamp(10px,2vw,22px);font:700 clamp(12px,1.3vw,16px)/1.6 monospace}
+.material-study span:nth-child(2){background:#424f28;color:white}
+.material-study span:last-child{background:#2d361e;color:white}
 .flow-board{scroll-margin-top:20px;padding:clamp(18px,3vw,36px);border:2px solid;border-radius:22px;background:var(--accent);margin:40px 0}
 .flow-board h2{margin:12px 0;font-size:clamp(35px,4vw,54px)}
 .flow-board>p{max-width:730px}

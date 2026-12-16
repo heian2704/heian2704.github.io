@@ -1,4 +1,68 @@
+import './case-study.js';
 const get = id => document.getElementById(id);
+const setup = document.querySelector('.setup-grid');
+const val = id => get(id).value;
+let alternate = false;
+function writeExample() {
+  const direct = get('voice').selectedIndex;
+  const service = val('offer').toLowerCase();
+  get('message').value = (direct ? 'Hi Sam. ' : 'Hey Sam, hope your week’s going well! ') +
+    (alternate ? `Could I send you a sample ${service}?` : `Would a ${service} help your team this month?`);
+}
+function updateSupport() {
+  get('support-note').textContent = get('support').selectedIndex ? `Sample call: ${val('support')} Bangkok time.` : 'No setup call selected.';
+}
+function updateSetup() {
+  const connected = get('connect').getAttribute('aria-pressed')==='true';
+  const existing = get('exclude').checked;
+  const role = get('audience').selectedIndex ? 'Founder' : 'Product lead';
+  get('source-note').textContent = get('site').selectedIndex ? 'Start with the offer you choose below.' : 'Use the site as a starting point for the company profile.';
+  get('connect').textContent = connected ? 'Connected · Disconnect' : 'Connect sample LinkedIn';
+  get('meeting-note').textContent = get('meeting').selectedIndex===2 ? 'Ask for a reply without a calendar link.' : `Offer a ${val('meeting')} when a prospect is interested.`;
+  get('offer-note').textContent = get('offer').selectedIndex ? 'Prototype a new workflow in one week.' : 'Find friction between signup and the first useful action.';
+  get('exclusion').textContent = existing ? 'Skip existing customers before generating matches.' : 'Existing customers can appear in the audience.';
+  get('match').textContent = `Sam Lee · ${role} at Pine · ${val('size')}`;
+  get('activity').textContent = `${val('audience')} · ${val('schedule')}. ${val('message')}`;
+  get('recap').textContent = `${val('site')} · ${connected?'LinkedIn connected':'LinkedIn pending'}. ${val('offer')} · ${val('voice')} · ${val('meeting')}. ${val('audience')} · ${val('size')}. ${get('exclusion').textContent} ${val('fit')}. Weekdays ${val('schedule')}.`;
+  get('launch-state').textContent = 'Preview · Awaiting launch';
+  get('fix-launch').hidden=true;
+}
+setup.oninput = event => {
+  if (event.target.id==='support') return updateSupport();
+  if (['voice','offer'].includes(event.target.id)) writeExample();
+  if (['audience','size'].includes(event.target.id)) get('fit').selectedIndex=0;
+  updateSetup();
+};
+get('connect').onclick = event => {
+  event.target.setAttribute('aria-pressed',event.target.getAttribute('aria-pressed')!=='true');
+  updateSetup();
+};
+get('regenerate').onclick = () => { alternate=!alternate; writeExample(); updateSetup(); };
+get('launch').onclick = () => {
+  const status = get('launch-state');
+  const fix = get('fix-launch');
+  const missing = get('connect').getAttribute('aria-pressed')!=='true' ? 'connect' : !val('message').trim() ? 'message' : '';
+  fix.hidden = !missing;
+  if (missing) {
+    fix.href=`#${missing}`;
+    fix.textContent=missing==='connect' ? 'Connect sample account ↑' : 'Edit message ↑';
+  }
+  status.textContent = missing ? 'One step left before launch.'
+    : get('fit').selectedIndex ? 'Sample campaign active · Sam excluded. Waiting for another match.'
+    : `Sample campaign active · Sam queued for ${val('schedule')}.`;
+  status.scrollIntoView({block:'center'});
+};
+function resetSetup() {
+  setup.querySelectorAll('select').forEach(select=>select.selectedIndex=0);
+  get('connect').setAttribute('aria-pressed','false');
+  get('exclude').checked=true;
+  alternate=false;
+  writeExample();
+  updateSupport();
+  updateSetup();
+}
+get('reset-setup').onclick = () => { resetSetup(); get('site').focus(); };
+resetSetup();
 const rounds = [
   [
     ['Full form', 'How many visitors complete the form when every field is required?', [0,1,2]],
