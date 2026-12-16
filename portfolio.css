@@ -28,13 +28,12 @@ h1 svg{position:absolute;width:98%;left:1%;bottom:-5%;stroke:#9661f7;stroke-widt
 p{margin:16px 0 24px}
 .hero p{max-width:28em;font-size:clamp(17px,1.45vw,20px);letter-spacing:-.015em}
 .art{width:79%;margin:auto;position:relative}
-.frame{transform:rotate(5deg);border:3px solid;border-radius:22px;box-shadow:8px 8px;overflow:hidden;background-color:var(--purple);background-image:linear-gradient(#fff5 1px,transparent 1px),linear-gradient(90deg,#fff5 1px,transparent 1px);background-size:9% 9%}
-.frame img{filter:drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 -4px white);transform:scale(1.01)}
-.smile,.rays,.cursor,.cursor svg{position:absolute}
-.smile{width:27%;top:-9%;right:-16%;transform:rotate(15deg)}
-.rays{width:19%;top:-15%;left:-15%;transform:rotate(5deg)}
-.cursor{bottom:9%;left:-8%;font-size:clamp(15px,1.6vw,23px);font-weight:800;background:#c5ff70;padding:5px 17px;border:var(--line);border-radius:8px;transform:rotate(-8deg);box-shadow:3px 3px}
-.cursor svg{width:35%;left:-26%;top:-77%}
+.frame{border:3px solid;border-radius:50% 50% 18px 18px;box-shadow:8px 8px;overflow:hidden;background:radial-gradient(circle at 50% 55%,#ff884b 53%,transparent 53.4%),radial-gradient(#19121c40 1px,transparent 1.3px) 0 0/8px 8px,var(--yellow)}
+.frame img{filter:drop-shadow(3px 0 white) drop-shadow(-3px 0 white) drop-shadow(0 -4px white);transform:translateY(2%)}
+.spark,.cursor,.cursor svg{position:absolute}
+.spark{width:29%;top:-3%;right:-5%}
+.cursor{bottom:5%;left:-7%;font-size:clamp(15px,1.3vw,19px);font-weight:800;background:#c5ff70;padding:6px 16px;border:var(--line);border-radius:8px;transform:rotate(-6deg);box-shadow:3px 3px}
+.cursor svg{width:2em;left:-1.6em;top:-1.6em}
 .strip{background:var(--ink);color:white;padding:19px 0}
 .strip .wrap{justify-content:space-between;gap:14px;font-size:clamp(13px,1.3vw,19px)}
 .strip b{display:flex;align-items:center;gap:1vw;white-space:nowrap}
@@ -54,9 +53,22 @@ small{font:bold 13px/1.5 ui-monospace,monospace;letter-spacing:.035em;text-trans
 .feature h3{font-size:clamp(34px,3.4vw,52px)}
 .copy,figure.box{padding:clamp(24px,3vw,44px)}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:36px}
-.grid img{aspect-ratio:2/1;object-fit:cover;border-bottom:var(--line);background:#d3ecd8}
-.grid a:nth-child(4) img{object-fit:contain}
-.grid .copy p{margin-bottom:0;font-weight:500}
+.projects{display:grid;gap:26px}
+.projects details{margin:0;padding:0;scroll-margin-top:24px}
+.projects summary{display:grid;grid-template-columns:30% 1fr auto;align-items:center;gap:4%;padding-right:4%;list-style:none;text-decoration:none;font-weight:500}
+.projects summary::-webkit-details-marker{display:none}
+.projects summary:focus-visible{outline:4px solid #693cd7;outline-offset:-5px}
+.projects summary img{aspect-ratio:1.8;object-fit:cover;border-right:var(--line);background:#d3ecd8}
+#kelapa summary img{object-fit:contain}
+.projects summary span{padding:20px 0}
+.projects summary strong{display:block;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.05em;line-height:1.15;margin:6px 0}
+.projects summary:after{content:"+";font:32px/1 Arial;background:var(--purple);border:var(--line);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;box-shadow:2px 2px}
+.projects summary:hover:after,.projects details[open] summary:after{background:var(--yellow)}
+.projects details[open] summary:after{content:"−"}
+.study{border-top:var(--line);padding:clamp(24px,5vw,62px) max(6%,(100% - 800px)/2);background:#fffcf6}
+.study img{border:var(--line);border-radius:12px;background:white}
+.study img+ h3{margin-top:36px}
+#kelapa .study img,#au-quest .study img:last-child{max-width:540px;margin:auto}
 .feature p{font-weight:500}
 #about{border-top:var(--line);align-items:start;gap:6%}
 figure.box{background:#e3d6ff}
@@ -96,7 +108,12 @@ footer .actions a:last-child{margin-left:auto}
   h1{font-size:min(17.6vw,96px)}
   .hero p{max-width:100%}
   .art{width:min(72%,340px)}
-  .cursor{font-size:16px}
+  .cursor{font-size:14px}
+  .projects summary{grid-template-columns:1fr auto;padding:0;gap:0 12px}
+  .projects summary img{grid-column:1/-1;border-right:0;border-bottom:var(--line)}
+  .projects summary span{padding:20px 0 22px 20px}
+  .projects summary:after{margin-right:18px;width:34px;height:34px}
+  .projects summary small{font-size:11px}
   .button{font-size:14px}
   .screen{border:0;border-bottom:var(--line);padding:10%}
   #about{gap:40px}
