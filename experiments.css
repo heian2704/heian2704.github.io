@@ -1,3 +1,13 @@
+.booking-board{padding:clamp(18px,3vw,32px);background:#f3e7ff;border:2px solid;border-radius:20px;scroll-margin-top:20px}
+.booking-board h2{font-size:clamp(30px,3vw,44px);margin:12px 0}
+.booking-board h3{margin-top:36px}
+.booking-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;align-items:start}
+.booking-grid.calendars{grid-template-columns:repeat(4,minmax(0,1fr))}
+.booking-grid button{padding:0;border:0;background:transparent;text-align:left;font-size:15px;font-weight:800}
+.booking-grid img{border-radius:15px;margin-top:10px;width:100%}
+.booking-grid button:hover img{outline:3px solid #cb004d}
+@media(max-width:850px){.booking-grid.calendars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.booking-grid,.booking-grid.calendars{grid-template-columns:1fr;max-width:330px;margin-inline:auto}}
 .study-links,.test-actions{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;font-size:15px}
 .study-links{margin-top:30px}
 .study-links a:not(.button):hover{text-decoration:underline}
@@ -21,7 +31,7 @@
 .booking-window strong{display:block;color:white;margin:19px 0 12px;font-size:24px;letter-spacing:-.04em}
 #fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:13px;color:#ded9e8}
 #fields div:first-child,#fields div:last-child:nth-child(2){grid-column:1/-1}
-#fields span{display:block;background:#25212f;color:white;border:1px solid #514959;border-radius:8px;padding:10px;margin-top:4px;overflow-wrap:anywhere}
+#fields input{display:block;width:100%;min-width:0;font:inherit;font-size:16px;background:#25212f;color:white;border:1px solid #756b80;border-radius:8px;padding:10px;margin-top:4px}
 .zone,#selection{margin:14px 0;color:#ded8e9;font-size:13px}
 #dates,#dates>div{display:grid;gap:7px}
 #dates b{color:white;text-align:center;font-size:13px}

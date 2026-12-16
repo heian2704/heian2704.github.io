@@ -199,10 +199,83 @@ export function mountConcept(original) {
     get('.timeline').append(tab);
     return tab;
   });
+  const board = document.createElement('section');
+  board.id = 'full-flow';
+  board.className = `flow-board concept ${key}`;
+  board.innerHTML = `<small>Concept · ${steps.length} screens · Sample data</small>
+    <h2>Full UI flow</h2>
+    <p>Use the controls on any screen. Your choices carry through the whole flow.</p>
+    <div class="flow-grid">${steps.map(([title,,,action],i)=>`
+      <article aria-label="${title}">
+        <div class="device"><div class="app ${key==='quest' && i===1?'grades-open':''}">
+          <div class="app-bar"><b>${symbol} ${brand}</b><span>${i+1} / ${steps.length}</span></div>
+          <div class="app-title">${title}</div><div class="app-content"></div>
+          <button class="app-next">${action} →</button>
+        </div></div>
+        <a href="#demo" data-screen="${i}">0${i+1} / ${title} ↗</a>
+      </article>`).join('')}</div>`;
+  document.querySelector('.showcase').after(board);
+  document.querySelector('.story-links').insertAdjacentHTML('afterbegin','<a href="#full-flow">Full UI flow ↓</a><a href="#originals">Figma screens ↓</a>');
+  const phones = [...board.querySelectorAll('.app')];
+  if (key==='quest') {
+    board.insertAdjacentHTML('beforeend',`<h3>All four terms</h3>
+      <div class="term-records">${chapters.map((terms,chapter)=>terms.map((_,term)=>{
+        const list = document.createElement('div');
+        list.innerHTML = record({chapter,term});
+        return `<section><button data-year="${chapter}" data-period="${term}">${2022+chapter} · Term ${term+1} ↗</button>${list.querySelector('.grade-list').outerHTML}</section>`;
+      }).join('')).join('')}</div>`);
+    board.querySelectorAll('[data-year]').forEach(btn=>btn.onclick=()=>{
+      state.chapter = Number(btn.dataset.year);
+      state.term = Number(btn.dataset.period);
+      goToPhone(1);
+    });
+  }
+  function syncBoard() {
+    phones.forEach((phone,i)=>{
+      phone.querySelector('.app-content').innerHTML = screen(key,i,state);
+    });
+    if (key==='snow' && state.open) {
+      phones[6].querySelector('.app-content').innerHTML = openRound;
+      phones[6].querySelector('.app-title').textContent = 'Round active';
+      phones[6].querySelector('.app-next').textContent = 'Review closing →';
+    } else if (key==='snow') {
+      phones[6].querySelector('.app-title').textContent = steps[6][0];
+      phones[6].querySelector('.app-next').textContent = steps[6][3]+' →';
+    }
+  }
+  const openRound = `<div class="landscape">${scene}<small>Timekeeper · Round 1</small><strong>Shop open</strong></div><div class="slab">${row('Open trades','0')}All scores are saved. Teams can continue trading.</div>`;
+  function goToPhone(i) {
+    render(i);
+    phones.forEach((phone,index)=>phone.parentElement.classList.toggle('current-phone',index===i));
+    phones[i].querySelector('.app-next').focus({preventScroll:true});
+    phones[i].scrollIntoView({block:'center'});
+  }
+  phones.forEach((phone,i)=>{
+    phone.addEventListener('click',event=>{
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.matches('.app-next')) {
+        if (i===6 && state.open) {
+          state.open = false;
+          return goToPhone(i);
+        }
+        if (i===steps.length-1) reset();
+        return goToPhone((i+1)%steps.length);
+      }
+      const index = [...phone.querySelectorAll('button')].indexOf(button);
+      update(button);
+      if (button.hasAttribute('data-grades')) return goToPhone(1);
+      if (button.hasAttribute('data-skip')) return goToPhone(3);
+      render(i);
+      const target = phone.querySelectorAll('button')[index];
+      (target && !target.disabled ? target : phone.querySelector('.app-next')).focus({preventScroll:true});
+    });
+  });
   function render(index) {
     clearInterval(timer);
     step = index;
     if (key === 'quest' && step === 2 && !state.option) state.option = 'glasses';
+    syncBoard();
     const [title, heading, note, action] = steps[step];
     get('.app-bar span').textContent = `${step+1} / ${steps.length}`;
     get('.app-title').textContent = title;
@@ -214,14 +287,21 @@ export function mountConcept(original) {
       timer = setInterval(() => {
         const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
         clock.textContent = [Math.floor(left / 60), left % 60].map(n=>String(n).padStart(2,'0')).join(':');
+        board.querySelector('[role=timer]').textContent = clock.textContent;
         if (!left) {
           clearInterval(timer);
           clock.previousElementSibling.textContent = 'Time to sell';
+          board.querySelector('[role=timer]').previousElementSibling.textContent = 'Time to sell';
         }
       }, 1000);
     }
     get('.app-next').textContent = action + ' →';
     get('.advance').textContent = action + ' →';
+    if (step===6 && state.open) {
+      get('.app-content').innerHTML = openRound;
+      get('.app-title').textContent = 'Round active';
+      get('.app-next').textContent = get('.advance').textContent = 'Review closing →';
+    }
     get('.previous').disabled = !step;
     get('.position').textContent = `0${step+1} / ${title}`;
     get('h2').textContent = heading;
@@ -234,23 +314,11 @@ export function mountConcept(original) {
     if (event.key === 'ArrowLeft') get('.previous').click();
     if (event.key === 'ArrowRight') get('.advance').click();
   });
-  get('.app-content').onclick = e => {
-    const button = e.target.closest('button');
-    if (!button) return;
+  function update(button) {
     const {change, choice, rate} = button.dataset;
-    if (button.hasAttribute('data-grades')) {
-      render(1);
-      get('[data-chapter][aria-pressed=true]').focus({preventScroll:true});
-      return;
-    }
     if ('chapter' in button.dataset) state.chapter = Number(button.dataset.chapter);
     if ('term' in button.dataset) state.term = Number(button.dataset.term);
-    if (button.hasAttribute('data-skip')) {
-      state.option = '';
-      render(3);
-      get('.app-next').focus({preventScroll:true});
-      return;
-    }
+    if (button.hasAttribute('data-skip')) state.option = '';
     if (change) state.qty += Number(change);
     if (choice === 'year1' || choice === 'year2') {
       state.chapter = choice === 'year1' ? 0 : 1;
@@ -259,15 +327,24 @@ export function mountConcept(original) {
       state.budget = Number(choice);
       state.qty = Math.min(state.qty, state.budget / 2);
     } else if (choice) state.option = choice;
-    if (button.hasAttribute('data-continue')) {
-      get('.app-content').innerHTML = `<div class="landscape">${scene}<small>Timekeeper · Round 1</small><strong>Shop open</strong></div><div class="slab">${row('Open trades','0')}All scores are saved. Teams can continue trading.</div>`;
-      get('.app-title').textContent = 'Round active';
-      get('.app-next').textContent = get('.advance').textContent = 'Review closing →';
+    if (button.hasAttribute('data-continue')) state.open = true;
+    if (rate) state.rating = Number(rate);
+    if (button.hasAttribute('data-retry')) state.retry = true;
+  }
+  get('.app-content').onclick = e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    update(button);
+    if (button.hasAttribute('data-grades')) {
+      render(1);
+      get('[data-chapter][aria-pressed=true]').focus({preventScroll:true});
+      return;
+    }
+    if (button.hasAttribute('data-skip')) {
+      render(3);
       get('.app-next').focus({preventScroll:true});
       return;
     }
-    if (rate) state.rating = Number(rate);
-    if (button.hasAttribute('data-retry')) state.retry = true;
     const index = [...get('.app-content').querySelectorAll('button')].indexOf(button);
     render(step);
     const buttons = [...get('.app-content').querySelectorAll('button')];
@@ -276,7 +353,10 @@ export function mountConcept(original) {
   };
   get('.previous').onclick = () => render(step-1);
   get('.advance').onclick = get('.app-next').onclick = () => {
-    if (get('.app-title').textContent === 'Round active') return render(step);
+    if (step===6 && state.open) {
+      state.open = false;
+      return render(step);
+    }
     if (step === steps.length-1) reset();
     render((step+1) % steps.length);
   };

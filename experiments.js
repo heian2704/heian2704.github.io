@@ -36,11 +36,20 @@ function showForm() {
   const options = rounds[get('round').value];
   const [,question,fields,optional] = options[variant];
   get('forms').innerHTML = options.map(([name],i)=>`<button data-variant="${i}" aria-pressed="${i===variant}">${'ABC'[i]} · ${name}</button>`).join('');
-  get('fields').innerHTML = fields.map(i=>`<div>${sample[i][0]}${optional && i ? ' (optional)' : ' *'}<span>${optional && i ? 'Optional' : sample[i][1]}</span></div>`).join('');
+  get('fields').innerHTML = fields.map(i=>{
+    const required = !optional || i===0;
+    return `<div><label>${sample[i][0]}${required?' *':' (optional)'}<input type="${['email','text','tel'][i]}" autocomplete="off" ${required?'required':''} ${i===2?'pattern="[+]?[0-9 ]{7,20}"':''} value="${required?sample[i][1]:''}" placeholder="${sample[i][1]}"></label></div>`;
+  }).join('');
   get('hypothesis').textContent = question;
   clearBooking();
   showDates();
 }
+function validateBooking() {
+  const invalid = [...get('fields').querySelectorAll('input')].find(input=>!input.validity.valid || (input.required && !input.value.trim()));
+  get('selection').textContent = invalid ? `Check ${invalid.closest('label').textContent.replace(' *','').toLowerCase()}.` : selected ? `Selected: ${selected}` : 'Select a time to continue.';
+  get('confirm').disabled = !!invalid || !selected;
+}
+get('fields').oninput = validateBooking;
 function times(i) {
   return slots[i].map(time=>`<button data-slot="${days[i]} · ${time}" aria-label="${days[i]} at ${time}">${time}</button>`).join('');
 }
@@ -79,8 +88,7 @@ get('dates').onclick = event => {
   }
   selected = button.dataset.slot;
   get('dates').querySelectorAll('[data-slot]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.slot === selected));
-  get('selection').textContent = `Selected: ${selected}`;
-  get('confirm').disabled = false;
+  validateBooking();
 };
 get('confirm').onclick = () => {
   if (!get('confirmed').hidden) {
@@ -96,6 +104,19 @@ get('confirm').onclick = () => {
   get('confirm').textContent = 'Choose another time';
 };
 showForm();
+document.querySelectorAll('[data-preview]').forEach(button=>button.onclick=()=>{
+  const preview = button.dataset.preview;
+  day = 0;
+  get('round').value = '0';
+  variant = preview==='form' ? 0 : 1;
+  get('layout').value = preview in layouts ? preview : 'multi';
+  showForm();
+  if (preview!=='form') get('dates').querySelector('[data-slot]').click();
+  if (preview==='confirmed') get('confirm').click();
+  const target = preview==='form' ? get('fields').querySelector('input') : get('confirm');
+  target.focus({preventScroll:true});
+  document.querySelector('.booking-window').scrollIntoView({block:'center'});
+});
 
 // This example never inspects the browser or sends analytics.
 const detections = get('detections');

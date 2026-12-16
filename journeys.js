@@ -144,7 +144,30 @@ player.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') get('.previous').click();
 });
 show(0);
+const gallery = document.createElement('section');
+gallery.id = 'originals';
+gallery.className = 'original-board';
+gallery.innerHTML = `<small>Original Figma · ${steps.length} steps</small>
+  <h2>Original screens</h2><p>Select any screen to open that step in the guided walkthrough.</p>
+  <div class="original-grid">${steps.map(([file,role,title],i)=>`
+    <a href="#demo" data-original="${i}"><img loading="lazy" src="screens/${file}.webp" alt="${role}: ${title}">
+      <small>0${i+1} / ${role}</small>${title} ↗</a>`).join('')}</div>`;
+document.querySelector('.review').after(gallery);
+document.querySelectorAll('.chapter figure img').forEach((img,i)=>{
+  const link = document.createElement('a');
+  link.href = '#demo';
+  link.dataset.screen = i;
+  img.before(link);
+  link.append(img);
+});
 mountConcept(player);
+// The browser may resolve the bookmark before this module inserts the galleries.
+if (['#full-flow','#originals','#walkthrough','#process','#demo'].includes(location.hash)) {
+  const bookmark = location.hash;
+  document.fonts.ready.then(()=>{
+    if (location.hash === bookmark) document.querySelector(bookmark).scrollIntoView({behavior:'instant'});
+  });
+}
 document.querySelectorAll('[data-original]').forEach(link => {
   link.onclick = event => {
     event.preventDefault();

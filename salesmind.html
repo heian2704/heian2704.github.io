@@ -21,13 +21,30 @@
     <small>SalesMind AI · B2B SaaS · Internship to full-time</small>
     <h1>From first search<br>to first campaign<span>.</span></h1>
     <p>Can a buyer understand the offer, book a call and set up a campaign without waiting for someone to walk them through each step? I worked on the public website and prototyped the setup experience inside the product.</p>
-    <div class="study-links"><a href="#booking" class="button">Try the booking tests ↓</a><a href="#tracking">Tracking Control ↓</a><a href="#onboarding">Onboarding ↓</a><a href="#discovery">SEO, AEO &amp; GEO ↓</a></div>
+    <div class="study-links"><a href="#full-flow" class="button">Full booking flow ↓</a><a href="#booking">Try the booking tests ↓</a><a href="#tracking">Tracking Control ↓</a><a href="#onboarding">Onboarding ↓</a><a href="#discovery">SEO, AEO &amp; GEO ↓</a></div>
     <dl class="scope">
       <div><dt>My role</dt><dd>UX/UI Design Intern, June to November 2026<br>Website and Application Designer and Developer, full-time from December 2026</dd></div>
       <div><dt>My scope</dt><dd>Booking UX, self-service onboarding, design systems and search discovery</dd></div>
       <div><dt>My tools</dt><dd>Figma, Storybook, OpenCode, PostHog and Autopilot</dd></div>
     </dl>
     <img src="home.webp" width="2160" height="1104" alt="SalesMind AI homepage: an agent conversation sits beside the strategy call button">
+    <section id="full-flow" class="booking-board">
+      <small>Booking flow · Reconstructed screens</small>
+      <h2>From contact details to a confirmed call</h2>
+      <p>Select a screen to open that state in the demo. The four calendars are alternatives for the same step.</p>
+      <div class="booking-grid">
+        <button data-preview="form">01 / Contact details ↗<img src="screens/book-form.webp" alt="Required email, name and phone"></button>
+        <button data-preview="multi">02 / Select a time ↗<img src="screens/book-multi.webp" alt="Email-only form with Monday at 09:30 selected"></button>
+        <button data-preview="confirmed">03 / Confirmation ↗<img src="screens/book-confirmed.webp" alt="Sample appointment confirmation"></button>
+      </div>
+      <h3>Calendar experiment</h3>
+      <div class="booking-grid calendars">
+        <button data-preview="panel">A / Single day ↗<img loading="lazy" src="screens/book-panel.webp" alt="Day selector with shortcut to Tuesday"></button>
+        <button data-preview="soon">B / Soonest first ↗<img loading="lazy" src="screens/book-soon.webp" alt="First available time and list of openings"></button>
+        <button data-preview="multi">C / Multi-day ↗<img loading="lazy" src="screens/book-multi.webp" alt="Three days side by side"></button>
+        <button data-preview="control">D / Original ↗<img loading="lazy" src="screens/book-control.webp" alt="Original date and time grid"></button>
+      </div>
+    </section>
     <section class="metrics" aria-label="What I built">
       <div><b>04</b><strong>Scheduling layouts</strong>Including a multi-day view with pinned day labels.</div>
       <div><b>13</b><strong>Onboarding screens</strong>Prototyped in Storybook and packaged for the app team.</div>

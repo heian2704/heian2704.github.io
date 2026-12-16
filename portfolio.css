@@ -143,6 +143,30 @@ dt{margin-bottom:7px}
 .verdict{background:var(--accent);border:2px solid;border-radius:24px;padding:clamp(24px,5vw,62px)}
 .verdict p{max-width:790px;color:var(--ink)}
 .story .player[hidden]{display:none}
+.flow-board,.original-board{scroll-margin-top:20px;padding:clamp(18px,3vw,36px);border:2px solid;border-radius:22px;background:var(--accent);margin:40px 0}
+.original-board{background:#f0efeb}
+.flow-board h2,.original-board h2{margin:12px 0;font-size:clamp(35px,4vw,54px)}
+.flow-grid,.original-grid{display:grid;gap:34px 20px;margin-top:30px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.flow-grid article,.original-grid a{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;font-size:15px}
+.flow-grid article a:hover,.original-grid a:hover{text-decoration:underline;text-underline-offset:4px}
+.flow-grid .device,.original-grid img{width:min(100%,306px);border:5px solid var(--ink);border-radius:12% / 5.5%;box-shadow:4px 7px #21183226}
+.flow-grid .device:focus-within,.flow-grid .current-phone{outline:3px solid #bb421a;outline-offset:4px}
+.flow-board h3{margin:44px 0 20px}
+.term-records{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+.term-records section{container-type:inline-size}
+.term-records button{background:none;border:0;padding:10px 0;font-size:16px;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.term-records .course{min-height:42px;font-size:clamp(12px,4cqw,15px)}
+.term-records .grade-list{border-radius:15px}
+.flow-grid .app{overflow:auto}
+.flow-grid .app-next{flex-shrink:0}
+.flow-grid .trip-stars button{min-width:0;flex:1}
+.original-grid img{aspect-ratio: .461}
+.original-grid small{margin-bottom:-10px}
+.story .chapter figure a{margin:0;display:block}
+.story .chapter figure a:hover img{outline:3px solid var(--orange);outline-offset:3px}
+@media(max-width:600px){
+  .flow-board,.original-board{margin-inline:-4vw;padding-inline:12px}
+}
 .review{border:var(--rule);border-left:8px solid var(--ink);background:white;border-radius:16px;padding:clamp(20px,4vw,44px);margin-bottom:48px}
 .review h2{font-size:clamp(28px,3vw,40px);margin:14px 0}
 .case .review p{max-width:78ch;font-size:clamp(16px,1.4vw,18px);margin-top:12px}
