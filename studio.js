@@ -1,5 +1,4 @@
 if (document.querySelector('.player')) import('./journeys.js');
-if (document.querySelector('.replay')) import('./replay.js');
 
 // Small, self-contained reconstructions. No live customer or experiment data.
 const demos = {
@@ -96,32 +95,50 @@ if (stage) {
   };
   followBookmark();
   window.addEventListener('hashchange', followBookmark);
-  const motion = document.querySelector('#motion');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const art = stage.querySelector('.art');
-  const aura = stage.querySelector('.aura');
-  const reset = () => {
-    art.style.removeProperty('--dx');
-    art.style.removeProperty('--dy');
-    aura.style.removeProperty('transform');
-  };
-  function setMotion(paused) {
-    document.body.classList.toggle('paused', paused);
+}
+
+const motion = document.querySelector('#motion');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const art = document.querySelector('.art');
+const aura = document.querySelector('.aura') || document.createElement('div');
+aura.className = 'aura';
+if (!stage) document.body.prepend(aura);
+const ring = document.createElement('div');
+ring.className = 'pointer-ring';
+ring.setAttribute('aria-hidden', 'true');
+document.body.append(ring);
+function resetPointer() {
+  art?.style.removeProperty('--dx');
+  art?.style.removeProperty('--dy');
+  aura.classList.remove('tracking');
+  aura.style.removeProperty('transform');
+  ring.classList.remove('tracking');
+}
+function setMotion() {
+  const paused = reduced.matches || sessionStorage.getItem('pauseMotion') === 'yes';
+  document.body.classList.toggle('paused', paused);
+  if (motion) {
     motion.textContent = paused ? 'Play motion' : 'Pause motion';
     motion.hidden = reduced.matches;
-    reset();
   }
-  setMotion(reduced.matches);
-  reduced.addEventListener('change', () => setMotion(reduced.matches));
-  motion.onclick = () => setMotion(!document.body.classList.contains('paused'));
-  stage.addEventListener('pointermove', event => {
-    if (document.body.classList.contains('paused')) return;
-    const rect = stage.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    aura.style.transform = `translate3d(${x}px,${y}px,0)`;
-    art.style.setProperty('--dx', x / rect.width - .5);
-    art.style.setProperty('--dy', y / rect.height - .5);
-  });
-  stage.addEventListener('pointerleave', reset);
+  resetPointer();
 }
+setMotion();
+reduced.addEventListener('change', setMotion);
+if (motion) motion.onclick = () => {
+  sessionStorage.setItem('pauseMotion', document.body.classList.contains('paused') ? 'no' : 'yes');
+  setMotion();
+};
+window.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || document.body.classList.contains('paused')) return;
+  const {clientX:x, clientY:y} = event;
+  const position = `translate3d(${x}px,${y}px,0)`;
+  aura.style.transform = ring.style.transform = position;
+  aura.classList.add('tracking');
+  ring.classList.add('tracking');
+  ring.classList.toggle('over', !!event.target.closest('a,button'));
+  art?.style.setProperty('--dx', x / innerWidth - .5);
+  art?.style.setProperty('--dy', y / innerHeight - .5);
+});
+document.documentElement.addEventListener('pointerleave', resetPointer);
+window.addEventListener('blur', resetPointer);

@@ -18,24 +18,22 @@
   <main class="wrap block case">
     <small>SalesMind AI · B2B SaaS · Internship to full-time</small>
     <h1>Designing for a<br>booked call<span>.</span></h1>
-    <p>Someone chose a time and pressed “Book”. For up to nine seconds, the button barely changed. Had the request gone through? That moment shaped how I approached the entire SalesMind AI website.</p>
+    <p>After a visitor pressed “Book”, one static message left them wondering whether they had a meeting. I redesigned the flow so they could tell the difference between reserving a slot and confirming a call.</p>
     <dl class="scope">
       <div><dt>My role</dt><dd>UX/UI Design Intern, June to November 2026<br>Website and Application Designer and Developer, full-time from December 2026</dd></div>
       <div><dt>My scope</dt><dd>Website, design system, experiments and automation</dd></div>
       <div><dt>My tools</dt><dd>Figma, Storybook, OpenCode, PostHog and Autopilot</dd></div>
     </dl>
     <img src="home.webp" width="2160" height="1104" alt="SalesMind AI homepage: an agent conversation sits beside the strategy call button">
-    <section class="metrics" aria-label="Performance results from local tests">
-      <div><b>12%</b><strong>Faster mobile LCP</strong>6.6s to 5.8s on the homepage</div>
-      <div><b>~3s</b><strong>Booking submission</strong>Previously 5.6 to 8.8 seconds</div>
-      <div><b>56%</b><strong>Fewer stuttering frames</strong>9 down to 4 during a mobile scroll</div>
+    <section class="metrics" aria-label="What I built">
+      <div><b>03</b><strong>Intake form variants</strong>Including an email-first entry point.</div>
+      <div><b>04</b><strong>Scheduling layouts</strong>Including a multi-day view with pinned day labels.</div>
+      <div><b>13</b><strong>Locales</strong>Meeting guarantee FAQs published with the team.</div>
     </section>
-    <p class="note">Local performance comparisons. I measured homepage load on the same machine, booking time against the previous flow and scrolling with 4× CPU throttling. These figures describe interface performance, not a conversion lift.</p>
     <h2>01 / Find the moment of doubt</h2>
     <p>I joined as a UX/UI intern and took on much of the website’s day-to-day design and development. I followed the journey from the first sales pitch through pricing and into the calendar. Clicking a button told me someone was interested. A confirmed appointment told me they had actually finished.</p>
     <p>The last step exposed a problem: the interface showed one static message while a sequence of tasks ran. I split the feedback into two states, “Reserving” and “Confirming”, and kept the success message tied to a real appointment confirmation.</p>
-    <section class="replay" id="replay" aria-label="Booking time comparison"></section>
-    <p>I also changed when work happened. I prepared contact details earlier and moved analytics and CRM notes out of the customer’s wait. The booking still had to succeed before anyone saw “Confirmed”. In local tests, submission took about three seconds.</p>
+    <p>I prepared contact details earlier and moved analytics and CRM notes out of the customer’s wait. The booking still had to succeed before anyone saw “Confirmed”.</p>
     <h2>02 / Test the path to a call</h2>
     <p>I used PostHog to compare three pricing designs. In a second round, I split traffic <b>50% / 50%</b> between two versions. I logged which one a visitor actually saw and attached that information to subsequent booking events.</p>
     <div class="flow box" aria-label="Measurement flow">
@@ -70,7 +68,7 @@
     <p>Changing a pricing layout is hard to evaluate if the navigation, backgrounds and buttons change with it. I helped standardize those elements in our shared design system and brought website and onboarding examples together in Storybook.</p>
     <p>That gave me a place to check themes, motion and accessibility before putting components into a page. I rebuilt a previous pricing layout with the same system so we could compare it with a new direction.</p>
     <h3>Load the story first</h3>
-    <p>I moved the booking interface and analytics library out of the initial page load. The booking code could load on demand or when the browser was idle. In a local mobile comparison, the largest visible element rendered 0.8 seconds sooner. The tradeoff was that visits ending before analytics loaded could go unrecorded.</p>
+    <p>I deferred the booking interface and analytics library so the browser could prioritize visible content. The booking code could load on demand or when the browser was idle. The tradeoff was that visits ending before analytics loaded could go unrecorded.</p>
     <h3>Design system QA at website scale</h3>
     <p>A desktop audit of 737 English pages found 405 below a perfect accessibility score. Fixing pages individually would have repeated the same work. I traced failures back to shared components, including a decorative reading indicator exposed to assistive technology and invalid markup around the pricing stars.</p>
     <p>The pricing issue affected two of the three layouts. The browser and React disagreed about the page structure, so the interface had to render again. Fixing the shared markup removed that difference between variants. I added regression checks so future changes would flag the same issue before release.</p>
