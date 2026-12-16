@@ -16,12 +16,12 @@ const studies = {
   },
   quest: {
     file:'au-quest',
-    question:'What does a grade mean inside a game?',
-    context:'During a two-day university hackathon, our team set out to make a grade report worth revisiting. My design constraint was that a student checking a result should never have to understand the game first.',
-    scope:'I designed the student journey and the reward rules together. Chapters organize the academic year. Grades earn experience. A separate gem balance lets students change their character without spending academic progress.',
+    question:'How can a grade report help students plan their next term?',
+    context:'A final grade tells a student how one course ended. It can be harder to see where they’ve improved or where they might need help. During a two-day university hackathon, we explored whether making progress more visible could motivate students to keep working toward better results.',
+    scope:'I organized courses by year and term so students could review related subjects together. I used experience points to recognize achievement and kept avatar rewards optional. Students could always go straight to their academic record.',
     map:[['Home','Pick a year',0],['Chapter','Read grades',1],['Profile','Check XP',2],['Wardrobe','Preview items',3],['Profile','See the result',4]],
     title:'Keep the transcript readable.',
-    example:'A student looking up Cloud Computing needs a result, not a puzzle. The chapter, profile and wardrobe each answer a different question: how did I do, where am I now, and what can I spend?',
+    example:'In the sample record, a student earned an A− in English 1 and an A in English 2. Seeing both grades gives the student a reason to reflect: what changed in the way I studied, and could it help in another course?',
     details:[
       ['Navigation','A year is easier to recall than a chapter.','I paired each chapter with its year and put both terms one tap away. Each course has its own row. A result worth 45 XP is shown as A; the six unfinished courses show progress instead.','Switch terms',1,'Year and term selectors above course names, grades and XP'],
       ['Progress','Leave a way out of the game.','I put the profile before the wardrobe. A student can check their level, see what they own and return to the same term without opening the store or spending anything.','Inspect the profile',2,'XP, gems and inventory with a direct return to grades'],

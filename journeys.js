@@ -117,7 +117,8 @@ function tow() {
 const products = [
   ['Coconut lamp','pendant',50000,'Light filters through the pattern cut into the reclaimed shell.'],
   ['Plant hanger','planter',60000,'A suspended coconut shell holds a small trailing plant.'],
-  ['Coconut bowl','bowl',20000,'The polished interior follows the natural curve of the shell.']
+  ['Coconut bowl','bowl',20000,'The polished interior follows the natural curve of the shell.'],
+  ['Coconut pot jar','kelapa-jar',80000,'Carved lines circle the shell, from the fitted lid to the raised base.']
 ];
 const money = n=>`IDR ${n.toLocaleString('en-US')}`;
 function kelapa() {
@@ -125,21 +126,36 @@ function kelapa() {
   const [name,image,price,description] = products[product];
   const fee = delivery==='fast'?20000:10000;
   const total = qty*price+fee;
-  const detail = product===0?'<div class="lamp-photo" role="img" aria-label="Pendant lamps lighting a room"></div>':photo(image,name);
-  const summary = card(row(`Items × ${qty}`,money(qty*price))+row('Delivery',money(fee))+row('Total',money(total)));
+  const tile = i=>{
+    const [title,src,cost] = products[i];
+    return `<div class="shop-tile" data-name="${title.toLowerCase()}">
+      ${choice('product',i,`${photo(src,'')}<b>${title}</b><span>${money(cost)}</span>`)}
+      <button class="save-item" data-save="${i}" aria-label="Save ${title}" aria-pressed="${state.saved.includes(i)}">${state.saved.includes(i)?'♥':'♡'}</button>
+    </div>`;
+  };
+  const materials = [['shell','Coconut shell'],['shells','Raw coconuts'],...(product===0?[['bulb','Light bulb']]:[])];
+  const item = `<div class="bag-item">${photo(image,'')}<div>${name}${quantity(5)}</div></div>`;
+  const summary = `<div class="shop-summary"><b>Summary</b>${row(`Items × ${qty}`,money(qty*price))}${row('Delivery fee',money(fee))}${row('Total',money(total))}</div>`;
   return [
-    ['Collection','View product','<small>Reclaimed shell · Homeware</small>'+products.map(([title,src,cost],i)=>choice('product',i,`${photo(src,title)}<span>${title}<br>${money(cost)}</span>`)).join(''),'The collection leads with finished objects. Choose a lamp, plant hanger or bowl to inspect the material.'],
-    [name,'Add to bag',detail+card(`<small>Reclaimed coconut</small>${description}${row('Price',money(price))}`)+
-      '<button class="choice" data-go="0">Back to collection</button>','The photo shows the object in use. Material and price stay close to the purchase action.'],
-    ['Shopping bag','Review delivery',card(`${photo(image,name)}<div class="line"><b>${name}</b>${quantity(5)}</div>`)+summary,'One quantity control replaces duplicate rows. The subtotal changes before the shopper goes to checkout.'],
-    ['Checkout','Place demo order',card(row('Ship to','Bangkok, TH')+row('Payment','Visa •• 0326'))+choice('delivery','standard','Standard · 3 days')+choice('delivery','fast','Express · 1 day')+summary+'No payment will be taken.','Compare delivery speed and cost before committing. The total includes the selected shipping fee.'],
+    ['Collection','View product',`<input type="search" class="shop-search" aria-label="Search collection" placeholder="Search here…">
+      <div class="shop-catalog"><div><em>Recycle<br>the products</em>${tile(0)}${tile(2)}</div><div>${tile(1)}${tile(3)}</div></div>
+      <span hidden role="status" class="empty-shop">No products found. Try “lamp” or “bowl”.</span>`,'Search the collection, save a favorite or select a product to see the details.'],
+    [name,'Buy',`${photo(product===0?'kelapa-room':image,name)}
+      <em>Material</em><div class="materials">${materials.map(([src,alt])=>photo(src,alt)).join('')}</div>
+      <div class="shop-about"><em>About</em>${description}</div>
+      <b class="shop-name">${name}</b><span class="shop-price">${money(price)}</span>`,'The room photo shows the pattern of light. The materials, description and price sit directly below it.'],
+    ['Shopping bag','Review delivery',item+summary,'One quantity control replaces duplicate rows. The subtotal changes before the shopper goes to checkout.'],
+    ['Checkout','Place order',`${item}<div class="ship-card">${row('KELAPA STUDIO',delivery==='fast'?'1 day':'3 days')}
+      <div>${photo('kelapa-map','Bangkok map')}<span>Your location<br>Bangkok, Thailand</span></div></div>
+      <div class="delivery-options">${choice('delivery','standard','Standard')}${choice('delivery','fast','Express')}</div>
+      <div class="pay-card">${row('VISA','•••• 0326')}Sample payment</div>${summary}`,'Compare delivery speed and cost before committing. The total includes the selected shipping fee. No payment is taken.'],
     ['Order receipt','Shop again',card(`${photo(image,name)}<small>Order confirmed · Sample</small>${row(`${name} × ${qty}`,money(total))}`)+
       card('<b>Our pledge</b>5% of profit would support sustainable development. No extra charge.'),'The proposed contribution comes from profit. It’s explained separately from what the shopper pays.']
   ];
 }
 
-const [brand,build] = {snow:['❄ Snowflake',snow],quest:['✦ AU Quest',quest],tow:['↗ TOWAY',tow],kelapa:['◒ Kelapa Studio',kelapa]}[key];
-const initial = ()=>({qty:1,budget:10,team:1,price:5,open:false,chapter:0,term:1,item:'glasses',equipped:'',owned:[],gems:200,pickup:'main',rating:0,retry:false,product:0,delivery:'standard'});
+const [brand,build] = {snow:['❄ Snowflake',snow],quest:['✦ AU Quest',quest],tow:['↗ TOWAY',tow],kelapa:['KELAPA',kelapa]}[key];
+const initial = ()=>({qty:1,budget:10,team:1,price:5,open:false,chapter:0,term:1,item:'glasses',equipped:'',owned:[],gems:200,pickup:'main',rating:0,retry:false,product:0,delivery:'standard',saved:[],query:''});
 let state = initial();
 let remaining = 180;
 let timer;
@@ -173,8 +189,39 @@ const phones = build().map((_,i)=>{
     <div class="app-bar"><b>${brand}</b><span></span></div>
     <div class="app-title"></div><div class="app-content"></div>
     <button class="app-next"></button></div></div><p></p>`;
+  if (key==='kelapa') {
+    const header = article.querySelector('.app-bar');
+    if (i) header.insertAdjacentHTML('afterbegin',`<button data-go="${i-1}" aria-label="Back">←</button>`);
+    else header.insertAdjacentHTML('afterbegin','<button data-favorites aria-label="Show saved products" aria-pressed="false">♡</button>');
+    header.insertAdjacentHTML('beforeend','<button data-go="2" aria-label="Shopping bag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></button>');
+  }
   grid.append(article);
   return article;
+});
+function filterCollection() {
+  const search = grid.querySelector('.shop-search');
+  search.value=state.query;
+  const favorites = grid.querySelector('[data-favorites]');
+  favorites.setAttribute('aria-pressed',!!state.favorites);
+  favorites.textContent=state.favorites?'♥':'♡';
+  const tiles = [...grid.querySelectorAll('.shop-tile')];
+  for (const tile of tiles) {
+    const id = Number(tile.querySelector('[data-save]').dataset.save);
+    tile.hidden = !tile.dataset.name.includes(state.query.trim().toLowerCase()) || (state.favorites && !state.saved.includes(id));
+  }
+  const visible = tiles.filter(tile=>!tile.hidden);
+  const empty = grid.querySelector('.empty-shop');
+  empty.hidden = !!visible.length;
+  empty.textContent = state.favorites?'No matching favorites. Tap the heart above to see all products.':'No products found. Try “lamp” or “bowl”.';
+  const action=phones[0].querySelector('.app-next');
+  action.disabled=!visible.length;
+  const selected=visible.find(tile=>tile.querySelector('[aria-pressed=true][data-field]')) || visible[0];
+  action.dataset.product=selected?.querySelector('[data-field]').dataset.value || '0';
+}
+grid.addEventListener('input',event=>{
+  if (!event.target.matches('.shop-search')) return;
+  state.query=event.target.value;
+  filterCollection();
 });
 function render() {
   build().forEach(([title,action,content,note],i)=>{
@@ -183,9 +230,10 @@ function render() {
     phone.querySelector('.app-bar span').textContent=`${i+1} / ${phones.length}`;
     phone.querySelector('.app-title').textContent=title;
     phone.querySelector('.app-content').innerHTML=content;
-    phone.querySelector('.app-next').textContent=action+' →';
+    phone.querySelector('.app-next').textContent=key==='kelapa'?action:action+' →';
     phone.querySelector('p').textContent=note;
   });
+  if (key==='kelapa') filterCollection();
 }
 function visit(index) {
   render();
@@ -226,13 +274,24 @@ grid.addEventListener('click',event=>{
   const phone = button.closest('article');
   const i = phones.indexOf(phone);
   const data = button.dataset;
-  if (button.matches('.app-next')) return advance(i);
+  if (button.matches('.app-next')) {
+    if (key==='kelapa' && !i && state.product!==Number(data.product)) {
+      state.product=Number(data.product);
+      state.qty=1;
+    }
+    return advance(i);
+  }
   if ('go' in data) return visit(Number(data.go));
   if ('decline' in data) {
     state.retry=true;
     return visit(3);
   }
   const index = [...phone.querySelectorAll('button')].indexOf(button);
+  if ('favorites' in data) state.favorites=!state.favorites;
+  if ('save' in data) {
+    const id = Number(data.save);
+    state.saved=state.saved.includes(id)?state.saved.filter(n=>n!==id):[...state.saved,id];
+  }
   if (data.field) {
     state[data.field]=typeof state[data.field]==='number'?Number(data.value):data.value;
     if (data.field==='budget') state.qty=Math.min(state.qty,state.budget/2);

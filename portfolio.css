@@ -177,9 +177,9 @@ dt{margin-bottom:7px}
 .decision-note h3{margin-top:12px}
 .material-study img{width:100%;height:clamp(190px,23vw,300px);object-fit:cover}
 .material-study figcaption{display:flex;text-align:left;margin:0}
-.material-study span{flex:1;background:#f8f6ec;color:#2d361e;padding:clamp(10px,2vw,22px);font:700 clamp(12px,1.3vw,16px)/1.6 monospace}
-.material-study span:nth-child(2){background:#424f28;color:white}
-.material-study span:last-child{background:#2d361e;color:white}
+.material-study span{flex:1;background:#f9f9f3;color:#595620;padding:clamp(10px,2vw,22px);font:700 clamp(12px,1.3vw,16px)/1.6 monospace}
+.material-study span:nth-child(2){background:#78732b;color:white}
+.material-study span:last-child{background:#595620;color:white}
 .flow-board{scroll-margin-top:20px;padding:clamp(18px,3vw,36px);border:2px solid;border-radius:22px;background:var(--accent);margin:40px 0}
 .flow-board h2{margin:12px 0;font-size:clamp(35px,4vw,54px)}
 .flow-board>p{max-width:730px}
