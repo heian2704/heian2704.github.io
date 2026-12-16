@@ -18,23 +18,22 @@
   <main class="wrap case au-quest story">
     <small>03 / 05 · Higher education · Student motivation</small>
     <h1>AU Quest<span>.</span></h1>
-    <p>Our goal was to help university students improve their academic performance. I designed AU Quest to help them compare grades across terms, spot subjects that need attention and decide where to focus their study time.</p>
+    <p>I designed a grade report that helps students review their academic performance across terms and identify subjects that need more attention.</p>
     <div class="role"><b>VMS D’Code Hackathon winner</b> Lead UX/UI &amp; game systems design · September 2023</div>
     <div class="story-links"><a class="button" href="#full-flow">Explore the full flow ↓</a><a href="#grades">All four terms ↓</a><a href="#process">Design decisions ↓</a></div>
     <img class="showcase" src="screens/quest-cover.webp" alt="AU Quest student progress on a pixel-art campus at dusk" width="1800" height="1120">
     <section class="project-story" id="story">
-      <small>How it started / VMS D’Code Hackathon</small>
-      <h2>What do you do after you check your grades?</h2>
-      <p>Imagine you’ve been waiting for your results all week. You open the university app, look for the subject you were worried about, check the grade and close the app. You might spend less than a minute looking at something you worked on for an entire semester.</p>
-      <p>On September 2 and 3, 2023, our team took that small moment as the starting point for AU Quest. <b>Our goal was to help students improve their academic performance.</b> We wanted to give them a reason to look back at earlier results and think about what they could do differently next term.</p>
-      <h3>My role was to design the rules as well as the screens.</h3>
-      <p>I led the UI/UX and game system design. I mapped how a student would get started, find a chapter, check their courses, earn experience and customize a character. I used AU Spark as a familiar reference for checking grades and Snapchat for the way a personal avatar can make an app feel like your own.</p>
-      <p>I liked the idea of calling an academic year a chapter. It gave us a way to tell a story across several years. But if you’re looking for your second semester of 2022, you shouldn’t have to remember which chapter that was. That’s why the year sits right beside the chapter name.</p>
-      <a class="text-link" href="#lessons">What I learned about rewards ↓</a>
+      <small>VMS D’Code Hackathon / 2–3 September 2023</small>
+      <h2>Organizing results around the academic year</h2>
+      <p>Our team wanted to help students improve their academic performance. We focused on the period after grades come out, when students can still use last term’s results to plan how they’ll study next term.</p>
+      <p>I led the interface and game system design. I mapped the path from opening a report to reviewing a course, then defined how each grade contributes to a student’s character progression.</p>
+      <h3>Keeping the university’s terminology</h3>
+      <p>We called each year a chapter to fit the game. I kept the year next to the chapter number so students could find a familiar term, such as the second semester of 2022, without learning our naming system first.</p>
+      <a class="text-link" href="#lessons">Separating grades from rewards ↓</a>
     </section>
     <section class="design-evidence" aria-label="Hackathon design strategy">
       <div><small>Hackathon pitch / Game design</small>
-        <h3>What would bring a student back?</h3>
+        <h3>Our hypothesis about motivation</h3>
         <p>Our pitch connected motivation, play and academic improvement. I took two familiar habits, checking grades in a university app and changing an avatar in a social app, and put them in one journey.</p>
         <p>The risky assumption was that enjoying the rewards would help students study. I made the grade history useful on its own so the design still serves a student who ignores the game.</p>
       </div>
@@ -46,7 +45,7 @@
       <p>Compare English 1 and English 2 in the first year. Then open the second year to see which courses are still in progress. The profile and wardrobe show how the reward system works.</p>
     </section>
     <section class="brief" id="process">
-      <div><small>Game system / Scoring rules</small><h2>One number can’t tell the whole story.</h2>
+      <div><small>Game system / Scoring rules</small><h2>Failed and withdrawn courses both earn zero XP</h2>
         <p>In my scoring model, A earns 45 XP and A− earns 40. But F and W both earn zero. A future connection to university records would need the actual grade, because XP alone can’t distinguish a withdrawal from a failed course.</p>
       </div>
       <div><table class="points"><caption>Grade to experience conversion</caption>
@@ -56,12 +55,12 @@
     </section>
     <section class="project-story" id="lessons">
       <small>What I learned / Designing a reward system</small>
-      <h2>What if I just want to see my grades?</h2>
-      <p>Designing the wardrobe was fun. I could show a student trying on glasses, changing their look and spending gems. But I kept coming back to the student who opens the app worried about a result. Would that person want to go shopping right now?</p>
-      <p>That question helped me decide which parts of the app should be optional. A student can switch between terms on the grade screen and leave without touching the avatar. If they do buy something later, the cost comes out of their gems. The experience they earned for their coursework stays with them.</p>
-      <p>The biggest lesson for me was how easy it is to measure the wrong thing. A student might return every day to change their character. I’d still want to know whether they noticed a subject they were struggling with and decided to ask for help.</p>
+      <h2>Students can skip the wardrobe</h2>
+      <p>A student checking a difficult result may have little interest in rewards. I kept term navigation on the grade screen so reviewing all four terms takes no interaction with the avatar.</p>
+      <p>I also separated experience points from gems. XP reflects academic progress. Gems pay for accessories. A student can spend the entire gem balance and still see the same record of their coursework.</p>
+      <p>This distinction matters when evaluating the product. Frequent visits to the wardrobe tell us that students enjoy customization. We’d need academic evidence to say whether their study habits or grades improved.</p>
     </section>
-    <section class="verdict"><small>Team result and next test</small><h2>Would reviewing grades change how students study?</h2>
+    <section class="verdict"><small>Team result and next test</small><h2>Evaluating academic progress over a semester</h2>
       <p>Our team won the VMS D’Code Hackathon in September 2023. This walkthrough builds on our competition prototype.</p>
       <p>I’d start by asking students to review a difficult term, identify a course that needs attention and explain what they’d do differently. I’d also ask whether the points encourage them to keep trying after a low grade.</p>
       <p>To evaluate academic performance, I’d compare changes in course grades over a semester for students using AU Quest and students using a standard grade report. I’d track return visits separately as a measure of engagement.</p>

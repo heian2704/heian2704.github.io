@@ -1,4 +1,4 @@
-.booking-board{padding:clamp(18px,3vw,32px);background:#f3e7ff;border:2px solid;border-radius:20px;scroll-margin-top:20px}
+.booking-board{padding:clamp(18px,3vw,32px);background:#efedf2;border-top:2px solid;scroll-margin-top:20px}
 .booking-board h2{font-size:clamp(30px,3vw,44px);margin:12px 0}
 .booking-board h3{margin-top:36px}
 .booking-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px;align-items:start}
@@ -12,7 +12,7 @@
 .study-links{margin-top:30px}
 .study-links a:not(.button):hover{text-decoration:underline}
 .case h2[id]{scroll-margin-top:28px}
-.lab,.tracking-demo{display:grid;grid-template-columns:42% 58%;border:2px solid var(--ink);box-shadow:5px 5px var(--ink);border-radius:22px;overflow:hidden;margin:36px 0;background:white}
+.lab,.tracking-demo{display:grid;grid-template-columns:42% 58%;border-block:1px solid var(--ink);margin:36px 0;background:white}
 .settings,.tracking-copy,.booking-stage{padding:clamp(22px,3vw,42px)}
 .lab h3,.tracking-demo h3{margin:12px 0 20px}
 .lab p,.tracking-demo p,.usage{font-size:16px;line-height:1.55}
@@ -23,7 +23,7 @@
 .options button,.test-actions button{border:1.5px solid var(--ink);font-size:14px;font-weight:750;border-radius:10px;padding:10px 13px;background:white}
 .options button[aria-pressed=true],.test-actions button:first-child{background:var(--ink);color:white}
 .disclosure{margin-top:24px;padding-top:16px;border-top:var(--rule);font-size:13px;color:var(--muted)}
-.booking-stage{display:grid;place-items:center;background:radial-gradient(ellipse at 95% 5%,#f09ebf,transparent 60%),linear-gradient(135deg,#bba2ff,#ffede4)}
+.booking-stage{display:grid;place-items:center;background:#e6e2ea}
 .booking-window,.popup-preview{background:#16131e;color:white;border-radius:19px;box-shadow:0 16px 30px #24143338;overflow:hidden;width:100%}
 .booking-window{padding:clamp(18px,2.2vw,32px);max-width:455px}
 .product-brand{font-weight:800;font-size:20px;letter-spacing:-.035em}
@@ -46,7 +46,7 @@
 #confirm:disabled{background:#3c3845;color:#ccc7d4;cursor:default}
 #confirmed{margin:44px 0}
 #confirmed p{color:#efe7f6}
-.tracking-demo{grid-template-columns:1fr 1fr;gap:5%;align-items:center;background:#eae4ff;padding:clamp(24px,4vw,56px)}
+.tracking-demo{grid-template-columns:1fr 1fr;gap:5%;align-items:center;background:#efedf2;padding:clamp(24px,4vw,56px)}
 .tracking-copy{padding:0}
 .popup-preview{background:radial-gradient(at 100% 0,#593124,transparent 51%),radial-gradient(at 0 100%,#542817,transparent 48%),#0f0a16;border:1px solid #464047}
 .window-dots{padding:13px;background:#22272b}
