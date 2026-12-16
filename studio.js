@@ -1,4 +1,4 @@
-if (document.querySelector('.player')) import('./journeys.js');
+if (document.querySelector('[data-journey]')) import('./journeys.js');
 
 // Small, self-contained reconstructions. No live customer or experiment data.
 const demos = {

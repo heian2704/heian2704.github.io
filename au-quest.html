@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AU Quest | Hein Thant</title>
-  <meta name="description" content="From a winning university hackathon prototype to a new four-screen design for course results and avatar rewards.">
+  <meta name="description" content="A university hackathon winner that connects course grades to chapters, experience points and avatar rewards.">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="icon" href="mark.svg">
   <script type="module" src="studio.js"></script>
@@ -20,39 +20,21 @@
     <h1>AU Quest<span>.</span></h1>
     <p>How can a student spend a reward without losing academic progress? I designed two balances: XP for coursework and gems for an avatar.</p>
     <div class="role"><b>VMS D’Code Hackathon winner</b> Lead UX/UI &amp; game systems design · September 2023</div>
-    <div class="story-links"><a class="button" href="#demo" data-screen="1">Explore all grades ↗</a><a href="#process">See the design process ↓</a></div>
-    <img class="showcase" src="screens/quest-cover.webp" alt="AU Quest student progress on an illustrated pixel-art campus at dusk" width="1800" height="1120">
+    <div class="story-links"><a class="button" href="#full-flow">Explore the full flow ↓</a><a href="#grades">All four terms ↓</a><a href="#process">Design decisions ↓</a></div>
+    <img class="showcase" src="screens/quest-cover.webp" alt="AU Quest student progress on a pixel-art campus at dusk" width="1800" height="1120">
+    <section class="flow-board quest" id="full-flow" data-journey="quest">
+      <small>Interactive walkthrough · Sample student</small>
+      <h2>From chapter to character.</h2>
+      <p>Choose a chapter, check both terms and open your profile. Try an accessory in the wardrobe or go straight back to your grades.</p>
+    </section>
     <section class="brief" id="process">
-      <div><small>01 / The challenge</small><h2>A grade is a result. What comes next?</h2></div>
-      <div><p>During a two-day university hackathon, our team explored a reason to revisit a report card. I organized coursework into chapters and connected each result to the student’s character.</p>
-      <p>The chapter cards made the experience feel like a game. To make it easier to find a specific grade, the walkthrough pairs each chapter with a year and keeps both terms accessible from the grade screen.</p><a class="text-link" href="quest7.webp">View the hackathon screens ↗</a></div>
+      <div><small>Design decisions</small><h2>Can I find a grade without doing the math?</h2></div>
+      <div><p>During a two-day hackathon, I organized coursework into chapters. A chapter name makes the year feel like part of a game, but a student looking for a specific grade still needs the year and term. I put both in the navigation.</p>
+      <p>The grade column translates the sample XP using my points table: 45 XP corresponds to A and 40 XP to A−. Six courses show 60% progress without a final result, so I’ve marked those as pending.</p>
+      <p>I separated an accessory preview from the purchase. The profile shows what’s equipped and the wardrobe distinguishes owned items from items that still cost gems.</p></div>
     </section>
-    <section class="review">
-      <small>Design review / Original Figma</small>
-      <h2>Can I find a grade without doing the math?</h2>
-      <p>The chapter view puts both terms together, so it’s easy to scan a year. But two home cards say “Chapter 2”, and the transcript shows XP instead of letter grades. A student looking for English 1 has to know that 40 XP means A−.</p>
-      <p>I’d keep the two-term view, check the chapter labels against the year and show the grade beside XP. The profile also needs to distinguish owned items from items for sale: the same glasses appear in inventory and in the editor with a price.</p>
-      <div class="sources"><a href="#demo" data-original="0">Chapter cards ↗</a><a href="#demo" data-original="1">2022 record ↗</a><a href="#demo" data-original="2">2023 record ↗</a><a href="#demo" data-original="3">Inventory ↗</a></div>
-    </section>
-    <div class="chapter">
-      <div><small>02 / Chapters → Terms</small><h2>Read the full academic record.</h2>
-        <p>Chapter 1 covers 2022. Chapter 2 covers 2023. Each term contains six courses. Students can switch terms directly to compare course results and earned XP.</p>
-        <p>My original screens showed progress and XP. Here, the grade column uses the original points table: 45 XP corresponds to A and 40 XP to A−. The six courses still at 60% show progress instead of an assumed grade.</p>
-        <a href="#demo" data-screen="1">Browse all four terms ↗</a></div>
-      <figure><img src="screens/quest-0.webp" alt="Chapter choices for 2022 and 2023" loading="lazy"><img src="screens/quest-1.webp" alt="Six course grades and XP in the second term of 2022" loading="lazy"><figcaption>Choose chapter <span>→</span> Term grades</figcaption></figure>
-    </div>
-    <div class="chapter">
-      <div><small>03 / Preview → Equip</small><h2>Spend gems. Keep the XP.</h2>
-        <p>Choosing an item previews it on the character. The student can switch between glasses and a hat before committing. The prices sit beside the items.</p>
-        <p>After the purchase, the profile puts the new gem balance next to the unchanged XP. Students who only want their result can skip the wardrobe and keep all their gems.</p>
-        <a href="#demo" data-screen="2">Try on the hat ↗</a></div>
-      <figure><img src="screens/quest-2.webp" alt="Avatar preview and two gem prices" loading="lazy"><img src="screens/quest-3.webp" alt="Glasses equipped with 270 XP unchanged" loading="lazy"><figcaption>Wardrobe <span>→</span> Profile</figcaption></figure>
-    </div>
-    <section id="demo" class="try"><small>04 / Interactive walkthrough · Sample record</small><h2>Explore both chapters.</h2><p>Choose a chapter and term, then open the wardrobe or go straight to the profile.</p></section>
-    <div class="player" data-journey="quest"><img src="screens/quest-cover.webp" alt="AU Quest progress and wardrobe"></div>
-    <section class="verdict"><small>05 / Team result and next test</small><h2>Winning was the start of the question.</h2>
-      <p>Our team won the VMS D’Code Hackathon in September 2023. That recognized the original prototype. To test the redesign, I’d ask students to find a grade, explain the two balances and skip the wardrobe. I’d also ask how the experience feels after a disappointing grade.</p>
-      <div class="sources"><a href="wardrobe.webp">Original chapter and wardrobe designs ↗</a></div>
+    <section class="verdict"><small>Team result and next test</small><h2>Would students come back after a difficult term?</h2>
+      <p>Our team won the VMS D’Code Hackathon in September 2023. This walkthrough refines the competition prototype. I’d ask students to find a grade, explain the two balances and skip the wardrobe, then ask how the experience feels after a disappointing result.</p>
     </section>
     <a class="next" href="toway.html"><small>Next project</small>TOWAY →</a>
   </main>

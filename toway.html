@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TOWAY | Hein Thant</title>
-  <meta name="description" content="Follow one roadside assistance request through customer, dispatch and operator screens in Thailand.">
+  <meta name="description" content="Follow a roadside assistance request in Thailand from vehicle details to the completed service record.">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="icon" href="mark.svg">
   <script type="module" src="studio.js"></script>
@@ -18,47 +18,23 @@
   <main class="wrap case toway story">
     <small>04 / 05 · UX research · Service design</small>
     <h1>TOWAY<span>.</span></h1>
-    <p>A stranded driver should only have to explain the breakdown once. I designed how the pickup location, vehicle and issue travel from customer to dispatcher to operator.</p>
-    <div class="role"><b>Service concept</b> UX designer &amp; researcher · 4 weeks · Thailand</div>
-    <div class="story-links"><a class="button" href="#demo">Try a request ↗</a><a href="#process">See the design process ↓</a></div>
+    <p>A stranded driver should only have to explain the breakdown once. I designed how the vehicle, pickup location and issue travel from customer to dispatcher to operator.</p>
+    <div class="role"><b>Service prototype</b> UX designer &amp; researcher · 4 weeks · Thailand</div>
+    <div class="story-links"><a class="button" href="#full-flow">Follow the full request ↓</a><a href="#process">Design decisions ↓</a></div>
     <img class="showcase" src="screens/tow-cover.webp" width="1800" height="1120" alt="The pickup, dispatcher and assigned driver views of one job">
+    <section class="flow-board tow" id="full-flow" data-journey="tow">
+      <small>Interactive walkthrough · Sample trip</small>
+      <h2>Follow request #234.</h2>
+      <p>Check the vehicle, choose a pickup and see the job from the operator’s side. Try declining the first offer, then follow the replacement truck through to the service history.</p>
+    </section>
     <section class="brief" id="process">
-      <div><small>01 / The problem</small><h2>Who’s coming to help?</h2></div>
-      <div><p>When a vehicle breaks down, calling multiple hotlines means repeating the same location and problem. A customer still might not know if anyone has accepted the job.</p>
-      <p>I mapped three roles around one request. A customer needs reassurance, a dispatcher needs to spot an unassigned job and an operator needs enough information to decide whether to take it.</p></div>
+      <div><small>Design decisions</small><h2>Who’s coming to help?</h2></div>
+      <div><p>Calling multiple hotlines means repeating the same location and problem. Even after a call, the customer might not know whether a truck is on the way. I mapped what each person needs to know at each handoff.</p>
+      <p>Two entrances can share an address. I paired the map with named pickup points and carried the chosen entrance into the operator’s report. Dispatch can reassign a declined job without asking the customer to start over.</p>
+      <p>Once accepted, the driver’s name, truck plate and arrival estimate take priority. The same service ID connects tracking, feedback and history so a customer can identify the right trip later.</p></div>
     </section>
-    <section class="review">
-      <small>Design review / Original Figma</small>
-      <h2>Who has accepted the request?</h2>
-      <p>The operator’s report brings the car, route, problem and fee together. Once a truck is assigned, service ID 234 connects tracking, feedback and history. That gives the customer a reference if they need help later.</p>
-      <p>The original sequence jumps from requesting help to the operator’s decision. The customer can’t tell whether dispatch received the request while they wait. I’d show the ID immediately and keep it visible if the first operator declines. I’d also check whether drivers can find a decline action as easily as Accept.</p>
-      <div class="sources"><a href="#demo" data-original="1">Request ↗</a><a href="#demo" data-original="2">Operator report ↗</a><a href="#demo" data-original="3">Tracking ↗</a><a href="#demo" data-original="5">History ↗</a></div>
-    </section>
-    <div class="chapter">
-      <div><small>02 / Customer</small><h2>Choose a landmark, then check the pin.</h2>
-        <p>Two entrances can share an address. The redesign pairs the map with named pickup points. A customer can switch gates before sending the request and review the cost and destination.</p>
-        <p>After submission, a request number replaces the action button. The search screen makes clear that a truck hasn’t been assigned yet.</p>
-        <a href="#demo" data-screen="0">Move the pickup pin ↗</a></div>
-      <figure><img src="screens/tow-0.webp" alt="Pickup map with two entrances" loading="lazy"><img src="screens/tow-1.webp" alt="Searching for an operator for request 234" loading="lazy"><figcaption>Confirm pickup <span>→</span> Find a truck</figcaption></figure>
-    </div>
-    <div class="chapter">
-      <div><small>03 / Dispatch → Operator</small><h2>Pass the job, not the problem.</h2>
-        <p>Dispatch sees the available truck. The operator sees the pickup, issue, destination and fee. Both views carry the same request number.</p>
-        <p>When a driver is unavailable, dispatch can reassign the existing job. The customer doesn’t have to describe the breakdown twice.</p>
-        <a href="#demo" data-screen="1">Simulate an unavailable driver ↗</a></div>
-      <figure><img loading="lazy" src="screens/tow-2.webp" alt="Dispatcher matching an available truck"><img loading="lazy" src="screens/tow-3.webp" alt="Operator reviewing the route and fee"><figcaption>Dispatch queue <span>→</span> Operator decision</figcaption></figure>
-    </div>
-    <div class="chapter">
-      <div><small>04 / Customer</small><h2>Identify the right truck.</h2>
-        <p>After acceptance, the driver’s name, plate and arrival estimate become the priority. I kept the pickup point visible so the customer can check where to wait.</p>
-        <p>The receipt carries the route, fee and job ID forward. The customer can rate this trip or reference it later.</p>
-        <a href="#demo" data-screen="4">Follow the assigned truck ↗</a></div>
-      <figure><img loading="lazy" src="screens/tow-4.webp" alt="Assigned truck with arrival estimate"><img loading="lazy" src="screens/tow-5.webp" alt="Trip receipt and rating controls"><figcaption>Truck assigned <span>→</span> Receipt</figcaption></figure>
-    </div>
-    <section id="demo" class="try"><small>05 / Interactive redesign · 6 screens</small><h2>Follow request #234.</h2><p>Choose a pickup point and follow it through the dispatch queue, driver acceptance and trip receipt.</p></section>
-    <div class="player" data-journey="tow"><img src="screens/tow-cover.webp" alt="TOWAY redesign"></div>
-    <section class="verdict"><small>06 / Proposed usability test</small><h2>Would you call again?</h2>
-      <p>I’d ask a participant to request help from an unfamiliar exit and simulate a declined job. Can they tell who is responsible for the next step? I’d also test a dropped connection after submission with dispatch staff, checking whether a retry creates a duplicate request.</p>
+    <section class="verdict"><small>Proposed usability test</small><h2>Would you call again?</h2>
+      <p>I’d ask a participant to request help from an unfamiliar exit and simulate a declined job. Can they tell who is responsible for the next step? I’d also test a dropped connection with dispatch staff to see whether a retry creates a duplicate request.</p>
     </section>
     <a class="next" href="kelapa.html"><small>Next project</small>Kelapa Studio →</a>
   </main>

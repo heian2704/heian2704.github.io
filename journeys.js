@@ -1,181 +1,263 @@
-import { mountConcept } from './concepts.js';
-
-// Each action references a point (percent of screen width and height) on a Figma frame.
-const journeys = {
-  snow: [
-    ['shop', 'Host', 'Open the shop', 'A host serving several teams needs to check balances without opening every account. Select Team 01 to switch to the player’s view.', 'Choose Team 01', 25, 49],
-    ['trade', 'Player', 'Buy the paper', 'Check the price against the team balance, then buy a sheet. The team collects the real paper at the booth.', 'Buy paper', 55, 46],
-    ['craft', 'Player', 'Make a snowflake', 'The clock stays visible while students cut and fold. They can put the phone down until the round changes.', 'Finish crafting', 50, 24],
-    ['sell', 'Player', 'The shop reopens', 'The storefront replaces the snowman. The instruction below the timer makes the change clear even without color.', 'Open the shop', 93, 11],
-    ['trade', 'Player', 'Submit the work', 'The finished snowflake sits above the submit button so the team can check the photo before sending it.', 'Send snowflake', 50, 85],
-    ['team', 'Host', 'Check the trade', 'The host can cross-check the submitted work against the team’s transactions before closing the round.', 'See final standings', 50, 39],
-    ['podium', 'Results', 'Find your team', 'The top three get a full row each. Compact cards let the rest of the class find their own score quickly.', 'Play again', 50, 94]
-  ],
-  quest: [
-    ['home', 'Student', 'Open a result', 'A student returning after grades are posted can go straight to the completed chapter from notifications.', 'Open Chapter 1', 47, 76],
-    ['normal', 'Chapter 1 · Normal', 'Review both terms in 2022', 'Each course has a progress bar and earned XP. English 1 earned 40 XP, while Cloud Computing earned 45 XP.', 'Open Chapter 2', 50, 9],
-    ['hard', 'Chapter 2 · Hard', 'Review both terms in 2023', 'The first term shows earned XP. The second term shows progress without final grades. Open the profile to see the character and inventory.', 'View profile', 6, 9],
-    ['profile', 'Student', 'Separate XP from items', 'The level bar records academic progress. The inventory below holds items students can change without losing experience.', 'Edit avatar', 92, 10],
-    ['avatar', 'Wardrobe', 'Pick an accessory', 'The wardrobe shows prices in gems. This sample lets you preview an item without changing the student’s record.', 'Try glasses', 13, 79, ['Try hat', 35, 79]]
-  ],
-  tow: [
-    ['vehicle', 'Customer', 'Confirm the vehicle', 'A photo and license plate help the customer catch a wrong vehicle before the operator sends a truck.', 'Save vehicle', 74, 96],
-    ['request', 'Customer', 'Check the pickup', 'Both addresses and the issue stay visible with the map. The customer can review the entire request before sending it.', 'Request tow', 50, 95],
-    ['report', 'Operator', 'Decide on the job', 'Switch to the operator’s side. The same route now appears with vehicle details, distance and fee so the operator can decide whether to accept.', 'Accept job', 70, 88],
-    ['tracking', 'Customer', 'Track the truck', 'Back with the customer, the map now answers a different question: who is coming and when? The operator and contact options stay together.', 'Simulate arrival', 60, 47],
-    ['feedback', 'Customer', 'Rate the service', 'The service ID and driver stay attached to the review. Choose a star rating for this demo.', 'Submit rating', 50, 91],
-    ['history', 'Completed', 'Find the record', 'The completed job keeps its service ID, route and price together. A customer following up later can identify the right trip.', 'Start another trip', 9, 8]
-  ],
-  kelapa: [
-    ['browse', 'Collection', 'Find a coconut lamp', 'I led with finished objects. A shopper looking for lighting can recognize a lamp before learning where the material came from.', 'View coconut lamp', 27, 52],
-    ['lamp', 'Product', 'Look at the material', 'The room photo shows the light pattern. The material strip below it explains how the shell became a shade. The price stays next to Buy.', 'Buy lamp', 85, 94],
-    ['cart', 'Cart', 'Keep one lamp', 'Two lamps are in the sample cart. Remove the extra one before reviewing delivery and payment.', 'Remove duplicate', 88, 37],
-    ['delivery', 'Checkout', 'Check the total', 'The item costs IDR 50,000. Delivery adds IDR 10,000. Showing the breakdown before the last tap makes the total easy to verify.', 'Place demo order', 50, 94]
-  ]
-};
-
-const player = document.querySelector('.player');
-const steps = journeys[player.dataset.journey];
-player.innerHTML = `
-  <div class="device-stage">
-    <div class="device">
-      <img alt="">
-      <div class="interaction"></div>
-      <button class="spot" type="button"></button>
-    </div>
-  </div>
-  <div class="guide">
-    <small>Interactive prototype · Figma</small>
-    <div class="timeline"></div>
-    <div aria-live="polite" aria-atomic="true">
-      <small class="position"></small>
-      <h2></h2><p></p>
-    </div>
-    <div class="journey-actions">
-      <button class="previous" aria-label="Previous screen">←</button>
-      <button class="advance button"></button>
-    </div>
-    <div class="guide-footer">Tap a marker or use the arrows. Sample data.</div>
-  </div>`;
-const get = selector => player.querySelector(selector);
-const spot = get('.spot');
-const interaction = get('.interaction');
-let current = 0;
-let stars = 5;
-const tabs = steps.map(([file, ,title], index) => {
-  const tab = document.createElement('button');
-  tab.setAttribute('aria-label', `Step ${index + 1}: ${title}`);
-  tab.onclick = () => show(index);
-  get('.timeline').append(tab);
-  return tab;
-});
-
-function mark(button, label, x, y) {
-  button.style.left = `${x}%`;
-  button.style.top = `${y}%`;
-  button.setAttribute('aria-label', label);
+// Each case study renders one sequence. All screens share the same sample session.
+const board = document.querySelector('[data-journey]');
+const key = board.dataset.journey;
+const row = (label,value) => `<div class="line"><span>${label}</span><b>${value}</b></div>`;
+const card = content => `<div class="slab">${content}</div>`;
+const choice = (field,value,label) => `<button class="choice" data-field="${field}" data-value="${value}" aria-pressed="${state[field]===value}">${label}</button>`;
+const choices = (field,values) => `<div class="budgets">${values.map(n=>choice(field,n,n)).join('')}</div>`;
+const quantity = max => `<div class="stepper">
+  <button data-change="-1" aria-label="Decrease quantity" ${state.qty===1?'disabled':''}>−</button>
+  <b>${state.qty}</b>
+  <button data-change="1" aria-label="Increase quantity" ${state.qty===max?'disabled':''}>+</button></div>`;
+const photo = (name,alt) => `<img class="product-photo" src="screens/${name}.webp" alt="${alt}">`;
+const scene = `<div class="mountains" aria-hidden="true">
+  <svg viewBox="0 0 320 150" preserveAspectRatio="none">
+    <path fill="#9bd5f7" d="M0 110 76 39 168 124 252 30 320 98V150H0Z"/>
+    <path fill="white" d="M49 64 76 39 108 69 85 59 79 68 70 57ZM217 67 252 30 293 71 254 56 244 65 239 57Z"/>
+    <path fill="#538ecc" d="M0 80 100 132 171 104 230 132 320 76V150H0Z"/>
+    <path fill="#174269" d="M0 96 13 115 6 115 22 136H0ZM270 142 284 120 278 120 288 104 284 104 295 84 306 104 302 104 313 120 307 120 320 142Z"/>
+    <path fill="#eff9ff" d="M0 124Q68 111 160 136T320 124V150H0Z"/>
+  </svg></div>`;
+const mountain = (label,value) => `<div class="landscape">${scene}<small>${label}</small><strong>${value}</strong></div>`;
+function snow() {
+  const {budget,team,qty,price,open} = state;
+  const cost = qty*2;
+  const balance = budget-cost;
+  const score = balance+price;
+  const teams = [1,2,3].map(n=>[`Team 0${n}`,n===team?score:budget+[1,2,-2][n-1]]).sort((a,b)=>b[1]-a[1]);
+  const name = `Team 0${team}`;
+  const paper = `${qty} ${qty===1?'sheet':'sheets'} of paper`;
+  const ledger = row('Starting balance',`${budget} tokens`)+row(`Paper × ${qty}`,`−${cost} tokens`);
+  return [
+    ['Round setup','Open shop',mountain('Host · Room 0123','3 teams')+`<b>Tokens per team</b>${choices('budget',[6,8,10])}`+
+      card(row('Craft time','3 minutes')+row('Paper','2 tokens')+row('Sale values','1 / 3 / 5')),'Give every team the same starting budget and show the price rules up front.'],
+    ['Host shop','Open team wallet',mountain('Room 0123 · Stock','32 sheets')+
+      [1,2,3].map(n=>choice('team',n,`Team 0${n} · ${budget} tokens`)).join(''),'Select the team at the counter. Its number follows the transaction through to the leaderboard.'],
+    ['Supply shop','Buy paper',mountain(`${name} · Round 1`,`${budget} tokens`)+
+      card(`<div class="line"><div><b>Craft paper</b><div>2 tokens / sheet</div></div><i class="paper-stack"></i></div><div class="line">Sheets ${quantity(budget/2)}</div>`)+
+      card(row('Purchase',`${cost} tokens`)+row('Balance after',`${balance} tokens`)),'The quantity stops at the wallet limit. Teams can check what they’ll have left before buying.'],
+    ['Pickup receipt','Show host',mountain('Ready for pickup',name)+card(`<small>Order 01 · Paid</small><strong>${paper}</strong>${ledger}${row('Balance',`${balance} tokens`)}`),'The team shows the paid receipt to collect real paper at the booth.'],
+    ['Booth check','Confirm pickup',mountain('Shop host · Order 01',name)+card(`<strong>${paper}</strong>${row('Paid',`${cost} tokens`)}${row('Stock after pickup',`${32-qty} sheets`)}Match the team and hand over the paper.`),'The host confirms the physical handoff separately from payment.'],
+    ['Craft round','Open selling round',mountain('Craft time',`<span role="timer">${clockText()}</span>`)+
+      card(`<b>Fold a snowflake</b><div class="flake" aria-hidden="true">❄</div>Use one sheet. Keep your work for the shop.`)+
+      `<button class="choice" data-clock>${timer?'Pause timer':!state.started?'Start timer':remaining?'Resume timer':'Restart timer'}</button>`,'A large clock lets the team check time while folding. The host can pause the round.'],
+    ['Shop reopened','Send snowflake',mountain(`${name} · Time to sell`,'Shop open')+card(`${photo('paper-flake','Folded paper snowflake on display')}<b>One finished snowflake</b>Check the photo before sending.`),'The storefront opens for selling. Teams submit a photo of the work they bring to the host.'],
+    ['Review sale','Approve transfer',photo('paper-flake','Submitted snowflake')+`<b>${name} · Award tokens</b>${choices('price',[1,3,5])}`+
+      card(row('Paper purchase',`−${cost} tokens`)+row('Current balance',`${balance} tokens`)+row('After transfer',`${score} tokens`)),'The host checks the work and chooses a value. Only the approval button transfers tokens.'],
+    [open?'Round active':'Close round?',open?'Review closing':'End round',mountain('Timekeeper · Round 1',open?'Shop open':'3 teams')+
+      card(row('Open trades','0')+row(name,`${score} tokens`)+(open?'Scores are saved. The shop stays available.':'Closing the shop locks all three scores.'))+
+      (open?'':'<button class="choice" data-open>Keep round open</button>'),'Review open trades before closing the round. A separate confirmation protects everyone’s score.'],
+    ['Round result','Play again',mountain(`${name} · Final balance`,`${score} tokens`)+
+      card(teams.map(([label,total],i)=>`<div class="rank ${label===name?'mine':''}">${row(`${i+1}　${label}`,`${total} tokens`)}</div>`).join(''))+
+      card(ledger+row('Snowflake sale',`+${price} tokens`)),'The selected team’s transaction log explains its place in the final standings.']
+  ];
 }
 
-function show(index) {
-  current = index;
-  const [file, role, title, description, action, x, y, alternative] = steps[index];
-  get('img').src = `screens/${file}.webp`;
-  get('img').alt = `${role}: ${title}`;
-  get('.position').textContent = `${index + 1} / ${steps.length} · ${role}`;
-  get('h2').textContent = title;
-  get('p').textContent = description;
-  get('.previous').disabled = index === 0;
-  get('.advance').textContent = `${action} →`;
-  tabs.forEach((tab, i) => tab.setAttribute('aria-current', i === index ? 'step' : 'false'));
-  interaction.replaceChildren();
-  spot.hidden = false;
-  mark(spot, action, x, y);
-  if (alternative) {
-    const other = document.createElement('button');
-    other.className = 'spot';
-    mark(other, ...alternative);
-    other.onclick = () => finish('Hat');
-    interaction.append(other);
-  }
-  if (file === 'feedback') {
-    const rating = document.createElement('div');
-    rating.className = 'rating';
-    for (let i = 1; i <= 5; i++) {
-      const star = document.createElement('button');
-      star.textContent = '★';
-      star.setAttribute('aria-label', `${i} out of 5`);
-      star.onclick = () => {
-        stars = i;
-        [...rating.children].forEach((button, j) => {
-          button.classList.toggle('gold', j < stars);
-          button.setAttribute('aria-pressed', j + 1 === stars);
-        });
-      };
-      rating.append(star);
+const chapters = [
+  [['English 1','Programming','Computer Network','Business System','Maths','Ethics'],
+   ['English 2','Programming 2','Cloud Computing','Database System','Stats','ASEAN Way']],
+  [['English 3','Programming 3','Cisco Networking','Business Planning','Software Engineering','Design Thinking'],
+   ['English 4','Operating System','Computer Architecture','Data Structure','Software Engineering','iOS Development']]
+];
+function record(chapter,term) {
+  const pending = chapter===1 && term===1;
+  const courses = chapters[chapter][term].map((name,i)=>{
+    const xp = !chapter && !term && !i ? 40 : 45;
+    return `<div class="course"><b>${name}</b><span>${pending?'Pending':xp===40?'A−':'A'}</span><span>${pending?'60%':'+'+xp}</span></div>`;
+  }).join('');
+  return `<div class="grade-list"><div class="course"><b>Course</b><span>Grade</span><span>${pending?'Progress':'XP'}</span></div>${courses}</div>`;
+}
+const accessories = {glasses:['Glasses',100],hat:['Sun hat',150]};
+function quest() {
+  const {chapter,term,item,equipped,gems,owned} = state;
+  const avatar = look => `<div class="quest-sky"><span class="pixel-face ${look}"><i></i></span><b>LV. 02</b></div>`;
+  const stats = `<div class="slab stats">${row('✦ 270 XP',`◆ ${gems} gems`)}<progress max="540" value="270" aria-label="Level progress"></progress>270 / 540 XP to level 3</div>`;
+  const tabs = (field,labels) => `<div class="term-tabs">${labels.map((label,i)=>`<button data-field="${field}" data-value="${i}" aria-pressed="${state[field]===i}">${label}</button>`).join('')}</div>`;
+  const [label,cost] = accessories[item];
+  const price = owned.includes(item)?0:cost;
+  const look = equipped ? accessories[equipped][0] : 'Classic look';
+  return [
+    ['My progress','View all grades',avatar(equipped)+stats+`<div class="items">${choice('chapter',0,'Chapter 1 · 2022')}${choice('chapter',1,'Chapter 2 · 2023')}</div>`,'Each chapter pairs a year with two terms, so students can find a course without opening their rewards.'],
+    ['My grades','View profile',tabs('chapter',['Ch. 1 · 2022','Ch. 2 · 2023'])+tabs('term',['Term 1','Term 2'])+record(chapter,term)+
+      '<button class="skip" data-go="0">Back to chapters</button>','Grades sit beside earned XP. A course still in progress shows completion instead of a predicted result.'],
+    ['My profile','Edit avatar',avatar(equipped)+stats+card(`<small>Equipped</small><strong>${look}</strong>${row('Inventory',`${owned.length} / 2 items`)}<button class="skip" data-go="1">Return to my grades</button>`),'The academic record is always accessible. Students can leave the profile without spending gems.'],
+    ['Wardrobe',price>gems?'Return to profile':`Equip ${label.toLowerCase()}`,avatar(item)+stats+
+      `<div class="items">${Object.entries(accessories).map(([id,[name,value]])=>choice('item',id,`${name} · ${owned.includes(id)?'Owned':value+' gems'}`)).join('')}</div>
+      <b>${price>gems?'Not enough gems':`${gems-price} gems after equipping`}</b>`,'Preview accessories before committing. Owned items can be equipped again at no extra cost.'],
+    ['My look','Restart quest',avatar(equipped)+stats+card(`<small>${equipped?'Equipped':'No gems spent'}</small><strong>${look}</strong><button class="skip" data-go="2">View profile</button>`),'The saved look appears on the profile and home screen. The 270 XP stays unchanged.']
+  ];
+}
+
+function tow() {
+  const {pickup,retry,rating} = state;
+  const gate = pickup==='east'?'East gate':'Main entrance';
+  const driver = retry?'Nok':'Mai';
+  const truck = retry?'TW 508':'TW 234';
+  const map = `<div class="street ${pickup==='east'?'east':''}" role="img" aria-label="Pickup at ${gate}"><i></i></div>`;
+  const route = card(row('Pickup',gate)+row('Drop-off','Silom Garage')+row('Tow fee','฿500'));
+  const status = (title,message)=>`<div class="dispatch"><small>Service #234</small><strong>${title}</strong>${message}</div>`;
+  return [
+    ['My vehicle','Save vehicle',card(photo('mustang','Red Mustang Shelby GT')+'<strong>Mustang Shelby GT</strong>'+row('Plate','M-12345')+row('Color','Red')+row('Gearbox','Automatic')),'A photo and plate help the customer check the car before a truck is dispatched.'],
+    ['Request a tow','Request tow',map+'<b>Pickup on Sukhumvit Rd.</b>'+choice('pickup','main','Main entrance')+choice('pickup','east','East gate')+
+      card(row('To','Silom Garage')+row('Engine failure','฿500')),'A named entrance gives the driver a more precise meeting point than the street address alone.'],
+    ['Finding a truck','View dispatch',status(retry?'Reassigning':'Searching…','Request received. No need to send another.')+route+
+      (retry?'<b>First operator unavailable.</b>':'<button class="choice" data-retry>Simulate unavailable driver</button>'),'The customer gets a reference number immediately, even while the request is waiting for a driver.'],
+    ['Dispatch queue','Offer job',status(retry?'Reassign':'New request','Engine failure · Sukhumvit Rd.')+route+card(row('Available truck',truck)+row('Driver',driver)),'A declined job goes back to dispatch with the pickup, fee and reference number intact.'],
+    ['Incoming job','Accept job',map+card(`<small>Operator · ${driver} · #234</small><b>Mustang · M-12345</b>Engine failure · Sukhumvit Rd.`)+route+
+      (retry?'<b>Reassigned offer</b>':'<button class="choice" data-decline>Decline job</button>'),'The operator checks the vehicle, problem and route before accepting the offer.'],
+    ['Truck tracking','Simulate arrival',map+card(`<small>Truck · ${truck}</small><strong>Arriving in 8 min</strong>${driver} · Service #234`)+route,'The customer sees the assigned driver, plate and arrival estimate together with the pickup point.'],
+    ['Trip feedback',rating?'Submit rating':'Skip rating',status('Trip complete',`${driver} · Delivered to Silom Garage`)+route+
+      `<b>Rate the trip</b><div class="trip-stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} stars" data-rate="${i}" aria-pressed="${rating===i}">${i<=rating?'★':'☆'}</button>`).join('')}</div>`,'A rating belongs to a specific service. The customer can also skip it and open the record.'],
+    ['Service history','New request',status('Completed',`${driver} · ${truck}`)+route+card(row('Vehicle','M-12345')+row('Rating',rating?`${rating} / 5`:'Not rated')),'The completed trip keeps its service ID, route, driver and fee for future questions.']
+  ];
+}
+
+const products = [
+  ['Coconut lamp','pendant',50000,'Light filters through the pattern cut into the reclaimed shell.'],
+  ['Plant hanger','planter',60000,'A suspended coconut shell holds a small trailing plant.'],
+  ['Coconut bowl','bowl',20000,'The polished interior follows the natural curve of the shell.']
+];
+const money = n=>`IDR ${n.toLocaleString('en-US')}`;
+function kelapa() {
+  const {product,qty,delivery} = state;
+  const [name,image,price,description] = products[product];
+  const fee = delivery==='fast'?20000:10000;
+  const total = qty*price+fee;
+  const detail = product===0?'<div class="lamp-photo" role="img" aria-label="Pendant lamps lighting a room"></div>':photo(image,name);
+  const summary = card(row(`Items × ${qty}`,money(qty*price))+row('Delivery',money(fee))+row('Total',money(total)));
+  return [
+    ['Collection','View product','<small>Reclaimed shell · Homeware</small>'+products.map(([title,src,cost],i)=>choice('product',i,`${photo(src,title)}<span>${title}<br>${money(cost)}</span>`)).join(''),'The collection leads with finished objects. Choose a lamp, plant hanger or bowl to inspect the material.'],
+    [name,'Add to bag',detail+card(`<small>Reclaimed coconut</small>${description}${row('Price',money(price))}`)+
+      '<button class="choice" data-go="0">Back to collection</button>','The photo shows the object in use. Material and price stay close to the purchase action.'],
+    ['Shopping bag','Review delivery',card(`${photo(image,name)}<div class="line"><b>${name}</b>${quantity(5)}</div>`)+summary,'One quantity control replaces duplicate rows. The subtotal changes before the shopper goes to checkout.'],
+    ['Checkout','Place demo order',card(row('Ship to','Bangkok, TH')+row('Payment','Visa •• 0326'))+choice('delivery','standard','Standard · 3 days')+choice('delivery','fast','Express · 1 day')+summary+'No payment will be taken.','Compare delivery speed and cost before committing. The total includes the selected shipping fee.'],
+    ['Order receipt','Shop again',card(`${photo(image,name)}<small>Order confirmed · Sample</small>${row(`${name} × ${qty}`,money(total))}`)+
+      card('<b>Our pledge</b>5% of profit would support sustainable development. No extra charge.'),'The proposed contribution comes from profit. It’s explained separately from what the shopper pays.']
+  ];
+}
+
+const [brand,build] = {snow:['❄ Snowflake',snow],quest:['✦ AU Quest',quest],tow:['↗ TOWAY',tow],kelapa:['◒ Kelapa Studio',kelapa]}[key];
+const initial = ()=>({qty:1,budget:10,team:1,price:5,open:false,chapter:0,term:1,item:'glasses',equipped:'',owned:[],gems:200,pickup:'main',rating:0,retry:false,product:0,delivery:'standard'});
+let state = initial();
+let remaining = 180;
+let timer;
+const clockText = ()=>[Math.floor(remaining/60),remaining%60].map(n=>String(n).padStart(2,'0')).join(':');
+function stopClock() {
+  clearInterval(timer);
+  timer = null;
+}
+function startClock() {
+  if (timer) return;
+  state.started=true;
+  if (!remaining) remaining=180;
+  const end = Date.now()+remaining*1000;
+  timer = setInterval(()=>{
+    remaining = Math.max(0,Math.ceil((end-Date.now())/1000));
+    board.querySelector('[role=timer]').textContent = clockText();
+    if (!remaining) {
+      stopClock();
+      board.querySelector('[data-clock]').textContent='Restart timer';
     }
-    interaction.append(rating);
-    rating.children[stars - 1].click();
-  }
-  if (file === 'history') get('p').textContent += ` Sample rating: ${stars}/5.`;
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    get('img').animate([{opacity:.4, transform:'translateX(6%)'}, {opacity:1, transform:'none'}], {duration:230});
+  },1000);
 }
-
-function finish(item) {
-  interaction.innerHTML = `<div class="receipt"><small>Demo complete</small><strong></strong><span></span><button class="button">Restart ↻</button></div>`;
-  get('.receipt strong').textContent = item ? `${item} selected` : 'Order placed';
-  get('.receipt span').textContent = item ? 'Your course progress stays the same.' : '1 coconut lamp · IDR 60,000 including delivery. No payment was taken.';
-  get('.receipt button').onclick = () => show(0);
-  spot.hidden = true;
-  get('.advance').textContent = 'Restart ↻';
-  get('.receipt button').focus({preventScroll:true});
-}
-function next() {
-  const file = steps[current][0];
-  if (spot.hidden) return show(0);
-  if (file === 'avatar') return finish('Glasses');
-  if (file === 'delivery') return finish();
-  show((current + 1) % steps.length);
-}
-spot.onclick = get('.advance').onclick = next;
-get('.previous').onclick = () => show(Math.max(0, current - 1));
-player.addEventListener('keydown', event => {
-  if (event.key === 'ArrowRight') next();
-  if (event.key === 'ArrowLeft') get('.previous').click();
+const grid = document.createElement('div');
+grid.className = 'flow-grid';
+board.append(grid);
+const phones = build().map((_,i)=>{
+  const article = document.createElement('article');
+  article.innerHTML = `<div class="device"><div class="app ${key==='quest' && i===1?'grades-open':''}">
+    <div class="app-bar"><b>${brand}</b><span></span></div>
+    <div class="app-title"></div><div class="app-content"></div>
+    <button class="app-next"></button></div></div><p></p>`;
+  grid.append(article);
+  return article;
 });
-show(0);
-const gallery = document.createElement('section');
-gallery.id = 'originals';
-gallery.className = 'original-board';
-gallery.innerHTML = `<small>Original Figma · ${steps.length} steps</small>
-  <h2>Original screens</h2><p>Select any screen to open that step in the guided walkthrough.</p>
-  <div class="original-grid">${steps.map(([file,role,title],i)=>`
-    <a href="#demo" data-original="${i}"><img loading="lazy" src="screens/${file}.webp" alt="${role}: ${title}">
-      <small>0${i+1} / ${role}</small>${title} ↗</a>`).join('')}</div>`;
-document.querySelector('.review').after(gallery);
-document.querySelectorAll('.chapter figure img').forEach((img,i)=>{
-  const link = document.createElement('a');
-  link.href = '#demo';
-  link.dataset.screen = i;
-  img.before(link);
-  link.append(img);
-});
-mountConcept(player);
-// The browser may resolve the bookmark before this module inserts the galleries.
-if (['#full-flow','#originals','#walkthrough','#process','#demo'].includes(location.hash)) {
-  const bookmark = location.hash;
-  document.fonts.ready.then(()=>{
-    if (location.hash === bookmark) document.querySelector(bookmark).scrollIntoView({behavior:'instant'});
+function render() {
+  build().forEach(([title,action,content,note],i)=>{
+    const phone = phones[i];
+    phone.setAttribute('aria-label',title);
+    phone.querySelector('.app-bar span').textContent=`${i+1} / ${phones.length}`;
+    phone.querySelector('.app-title').textContent=title;
+    phone.querySelector('.app-content').innerHTML=content;
+    phone.querySelector('.app-next').textContent=action+' →';
+    phone.querySelector('p').textContent=note;
   });
 }
-document.querySelectorAll('[data-original]').forEach(link => {
-  link.onclick = event => {
-    event.preventDefault();
-    const switcher = document.getElementById('walkthrough');
-    switcher.lastElementChild.click();
-    const index = Number(link.dataset.original);
-    show(index);
-    tabs[index].focus({preventScroll:true});
-    switcher.scrollIntoView({block:'start'});
-  };
+function visit(index) {
+  render();
+  phones.forEach((phone,i)=>phone.querySelector('.device').classList.toggle('current-phone',i===index));
+  const active = phones[index];
+  active.querySelector('.app-next').focus({preventScroll:true});
+  active.querySelector('.device').scrollIntoView({block:'center'});
+}
+function advance(i) {
+  if (i===phones.length-1) {
+    stopClock();
+    state=initial();
+    remaining=180;
+    return visit(0);
+  }
+  if (key==='snow') {
+    if (i===4) startClock();
+    if (i===5) stopClock();
+    if (i===8 && state.open) {
+      state.open=false;
+      return visit(i);
+    }
+  }
+  if (key==='quest' && i===3) {
+    const price = accessories[state.item][1];
+    if (!state.owned.includes(state.item)) {
+      if (state.gems<price) return visit(2);
+      state.gems-=price;
+      state.owned.push(state.item);
+    }
+    state.equipped=state.item;
+  }
+  visit(i+1);
+}
+grid.addEventListener('click',event=>{
+  const button = event.target.closest('button');
+  if (!button) return;
+  const phone = button.closest('article');
+  const i = phones.indexOf(phone);
+  const data = button.dataset;
+  if (button.matches('.app-next')) return advance(i);
+  if ('go' in data) return visit(Number(data.go));
+  if ('decline' in data) {
+    state.retry=true;
+    return visit(3);
+  }
+  const index = [...phone.querySelectorAll('button')].indexOf(button);
+  if (data.field) {
+    state[data.field]=typeof state[data.field]==='number'?Number(data.value):data.value;
+    if (data.field==='budget') state.qty=Math.min(state.qty,state.budget/2);
+    if (data.field==='product') state.qty=1;
+  }
+  if (data.change) state.qty+=Number(data.change);
+  if (data.rate) state.rating=Number(data.rate);
+  if ('retry' in data) state.retry=true;
+  if ('open' in data) state.open=true;
+  if ('clock' in data) timer?stopClock():startClock();
+  render();
+  const target = phone.querySelectorAll('button')[index];
+  (target && !target.disabled?target:phone.querySelector('.app-next')).focus({preventScroll:true});
 });
+if (key==='quest') {
+  board.insertAdjacentHTML('beforeend',`<h3 id="grades">All four terms</h3>
+    <div class="term-records">${chapters.map((terms,chapter)=>terms.map((_,term)=>
+      `<section><button data-year="${chapter}" data-period="${term}">${2022+chapter} · Term ${term+1} ↗</button>${record(chapter,term)}</section>`
+    ).join('')).join('')}</div>`);
+  board.querySelectorAll('[data-year]').forEach(btn=>btn.onclick=()=>{
+    state.chapter=Number(btn.dataset.year);
+    state.term=Number(btn.dataset.period);
+    visit(1);
+  });
+}
+render();
+const bookmark = location.hash;
+if (['#demo','#walkthrough','#originals','#grades','#process','#full-flow'].includes(bookmark)) {
+  document.fonts.ready.then(()=>{
+    if (location.hash===bookmark) (document.querySelector(bookmark)||board).scrollIntoView({behavior:'instant'});
+  });
+}
