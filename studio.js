@@ -1,3 +1,5 @@
+if (document.querySelector('.player')) import('./journeys.js');
+
 // Small, self-contained reconstructions. No live customer or experiment data.
 const demos = {
   shop: {
