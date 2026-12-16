@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Snowflake Playground | Hein Thant</title>
-  <meta name="description" content="Taking the bookkeeping out of a classroom trading game.">
+  <meta name="description" content="How I designed the host and player experience for a classroom trading game. Try the redesigned shop, timer and leaderboard.">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="icon" href="mark.svg">
   <script type="module" src="studio.js"></script>
@@ -15,38 +15,53 @@
     <a href="./#work">All work</a>
     <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
   </nav></header>
-  <main class="wrap case snowflake">
-    <small>02 / 05 &nbsp; · &nbsp; iOS · Published on the App Store</small>
+  <main class="wrap case snowflake story">
+    <small>02 / 05 · Classroom game · iOS</small>
     <h1>Snowflake Playground<span>.</span></h1>
-    <p>Teams kept the paper and scissors. I designed the digital shop, timer and leaderboard so the host could run the game without a spreadsheet.</p>
-    <div class="role"><b>Released on iOS</b> UX/UI &amp; iOS development · Team of 3 · 4 months</div>
-    <div class="player" data-journey="snow"><img src="screens/snow-cover.webp" alt="Trading, crafting and ranking in Snowflake"></div>
-    <div class="process">
-      <div><b>01</b><strong>Start a round</strong>Hosts set a budget, team count and time limit.</div>
-      <div><b>02</b><strong>Trade supplies</strong>Teams spend tokens and collect materials in person.</div>
-      <div><b>03</b><strong>Compare results</strong>The host buys each snowflake and the rankings update.</div>
+    <p>Students still fold every snowflake by hand. I designed the shop, timer and leaderboard so their host could put the spreadsheet away.</p>
+    <div class="role"><b>Original app released on iOS</b> UX/UI &amp; iOS development · Team of 3 · 4 months</div>
+    <div class="story-links"><a class="button" href="#demo">Play a round ↗</a><a href="#process">See the design process ↓</a></div>
+    <img class="showcase" src="screens/snow-cover.webp" alt="Redesigned paper shop, craft timer and round results" width="1800" height="1120">
+    <section class="brief" id="process">
+      <div><small>01 / The classroom</small><h2>One clock. Two hosts. A queue of teams.</h2></div>
+      <div><p>At Assumption University, teams bought supplies, made paper snowflakes and sold them back to a student host. The person running the clock also had to serve the queue and update a spreadsheet. A lost token could change the score.</p>
+      <p>I split the controls by role. One host could manage the round while another ran the shop. Players could check their own balance. The eight screens below revisit that original design with one team’s trade from start to finish.</p>
+      <a href="snow10.webp" class="text-link">View the original role wireframes ↗</a></div>
+    </section>
+    <div class="chapter">
+      <div><small>02 / Host → Player</small><h2>Set the rules before anyone spends.</h2>
+        <p>The host chooses a starting budget. The player sees that same amount as a wallet balance, alongside the price of paper. Each tap on the quantity control previews what will be left.</p>
+        <p>In this example, one sheet costs two of the team’s ten tokens. The control stops before they can overspend.</p>
+        <a href="#demo" data-screen="0">Set a different budget ↗</a></div>
+      <figure><img src="screens/snow-0.webp" alt="Host choosing ten tokens per team" loading="lazy"><img src="screens/snow-1.webp" alt="Player choosing paper with eight tokens left after purchase" loading="lazy"><figcaption>Round setup <span>→</span> Supply shop</figcaption></figure>
     </div>
-    <h2>Keep the craft on paper</h2>
-    <p>Teams at Assumption University bought paper and tools, made snowflakes and sold them back to a student host. The host had to run the clock, manage a shop and update a spreadsheet at once. A lost paper token could change the score.</p>
-    <img loading="lazy" src="snow10.webp" alt="Early wireframes separating the host and player journeys">
-    <h2>One game, two interfaces</h2>
-    <p>I split the app by role. The host runs the session and records trades. Players check their balance, inventory and transaction history without interrupting the host. They still make every snowflake by hand.</p>
-    <img loading="lazy" src="snow20.webp" alt="Shared host and player screens showing transaction records and the snowflake gallery">
-    <h2>Follow one purchase from screen to shop</h2>
-    <p>A digital wallet solves the lost-token problem, but the student still needs a real sheet of paper. I treated the receipt as the handoff between the app and the physical shop. A player places an order, shows the confirmation at the booth and picks up the materials. Both sides have a record if the balance looks wrong later.</p>
-    <h3>What I’d change in the next version</h3>
-    <p>The original shop put buying and selling on the same screen. In the redesign above, Team 01 sees one task at a time. Changing the quantity previews the remaining balance, and the pickup receipt puts the team number above the calculation. I’d test this at a busy booth by asking a host to match three receipts to the right teams.</p>
-    <h2>Design for two people sharing control</h2>
-    <p>Two hosts can join a room. One can manage the countdown while the other serves teams at the shop. That split shaped the navigation: the timer needs a large time display and a short message field, while the shop needs visible quantities and prices. A single dashboard with every control would make both jobs harder during a busy round.</p>
-    <p>The player view answers a different set of questions. How much time is left? Can we afford more paper? Is it worth selling now? I kept those answers close to the wallet, shop and live standings. Hosts retain the controls that change the rules for everyone.</p>
-    <h2>Prevent an accidental reset</h2>
-    <p>The host adjusted the clock, sent messages and ended rounds on the same screen. A single misplaced tap could end a round early. I changed the next-round action from a tap to a swipe, reserving the extra effort for the one action that affected everyone.</p>
-    <img loading="lazy" src="round.webp" alt="Before and after timer screens showing the next-round button replaced by a swipe control">
-    <h2>Make the standings scannable</h2>
-    <p>The first leaderboard showed only three large cards. I kept the leaders prominent and condensed the remaining teams into two columns so more students could find their score at a glance.</p>
-    <img loading="lazy" src="snow22.webp" alt="Leaderboard before and after: three full cards versus a podium and compact rankings">
-    <h2>After release</h2>
-    <p>Our team shipped the iOS app to the App Store. For a follow-up study, I’d time how long a new host takes to reconcile a disputed trade and test a non-swipe alternative for people using assistive controls.</p>
+    <div class="chapter">
+      <div><small>03 / Player → Shop host</small><h2>Make the receipt work across a counter.</h2>
+        <p>Paying for paper and collecting it are two different events. The player needs proof of payment. The host needs to know who is waiting and how many sheets to hand over.</p>
+        <p>I put the same team number and quantity on both screens. The host confirms pickup separately, giving both sides a way to check a disputed trade.</p>
+        <a href="#demo" data-screen="2">Match the two tickets ↗</a></div>
+      <figure><img src="screens/snow-2.webp" alt="Team 01 receipt for one sheet" loading="lazy"><img src="screens/snow-3.webp" alt="Booth confirmation for the same pending order" loading="lazy"><figcaption>Player receipt <span>→</span> Booth check</figcaption></figure>
+    </div>
+    <div class="chapter">
+      <div><small>04 / Craft → Sale</small><h2>Put the phone down and fold.</h2>
+        <p>The original shop placed buying and selling together. In this concept, the clock takes over after pickup. It stays large enough to check while both hands are busy.</p>
+        <p>The player submits the finished piece. The shop host checks it in person and sees the balance change from eight to thirteen tokens before approving the sale.</p>
+        <a href="#demo" data-screen="4">Run the craft timer ↗</a></div>
+      <figure><img src="screens/snow-4.webp" alt="Three-minute craft timer and sale price" loading="lazy"><img src="screens/snow-5.webp" alt="Host reviewing a five-token sale" loading="lazy"><figcaption>Craft round <span>→</span> Sale approval</figcaption></figure>
+    </div>
+    <div class="chapter">
+      <div><small>05 / Timekeeper → Teams</small><h2>One tap shouldn’t end everyone’s round.</h2>
+        <p>In the original design I replaced a next-round tap with a swipe. The redesign explores a non-swipe alternative: review open trades, then end the round or keep the shop open.</p>
+        <p>Instead of letting three large cards dominate the leaderboard, the new compact list leaves room for the calculation behind the score.</p>
+        <a href="#demo" data-screen="6">Try the closing decision ↗</a></div>
+      <figure><img src="screens/snow-6.webp" alt="Timekeeper checking open trades before ending the round" loading="lazy"><img src="screens/snow-7.webp" alt="Final rankings and breakdown of Team 01’s thirteen tokens" loading="lazy"><figcaption>Close round <span>→</span> Final standings</figcaption></figure>
+    </div>
+    <section id="demo" class="try"><small>06 / Interactive redesign · 8 screens</small><h2>Play both sides of the counter.</h2><p>Change the budget or buy an extra sheet. Follow the same trade through to the final score.</p></section>
+    <div class="player" data-journey="snow"><img src="screens/snow-cover.webp" alt="Redesigned Snowflake round"></div>
+    <section class="verdict"><small>07 / Release and next test</small><h2>What shipped, and what I’d test next.</h2>
+      <p>Our three-person team released the original iOS app on the App Store. The redesign is a later exploration. I’d give a new host three receipts, introduce one disputed order and time how long it takes to reconcile the trade without stopping the round.</p>
+      <div class="sources"><a href="snow20.webp">Original role screens ↗</a><a href="round.webp">Timer iterations ↗</a><a href="snow22.webp">Leaderboard iterations ↗</a></div>
+    </section>
     <a class="next" href="au-quest.html"><small>Next project</small>AU Quest →</a>
   </main>
   <footer><div class="wrap"><a class="email" href="mailto:heinthant2704@gmail.com">heinthant2704@gmail.com ↗</a></div></footer>

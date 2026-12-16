@@ -2,33 +2,6 @@ if (document.querySelector('.player')) import('./journeys.js');
 
 // Small, self-contained reconstructions. No live customer or experiment data.
 const demos = {
-  quest: {
-    title: 'Try the reward loop',
-    steps: [
-      ['Chapter 03', '270 XP', 'A new result is ready. Your wallet holds 200 diamonds.', 'View result'],
-      ['Course result · B', '290 XP', 'This example adds 20 XP to your profile. You still have 200 diamonds to spend.', 'Open wardrobe'],
-      ['Wardrobe', '200 diamonds', 'A new pair of glasses costs 100 diamonds. Your academic progress is separate.', 'Equip glasses'],
-      ['Glasses equipped', '290 XP', 'You now have 100 diamonds. The course result and earned experience are unchanged.']
-    ]
-  },
-  tow: {
-    title: 'A declined job, from three perspectives',
-    steps: [
-      ['Customer · 09:10', 'Pickup confirmed', 'The driver checks the map pin at the highway exit and requests a tow.', 'Send request'],
-      ['Operator · 09:11', 'New job', 'The first operator is unavailable. What should the customer see next?', 'Decline job'],
-      ['Dispatch · 09:12', 'Still searching', 'The pickup stays on file. Dispatch can offer the job to another operator without asking the customer to start over.', 'Assign available truck'],
-      ['Customer · 09:14', 'Truck on the way', 'The next operator has accepted. The customer can now see who is coming.']
-    ]
-  },
-  kelapa: {
-    title: 'Follow a coconut shell',
-    steps: [
-      ['Origin', 'Recovered shell', 'The raw material is a discarded coconut shell. Start the story with something the shopper recognizes.', 'See the object'],
-      ['Collection', 'A table lamp', 'Show the finished object in a room before introducing the environmental commitment.', 'Inspect the material'],
-      ['Product detail', 'Natural variation', 'A close-up explains why the texture and finish can differ from one piece to the next.', 'Follow the contribution'],
-      ['Proposed contribution', '5% of profit', 'For every ฿100 of profit, ฿5 would support sustainable development. The calculation uses profit, not the retail price.']
-    ]
-  },
   funnel: {
     title: 'Which pricing page would you choose?',
     steps: [

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kelapa Studio | Hein Thant</title>
-  <meta name="description" content="Showing shoppers how discarded coconut shells become homeware.">
+  <meta name="description" content="Showing shoppers how discarded coconut shells become homeware, from product discovery to checkout.">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="icon" href="mark.svg">
   <script type="module" src="studio.js"></script>
@@ -15,31 +15,38 @@
     <a href="./#work">All work</a>
     <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
   </nav></header>
-  <main class="wrap case kelapa">
-    <small>05 / 05 &nbsp; · &nbsp; Branding · E-commerce</small>
+  <main class="wrap case kelapa story">
+    <small>05 / 05 · Brand identity · E-commerce</small>
     <h1>Kelapa Studio<span>.</span></h1>
-    <p>Showing shoppers how discarded coconut shells become homeware.</p>
+    <p>How do you sell a lamp made from a discarded coconut shell? Show the light it casts, then explain what it’s made of.</p>
     <div class="role"><b>Storefront concept</b> UX designer &amp; researcher · 2–3 weeks</div>
-    <div class="player" data-journey="kelapa"><img src="screens/kelapa-cover.webp" alt="Kelapa Studio collection and product detail"></div>
-    <h2>Make the material part of the story</h2>
-    <p>Kelapa turns coconut shells into lamps, bowls and planters. I wanted a first-time shopper to understand the material and the brand’s environmental promise without having to decipher a list of sustainability claims.</p>
-    <img loading="lazy" src="kelapa1.webp" alt="Kelapa’s circular process graphic: recycling, making, selling and reinvesting 5% of profit in sustainable development">
-    <h2>A visual explanation</h2>
-    <p>I used an olive and cream palette and a four-step diagram to connect recycling, production and purchase. The final step shows the brand’s proposed 5% profit contribution, making the commitment specific.</p>
-    <h2>From material to visual identity</h2>
-    <p>The starting point was a coconut shell, with a rough exterior and a smooth, curved interior. I translated that contrast into a quiet cream background, dark olive labels and circular forms. The product should provide the strongest texture on the screen. A shopper should notice the grain of a bowl before noticing the interface around it.</p>
-    <p>The diagram uses a repeating sequence instead of a paragraph of environmental promises. Each icon answers one question: where did the material come from, what did it become, how did it reach the shopper and what happens after a sale?</p>
-    <div class="prototype" data-demo="kelapa"></div>
-    <h2>Where the story belongs</h2>
-    <p>Someone shopping for a lamp needs to picture it in a room. Someone checking a sustainability claim wants to know how it was made. I’d give those questions separate places in the shopping journey.</p>
-    <div class="process">
-      <div><b>01</b><strong>Collection</strong>Lead with recognizable objects like bowls and lamps.</div>
-      <div><b>02</b><strong>Item details</strong>Show the shell’s texture, scale and finished surface.</div>
-      <div><b>03</b><strong>Our process</strong>Explain the source material and the proposed contribution.</div>
+    <div class="story-links"><a class="button" href="#demo">Try checkout ↗</a><a href="#process">See the design process ↓</a></div>
+    <img class="showcase" src="screens/kelapa-cover.webp" alt="Kelapa coconut lamp and shipping choices" width="1800" height="1120">
+    <section class="brief" id="process">
+      <div><small>01 / Brand direction</small><h2>From rough shell to warm light.</h2></div>
+      <div><p>Kelapa is a concept for turning discarded shells into lamps, bowls and planters. The contrast between a shell’s rough exterior and smooth interior informed the cream background, olive labels and circular forms.</p>
+      <p>I mapped the proposed cycle from collection to production, sale and reinvestment. For shoppers, I wanted the strongest texture on the screen to come from the product itself.</p>
+      <a class="text-link" href="kelapa1.webp">View the original process diagram ↗</a></div>
+    </section>
+    <div class="chapter">
+      <div><small>02 / Product → Bag</small><h2>Give the lamp room to explain itself.</h2>
+        <p>The room photo shows how light filters through the shell. A short description below it connects the pattern to the material. The price stays close to the purchase button.</p>
+        <p>The original bag listed the same lamp twice. In the redesign, one quantity control updates the subtotal while keeping delivery visible.</p>
+        <a href="#demo" data-screen="1">Add a second lamp ↗</a></div>
+      <figure><img loading="lazy" src="screens/kelapa-0.webp" alt="Coconut lamp in a room with price"><img loading="lazy" src="screens/kelapa-1.webp" alt="One cart line with adjustable quantity"><figcaption>Product detail <span>→</span> Shopping bag</figcaption></figure>
     </div>
-    <h2>What I’d validate</h2>
-    <p>I’d ask first-time shoppers to find a suitable lamp and explain the 5% commitment in their own words. If they interpret it as 5% of the purchase price, I’d revise the wording to make the distinction between sales and profit clearer.</p>
-    <p>I’d also compare a product-first collection page with one that opens on the recycling story. I’d watch whether shoppers can find dimensions, understand how to care for the material and return to the item after reading about the process. Those observations would help decide which information belongs beside the price and which belongs on a separate process page.</p>
+    <div class="chapter">
+      <div><small>03 / Delivery → Receipt</small><h2>Separate the price from the pledge.</h2>
+        <p>The shopper can compare delivery speeds and see the total before committing. An express order changes the delivery fee, not the price of the lamp.</p>
+        <p>The concept proposes contributing 5% of profit to sustainable development. It isn’t 5% of the retail price or an extra fee. I put that explanation beside the receipt, away from the cost breakdown.</p>
+        <a href="#demo" data-screen="2">Compare delivery costs ↗</a></div>
+      <figure><img loading="lazy" src="screens/kelapa-2.webp" alt="Delivery options with the full total"><img loading="lazy" src="screens/kelapa-3.webp" alt="Receipt explaining the proposed profit contribution"><figcaption>Delivery choice <span>→</span> Receipt</figcaption></figure>
+    </div>
+    <section id="demo" class="try"><small>04 / Interactive redesign · 4 screens</small><h2>Take a lamp through checkout.</h2><p>Change the quantity and delivery speed. The sample order uses no personal or payment details.</p></section>
+    <div class="player" data-journey="kelapa"><img src="screens/kelapa-cover.webp" alt="Kelapa shopping flow"></div>
+    <section class="verdict"><small>05 / Proposed usability test</small><h2>What does 5% mean to a shopper?</h2>
+      <p>I’d compare a collection that opens with the lamp against one that opens with the recycling story. I’d ask shoppers to explain the material, total cost and proposed contribution in their own words. Confusing profit with the purchase price would be a reason to revise the wording.</p>
+    </section>
     <a class="next" href="salesmind.html"><small>Next project</small>SalesMind AI →</a>
   </main>
   <footer><div class="wrap"><a class="email" href="mailto:heinthant2704@gmail.com">heinthant2704@gmail.com ↗</a></div></footer>

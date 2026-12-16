@@ -3,9 +3,13 @@ const flows = {
   snow: {
     brand: 'Snowflake', symbol: '❄',
     steps: [
-      ['Supply shop', 'Know what you can afford', 'The original flow changed from host to player mid-task. This version stays with Team 01. Change the quantity to see the cost and remaining balance before buying.', 'Buy paper'],
-      ['Pickup receipt', 'Make the handoff visible', 'A large team number and item count give the booth operator a quick check. The team can see exactly what left its wallet.', 'Collect supplies'],
-      ['Craft round', 'Keep the timer in view', 'The clock is the largest element. The team can put the phone down while folding, then submit one finished snowflake for a stated price.', 'Sell snowflake'],
+      ['Round setup', 'Set the rules once', 'Start as the host. Choose a starting budget for all three teams. The price of paper and the value of a finished snowflake stay visible before you open the shop.', 'Start round'],
+      ['Supply shop', 'Know what you can afford', 'Now play as Team 01. Change the quantity to see the cost and remaining balance before buying. The shop stops at your available budget.', 'Buy paper'],
+      ['Pickup receipt', 'Make the handoff visible', 'Show the receipt at the booth. A large team number and item count give the host a quick check. The team can see exactly what left its wallet.', 'Show host'],
+      ['Booth check', 'Match the order at the counter', 'As the shop host, compare this ticket to the player’s receipt. The order stays pending until you hand over the paper.', 'Confirm pickup'],
+      ['Craft round', 'Keep the timer in view', 'Back with Team 01, the clock is the largest element. Put the phone down while folding, then submit one finished snowflake for the stated price.', 'Submit for sale'],
+      ['Review sale', 'Confirm before scoring', 'The host checks the physical snowflake against the pending sale. Approving the trade credits the team. Ending a round is a separate decision.', 'Approve sale'],
+      ['Close round?', 'Protect everyone’s clock', 'Only the timekeeper can end the round. This confirmation gives them a chance to keep the round open and check the remaining trades.', 'End round'],
       ['Round result', 'Explain the score', 'A ranking alone hides how a team got there. The receipt below the standings ties the final balance to the decisions you just made.', 'Play again']
     ]
   },
@@ -22,7 +26,9 @@ const flows = {
     brand: 'TOWAY', symbol: '↗',
     steps: [
       ['Request a tow', 'Confirm the right pickup', 'A nearby landmark is often easier to identify than a street number. Choose a pickup point and check the destination and price before sending.', 'Request tow'],
-      ['Finding a truck', 'One request, even on retry', 'The request stays visible while dispatch looks for a truck. Try the unavailable-driver option to see how the same job can be reassigned without another submission.', 'Simulate match'],
+      ['Finding a truck', 'One request, even on retry', 'The request stays visible while dispatch looks for a truck. Try the unavailable-driver option to see how the same job can be reassigned without another submission.', 'View dispatch'],
+      ['Dispatch queue', 'Keep the job together', 'Dispatch can see the location, issue and assignment on one ticket. A declined job keeps the same ID and customer details.', 'Offer job'],
+      ['Incoming job', 'Let the driver decide', 'The tow operator reviews the fee and route before committing. Accept the job to see what the customer receives.', 'Accept job'],
       ['Truck assigned', 'Make the driver recognizable', 'Once matched, the driver, truck plate and arrival estimate replace the search status. The pickup stays visible so the customer can check the meeting point.', 'Simulate arrival'],
       ['Trip receipt', 'Close the loop', 'The receipt retains the request ID, destination and agreed price. A customer can review the trip and rate it without searching through account settings.', 'New request']
     ]
@@ -58,21 +64,31 @@ function screen(key, step, state) {
   const {qty, option} = state;
   if (key === 'snow') {
     const cost = 2 * qty;
-    const balance = 10 - cost;
+    const balance = state.budget - cost;
     const score = balance + 5;
     const teams = [['Team 01',score],['Team 02',12],['Team 03',8]].sort((a,b) => b[1]-a[1]);
-    const ledger = row('Starting balance', '10 tokens') + row(`Paper × ${qty}`, `−${cost} tokens`);
+    const ledger = row('Starting balance', `${state.budget} tokens`) + row(`Paper × ${qty}`, `−${cost} tokens`);
     return [
-      `<div class="landscape">${scene}<small>Team 01 · Round 1</small><strong>10 tokens</strong></div>
+      `<div class="landscape">${scene}<small>Host · Room 0123</small><strong>3 teams</strong></div>
+       <b>Tokens per team</b><div class="budgets">${[6,8,10].map(n=>choice(n,n,state.budget)).join('')}</div>
+       <div class="slab">${row('Round length','3 minutes')}${row('Paper','2 tokens')}${row('Snowflake','5 tokens')}</div>`,
+      `<div class="landscape">${scene}<small>Team 01 · Round 1</small><strong>${state.budget} tokens</strong></div>
        <div class="slab"><div class="line"><div><b>Craft paper</b><div>2 tokens / sheet</div></div><i class="paper-stack"></i></div>
-       <div class="line">Sheets ${stepper(qty,5)}</div></div>
+       <div class="line">Sheets ${stepper(qty,state.budget / 2)}</div></div>
        <div class="slab">${row('Purchase', `${cost} tokens`)}${row('Balance after', `${balance} tokens`)}</div>`,
       `<div class="landscape">${scene}<small>Show at the booth</small><strong>Team 01</strong></div>
        <div class="slab ticket"><small>Ready for pickup</small><strong>${qty} ${qty === 1 ? 'sheet' : 'sheets'} of paper</strong>
        ${ledger}${row('Balance',`${balance} tokens`)}</div>`,
+      `<div class="landscape">${scene}<small>Shop host · Order 01</small><strong>Team 01</strong></div>
+       <div class="slab ticket"><small>Pending pickup</small><strong>${qty} ${qty===1?'sheet':'sheets'} of paper</strong>${row('Paid',`${cost} tokens`)}${row('Team balance',`${balance} tokens`)}Match the team number before handing over the paper.</div>`,
       `<div class="landscape">${scene}<small>Time left · Preview</small><strong role="timer">03:00</strong></div>
        <div class="slab"><b>Fold a snowflake</b><div>Use one sheet. Show your finished work at the booth.</div>
        <div class="flake" aria-hidden="true">❄</div>${row('Selling price','5 tokens')}</div>`,
+      `<div class="landscape">${scene}<small>Shop host · Team 01</small><strong>+5 tokens</strong></div>
+       <div class="slab ticket"><small>Pending sale</small><b>Check one finished snowflake at the booth.</b>${row('Current balance',`${balance} tokens`)}${row('After approval',`${score} tokens`)}</div>`,
+      `<div class="landscape">${scene}<small>Timekeeper · Round 1</small><strong>3 teams</strong></div>
+       <div class="slab">${row('Open trades','0')}${row('Team 01',`${score} tokens`)}Ending the round closes the shop and locks all three scores.</div>
+       <button class="choice" data-continue>Keep round open</button>`,
       `<div class="landscape">${scene}<small>Team 01 · Final balance</small><strong>${score} tokens</strong></div>
        <div class="slab">${teams.map(([team,value],i)=>`<div class="rank ${team === 'Team 01' ? 'mine' : ''}">${row(`${i+1}　${team}`,`${value} tokens`)}</div>`).join('')}</div>
        <div class="slab">${ledger}${row('Snowflake sale','+5 tokens')}</div>`
@@ -81,14 +97,14 @@ function screen(key, step, state) {
   if (key === 'quest') {
     const hat = option === 'hat';
     const xp = step ? 290 : 270;
-    const gems = step === 3 ? (hat ? 50 : 100) : 200;
-    const avatar = `<div class="quest-sky"><span class="pixel-face ${step >= 2 ? option : ''}"><i></i></span><b>Level 2</b></div>`;
-    const stats = `<div class="slab">${row(`✦ ${xp} XP`, `◆ ${gems} gems`)}<progress max="300" value="${xp}" aria-label="Level progress"></progress>${300-xp} XP to level 3</div>`;
+    const gems = step === 3 && option ? (hat ? 50 : 100) : 200;
+    const avatar = `<div class="quest-sky"><span class="pixel-face ${step >= 2 ? option : ''}"><i></i></span><b>LV. 02</b></div>`;
+    const stats = `<div class="slab stats">${row(`✦ ${xp} XP`, `◆ ${gems} gems`)}<progress max="300" value="${xp}" aria-label="Level progress"></progress>${300-xp} XP to level 3</div>`;
     return [
       `${avatar}${stats}<div class="slab"><small>New result · Chapter 2</small><strong>Cloud Computing</strong>Your course grade is ready.</div>`,
-      `<div class="quest-sky"><b>Cloud Computing</b><strong>Grade B</strong></div><div class="slab">${row('Previous progress','270 XP')}${row('Course reward','+20 XP')}</div>${stats}`,
-      `${avatar}${stats}${choice('glasses','Glasses · 100 gems',option)}${choice('hat','Sun hat · 150 gems',option)}`,
-      `${avatar}${stats}<div class="slab"><small>Equipped</small><strong>${hat ? 'Sun hat' : 'Glasses'}</strong>${row('Cloud Computing','Grade B')}</div>`
+      `<div class="quest-sky grade"><b>Cloud Computing</b><strong>Grade B</strong></div><div class="slab">${row('Previous progress','270 XP')}${row('Course reward','+20 XP')}</div>${stats}<button class="skip" data-skip>Go to profile without spending</button>`,
+      `${avatar}${stats}<div class="items">${choice('glasses','Glasses · 100 gems',option)}${choice('hat','Sun hat · 150 gems',option)}</div>`,
+      `${avatar}${stats}<div class="slab"><small>${option ? 'Equipped' : 'No gems spent'}</small><strong>${!option ? 'Classic look' : hat ? 'Sun hat' : 'Glasses'}</strong>${row('Cloud Computing','Grade B')}</div>`
     ][step];
   }
   if (key === 'tow') {
@@ -100,6 +116,8 @@ function screen(key, step, state) {
        <div class="slab">${row('To','Silom Garage')}${row('Engine failure','฿500')}</div>`,
       `<div class="dispatch"><small>Request #234</small><strong>${state.retry ? 'Reassigning' : 'Searching…'}</strong>We have your location. No need to send another request.</div>${route}
        ${state.retry ? '<div role="status">First driver unavailable. Trying another truck.</div>' : '<button class="choice" data-retry>Simulate unavailable driver</button>'}`,
+      `<div class="dispatch"><small>Dispatch · #234</small><strong>${state.retry?'Reassign':'New request'}</strong>Engine failure · Sukhumvit Rd.</div>${route}<div class="slab">${row('Available truck','TW 234')}${row('Driver','Mai')}</div>`,
+      `${map}<div class="slab"><small>Operator · #234</small><strong>Engine failure</strong>Customer at ${pickup.toLowerCase()} on Sukhumvit Rd.</div>${route}`,
       `${map}<div class="slab"><small>Truck · TW 234</small><strong>Arriving in 8 min</strong>Driver: Mai · Blue tow truck</div>${route}`,
       `<div class="dispatch"><small>Request #234</small><strong>Trip complete</strong>Vehicle delivered to Silom Garage.</div>${route}<b>Rate the trip</b><div class="trip-stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} stars" data-rate="${i}" aria-pressed="${state.rating === i}">${i <= state.rating ? '★' : '☆'}</button>`).join('')}</div>`
     ][step];
@@ -120,6 +138,7 @@ export function mountConcept(original) {
   const key = original.dataset.journey;
   const {brand, symbol, steps} = flows[key];
   const switcher = document.createElement('div');
+  switcher.id = 'walkthrough';
   switcher.className = 'version-switch';
   switcher.innerHTML = '<button>New concept</button><button>Original Figma flow</button>';
   const panel = document.createElement('section');
@@ -147,7 +166,7 @@ export function mountConcept(original) {
   let state;
   let timer;
   function reset() {
-    state = {qty:1, option:{quest:'glasses',tow:'main',kelapa:'standard'}[key], retry:false, rating:0};
+    state = {qty:1, budget:10, option:{quest:'glasses',tow:'main',kelapa:'standard'}[key], retry:false, rating:0};
   }
   const tabs = steps.map(([label],i)=>{
     const tab = document.createElement('button');
@@ -159,6 +178,7 @@ export function mountConcept(original) {
   function render(index) {
     clearInterval(timer);
     step = index;
+    if (key === 'quest' && step === 2 && !state.option) state.option = 'glasses';
     const [title, heading, note, action] = steps[step];
     get('.app-bar span').textContent = `${step+1} / ${steps.length}`;
     get('.app-title').textContent = title;
@@ -180,7 +200,9 @@ export function mountConcept(original) {
     get('.previous').disabled = !step;
     get('.position').textContent = `0${step+1} / ${title}`;
     get('h2').textContent = heading;
-    get('p').textContent = note;
+    get('p').textContent = key === 'quest' && step === 3 && !state.option
+      ? 'The student skipped the wardrobe. Their profile still shows the grade and earned XP, with all 200 gems available for later.'
+      : note;
     tabs.forEach((tab,i)=>tab.setAttribute('aria-current', i === step ? 'step' : 'false'));
   }
   panel.addEventListener('keydown', event => {
@@ -191,8 +213,24 @@ export function mountConcept(original) {
     const button = e.target.closest('button');
     if (!button) return;
     const {change, choice, rate} = button.dataset;
+    if (button.hasAttribute('data-skip')) {
+      state.option = '';
+      render(3);
+      get('.app-next').focus({preventScroll:true});
+      return;
+    }
     if (change) state.qty += Number(change);
-    if (choice) state.option = choice;
+    if (choice && key==='snow') {
+      state.budget = Number(choice);
+      state.qty = Math.min(state.qty, state.budget / 2);
+    } else if (choice) state.option = choice;
+    if (button.hasAttribute('data-continue')) {
+      get('.app-content').innerHTML = `<div class="landscape">${scene}<small>Timekeeper · Round 1</small><strong>Shop open</strong></div><div class="slab">${row('Open trades','0')}All scores are saved. Teams can continue trading.</div>`;
+      get('.app-title').textContent = 'Round active';
+      get('.app-next').textContent = get('.advance').textContent = 'Review closing →';
+      get('.app-next').focus({preventScroll:true});
+      return;
+    }
     if (rate) state.rating = Number(rate);
     if (button.hasAttribute('data-retry')) state.retry = true;
     const index = [...get('.app-content').querySelectorAll('button')].indexOf(button);
@@ -203,9 +241,20 @@ export function mountConcept(original) {
   };
   get('.previous').onclick = () => render(step-1);
   get('.advance').onclick = get('.app-next').onclick = () => {
+    if (get('.app-title').textContent === 'Round active') return render(step);
     if (step === steps.length-1) reset();
     render((step+1) % steps.length);
   };
   reset();
   render(0);
+  document.querySelectorAll('[data-screen]').forEach(link => {
+    const index = Number(link.dataset.screen);
+    link.onclick = event => {
+      event.preventDefault();
+      select(0);
+      render(index);
+      tabs[index].focus({preventScroll:true});
+      switcher.scrollIntoView({block:'start'});
+    };
+  });
 }
