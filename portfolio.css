@@ -68,7 +68,7 @@ small{font:bold 13px/1.5 ui-monospace,monospace;letter-spacing:.035em;text-trans
 .study{border-top:var(--line);padding:clamp(24px,5vw,62px) max(6%,(100% - 800px)/2);background:#fffcf6}
 .study img{border:var(--line);border-radius:12px;background:white}
 .study img+ h3{margin-top:36px}
-#kelapa .study img,#au-quest .study img:last-child{max-width:540px;margin:auto}
+#kelapa .study img{max-width:540px;margin:auto}
 .feature p{font-weight:500}
 #about{border-top:var(--line);align-items:start;gap:6%}
 figure.box{background:#e3d6ff}
@@ -87,6 +87,25 @@ footer .actions a:last-child{margin-left:auto}
 .case h2{font-size:clamp(32px,3.5vw,48px);margin:56px auto 24px}
 .case h3{font-size:25px;margin-top:32px}
 .case p{font-size:19px}
+.case h1 span{color:#8955e9}
+.scope,.metrics,.process,.comparison{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0;line-height:1.45}
+.scope{gap:24px;border-block:var(--line);padding:22px 0}
+dt{font:bold 13px monospace;text-transform:uppercase;margin-bottom:6px}
+dd{margin:0}
+.metrics,.process{gap:14px}
+.metrics div,.process div,.comparison>div{padding:22px}
+.metrics div,.process div{background:white;border:var(--line);border-radius:14px;font-size:16px}
+.metrics div:first-child,.comparison>div:last-child{background:#e1d3ff}
+.metrics div:nth-child(2){background:#d9ffa7}
+.metrics div:last-child{background:#ffe793}
+.metrics b{display:block;font-size:clamp(40px,5vw,62px);letter-spacing:-.06em;line-height:1.05}
+.process b{display:inline-block;font:bold 15px monospace;background:var(--yellow);border:2px solid;padding:4px 9px;border-radius:7px}
+.metrics strong,.process strong{display:block;font-size:19px;line-height:1.2;margin:14px 0 7px;letter-spacing:-.035em}
+.case .note{font-size:15px;color:#504d48}
+.comparison{grid-template-columns:1fr 1fr}
+.comparison span{display:block;text-align:center;background:#231f2c;color:white;padding:16px;margin-top:18px;border-radius:10px;font-weight:800}
+.comparison button{font:800 16px Manrope,sans-serif;cursor:pointer;padding:10px 18px;border:var(--line);border-radius:8px;box-shadow:3px 3px;background:var(--yellow);color:var(--ink)}
+.comparison button:active{translate:2px 2px;box-shadow:1px 1px}
 .flow{display:flex;align-items:center;justify-content:space-evenly;gap:14px;background:var(--purple);padding:32px 16px;font-weight:800;margin:36px 0}
 .flow b{background:white;padding:12px;border:var(--line);border-radius:8px;text-align:center}
 .flow b:last-child{background:#c5ff70}
@@ -99,6 +118,11 @@ footer .actions a:last-child{margin-left:auto}
   .button{padding:12px 16px}
 }
 @media(max-width:740px){
+  .metrics,.process,.comparison,.scope{grid-template-columns:1fr}
+  .scope{gap:14px}
+  .metrics b{font-size:44px}
+  .case h1{font-size:clamp(36px,10vw,64px)}
+  .case p{font-size:17px}
   nav{min-height:72px;gap:16px;font-size:14px}
   .brand{font-size:20px;gap:6px}
   .brand span{width:31px;height:31px;font-size:23px}
