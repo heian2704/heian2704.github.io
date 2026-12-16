@@ -86,12 +86,21 @@ for (const panel of document.querySelectorAll('.prototype')) {
 
 const stage = document.querySelector('.stage');
 if (stage) {
+  // Keep bookmarks from the former single-page portfolio working.
+  const followBookmark = () => {
+    const slug = location.hash.slice(1);
+    if (['snowflake','au-quest','toway','kelapa'].includes(slug)) location.replace(`./${slug}.html`);
+  };
+  followBookmark();
+  window.addEventListener('hashchange', followBookmark);
   const motion = document.querySelector('#motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const art = stage.querySelector('.art');
+  const aura = stage.querySelector('.aura');
   const reset = () => {
     art.style.removeProperty('--dx');
     art.style.removeProperty('--dy');
+    aura.style.removeProperty('transform');
   };
   function setMotion(paused) {
     document.body.classList.toggle('paused', paused);
@@ -103,10 +112,13 @@ if (stage) {
   reduced.addEventListener('change', () => setMotion(reduced.matches));
   motion.onclick = () => setMotion(!document.body.classList.contains('paused'));
   stage.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch' || document.body.classList.contains('paused')) return;
+    if (document.body.classList.contains('paused')) return;
     const rect = stage.getBoundingClientRect();
-    art.style.setProperty('--dx', (event.clientX - rect.left) / rect.width - .5);
-    art.style.setProperty('--dy', (event.clientY - rect.top) / rect.height - .5);
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    aura.style.transform = `translate3d(${x}px,${y}px,0)`;
+    art.style.setProperty('--dx', x / rect.width - .5);
+    art.style.setProperty('--dy', y / rect.height - .5);
   });
   stage.addEventListener('pointerleave', reset);
 }

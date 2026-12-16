@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowflake Playground | Hein Thant</title>
+  <meta name="description" content="Taking the bookkeeping out of a classroom trading game.">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="icon" href="mark.svg">
+  <script type="module" src="studio.js"></script>
+</head>
+<body>
+  <header><nav class="wrap">
+    <a class="brand" href="./"><img src="mark.svg" alt="">Hein Thant</a>
+    <a href="./#work">All work</a>
+    <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
+  </nav></header>
+  <main class="wrap case snowflake">
+    <small>02 / 05 &nbsp; · &nbsp; iOS · Published on the App Store</small>
+    <h1>Snowflake Playground<span>.</span></h1>
+    <p>Taking the bookkeeping out of a classroom trading game.</p>
+    <div class="role">UX/UI &amp; iOS development · Team of 3 · 4 months</div>
+    <img class="cover" src="snow.webp" alt="Snowflake Playground project overview">
+    <div class="process">
+      <div><b>01</b><strong>Start a round</strong>Hosts set a budget, team count and time limit.</div>
+      <div><b>02</b><strong>Trade supplies</strong>Teams spend tokens and collect materials in person.</div>
+      <div><b>03</b><strong>Compare results</strong>The host buys each snowflake and the rankings update.</div>
+    </div>
+    <h2>Keep the craft on paper</h2>
+    <p>Teams at Assumption University bought paper and tools, made snowflakes and sold them back to a student host. The host had to run the clock, manage a shop and update a spreadsheet at once. A lost paper token could change the score.</p>
+    <img loading="lazy" src="snow10.webp" alt="Early wireframes separating the host and player journeys">
+    <h2>One game, two interfaces</h2>
+    <p>I split the app by role. The host runs the session and records trades. Players check their balance, inventory and transaction history without interrupting the host. They still make every snowflake by hand.</p>
+    <img loading="lazy" src="snow20.webp" alt="Shared host and player screens showing transaction records and the snowflake gallery">
+    <h2>Follow one purchase from screen to shop</h2>
+    <p>A digital wallet solves the lost-token problem, but the student still needs a real sheet of paper. I treated the receipt as the handoff between the app and the physical shop. A player places an order, shows the confirmation at the booth and picks up the materials. Both sides have a record if the balance looks wrong later.</p>
+    <div class="prototype" data-demo="shop"></div>
+    <h2>Design for two people sharing control</h2>
+    <p>Two hosts can join a room. One can manage the countdown while the other serves teams at the shop. That split shaped the navigation: the timer needs a large time display and a short message field, while the shop needs visible quantities and prices. A single dashboard with every control would make both jobs harder during a busy round.</p>
+    <p>The player view answers a different set of questions. How much time is left? Can we afford more paper? Is it worth selling now? I kept those answers close to the wallet, shop and live standings. Hosts retain the controls that change the rules for everyone.</p>
+    <h2>Prevent an accidental reset</h2>
+    <p>The host adjusted the clock, sent messages and ended rounds on the same screen. A single misplaced tap could end a round early. I changed the next-round action from a tap to a swipe, reserving the extra effort for the one action that affected everyone.</p>
+    <img loading="lazy" src="round.webp" alt="Before and after timer screens showing the next-round button replaced by a swipe control">
+    <h2>Make the standings scannable</h2>
+    <p>The first leaderboard showed only three large cards. I kept the leaders prominent and condensed the remaining teams into two columns so more students could find their score at a glance.</p>
+    <img loading="lazy" src="snow22.webp" alt="Leaderboard before and after: three full cards versus a podium and compact rankings">
+    <h2>After release</h2>
+    <p>Our team shipped the iOS app to the App Store. For a follow-up study, I’d time how long a new host takes to reconcile a disputed trade and test a non-swipe alternative for people using assistive controls.</p>
+    <a class="next" href="au-quest.html"><small>Next project</small>AU Quest →</a>
+  </main>
+  <footer><div class="wrap"><a class="email" href="mailto:heinthant2704@gmail.com">heinthant2704@gmail.com ↗</a></div></footer>
+</body>
+</html>
