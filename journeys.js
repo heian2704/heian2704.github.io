@@ -1,4 +1,4 @@
-import './case-study.js';
+import {paths} from './case-study.js';
 
 // Each case study renders one sequence. All screens share the same sample session.
 const board = document.querySelector('[data-journey]');
@@ -33,16 +33,16 @@ function snow() {
   return [
     ['Round setup','Open shop',mountain('Host · Room 0123','3 teams')+`<b>Tokens per team</b>${choices('budget',[6,8,10])}`+
       card(row('Craft time','3 minutes')+row('Paper','2 tokens')+row('Sale values','1 / 3 / 5')),'Give every team the same starting budget and show the price rules up front.'],
-    ['Host shop','Open team wallet',mountain('Room 0123 · Stock','32 sheets')+
+    ['Host shop','View team entry',mountain('Room 0123 · Stock','32 sheets')+
       [1,2,3].map(n=>choice('team',n,`Team 0${n} · ${budget} tokens`)).join(''),'Select the team at the counter. Its number follows the transaction through to the leaderboard.'],
     ['Supply shop','Buy paper',mountain(`${name} · Round 1`,`${budget} tokens`)+
       card(`<div class="line"><div><b>Craft paper</b><div>2 tokens / sheet</div></div><i class="paper-stack"></i></div><div class="line">Sheets ${quantity(budget/2)}</div>`)+
       card(row('Purchase',`${cost} tokens`)+row('Balance after',`${balance} tokens`)),'The quantity stops at the wallet limit. Teams can check what they’ll have left before buying.'],
     ['Pickup receipt','Show host',mountain('Ready for pickup',name)+card(`<small>Order 01 · Paid</small><strong>${paper}</strong>${ledger}${row('Balance',`${balance} tokens`)}`),'The team shows the paid receipt to collect real paper at the booth.'],
     ['Booth check','Confirm pickup',mountain('Shop host · Order 01',name)+card(`<strong>${paper}</strong>${row('Paid',`${cost} tokens`)}${row('Stock after pickup',`${32-qty} sheets`)}Match the team and hand over the paper.`),'The host confirms the physical handoff separately from payment.'],
-    ['Craft round','Open selling round',mountain('Craft time',`<span role="timer">${clockText()}</span>`)+
-      card(`<b>Fold a snowflake</b><div class="flake" aria-hidden="true">❄</div>Use one sheet. Keep your work for the shop.`)+
-      `<button class="choice" data-clock>${timer?'Pause timer':!state.started?'Start timer':remaining?'Resume timer':'Restart timer'}</button>`,'A large clock lets the team check time while folding. The host can pause the round.'],
+    ['Round controls','View player clock',mountain('Timekeeper · Round 1',`<span role="timer">${clockText()}</span>`)+
+      card(row('Teams','3')+row('Room','0123')+`The same clock is visible to every team. Pause it if play is interrupted.`)+
+      `<button class="choice" data-clock>${timer?'Pause timer':!state.started?'Start timer':remaining?'Resume timer':'Restart timer'}</button>`,'Only the host can pause the shared countdown. A second host can continue serving teams at the booth.'],
     ['Shop reopened','Send snowflake',mountain(`${name} · Time to sell`,'Shop open')+card(`${photo('paper-flake','Folded paper snowflake on display')}<b>One finished snowflake</b>Check the photo before sending.`),'The storefront opens for selling. Teams submit a photo of the work they bring to the host.'],
     ['Review sale','Approve transfer',photo('paper-flake','Submitted snowflake')+`<b>${name} · Award tokens</b>${choices('price',[1,3,5])}`+
       card(row('Paper purchase',`−${cost} tokens`)+row('Current balance',`${balance} tokens`)+row('After transfer',`${score} tokens`)),'The host checks the work and chooses a value. Only the approval button transfers tokens.'],
@@ -51,7 +51,12 @@ function snow() {
       (open?'':'<button class="choice" data-open>Keep round open</button>'),'Review open trades before closing the round. A separate confirmation protects everyone’s score.'],
     ['Round result','Play again',mountain(`${name} · Final balance`,`${score} tokens`)+
       card(teams.map(([label,total],i)=>`<div class="rank ${label===name?'mine':''}">${row(`${i+1}　${label}`,`${total} tokens`)}</div>`).join(''))+
-      card(ledger+row('Snowflake sale',`+${price} tokens`)),'The selected team’s transaction log explains its place in the final standings.']
+      card(ledger+row('Snowflake sale',`+${price} tokens`)),'The selected team’s transaction log explains its place in the final standings.'],
+    ['Join a team','Enter supply shop',mountain('Room 0123',name)+`<b>Choose your team</b>${choices('team',[1,2,3])}`+
+      card(row('Wallet',`${budget} tokens`)+row('Time limit','3 minutes')),'The room number connects the team to the host. Checking the team before buying helps prevent charges to another wallet.'],
+    ['Craft round','Open selling round',mountain(`${name} · Craft time`,`<span role="timer">${clockText()}</span>`)+
+      card(`<b>Fold a snowflake</b><div class="flake" aria-hidden="true">❄</div>${row('Collected',paper)}${row('Wallet',`${balance} tokens`)}`)+
+      '<button class="choice" data-go="5">View host controls</button>','Players see time and supplies together. The large clock is readable while both hands are busy folding paper.']
   ];
 }
 
@@ -110,7 +115,15 @@ function tow() {
     ['Truck tracking','Simulate arrival',map+card(`<small>Truck · ${truck}</small><strong>Arriving in 8 min</strong>${driver} · Service #234`)+route,'The customer sees the assigned driver, plate and arrival estimate together with the pickup point.'],
     ['Trip feedback',rating?'Submit rating':'Skip rating',status('Trip complete',`${driver} · Delivered to Silom Garage`)+route+
       `<b>Rate the trip</b><div class="trip-stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} stars" data-rate="${i}" aria-pressed="${rating===i}">${i<=rating?'★':'☆'}</button>`).join('')}</div>`,'A rating belongs to a specific service. The customer can also skip it and open the record.'],
-    ['Service history','New request',status('Completed',`${driver} · ${truck}`)+route+card(row('Vehicle','M-12345')+row('Rating',rating?`${rating} / 5`:'Not rated')),'The completed trip keeps its service ID, route, driver and fee for future questions.']
+    ['Service history','New request',status('Completed',`${driver} · ${truck}`)+route+card(row('Vehicle','M-12345')+row('Rating',rating?`${rating} / 5`:'Not rated')),'The completed trip keeps its service ID, route, driver and fee for future questions.'],
+    ['Service desk','Find available truck',status('Review job','Engine failure · Sukhumvit Rd.')+
+      card(row('Vehicle','Mustang')+row('Plate','M-12345'))+route,'Dispatch can check the vehicle and entrance on the existing ticket instead of calling the customer for the same details.'],
+    ['Assignment','View customer ETA',status('Accepted',`${driver} · ${truck}`)+
+      card(row('Pickup',gate)+row('Arrival','8 minutes')+row('Job',retry?'Reassigned':'First offer'))+
+      (retry?'<b>Original request retained.</b>':'<button class="choice" data-decline>Truck unavailable · Reassign</button>'),'The dispatcher can see which truck accepted. If it becomes unavailable, the replacement receives the same job number.'],
+    ['At pickup','Confirm vehicle',map+card(`<small>${driver} · Service #234</small><strong>${gate}</strong>`+row('Vehicle','Mustang')+row('Check plate','M-12345'))+`Check the vehicle and plate before towing.`,'The operator checks the entrance and plate together. A map pin alone cannot identify the right car.'],
+    ['At destination','Complete service',status('Silom Garage',`${driver} · ${truck}`)+route+
+      card(row('Vehicle','M-12345')+row('Service','#234')),'Confirming the destination closes this job and opens the customer’s feedback screen.']
   ];
 }
 
@@ -171,7 +184,7 @@ function startClock() {
   const end = Date.now()+remaining*1000;
   timer = setInterval(()=>{
     remaining = Math.max(0,Math.ceil((end-Date.now())/1000));
-    board.querySelector('[role=timer]').textContent = clockText();
+    board.querySelectorAll('[role=timer]').forEach(clock=>clock.textContent=clockText());
     if (!remaining) {
       stopClock();
       board.querySelector('[data-clock]').textContent='Restart timer';
@@ -179,23 +192,53 @@ function startClock() {
   },1000);
 }
 const grid = document.createElement('div');
-grid.className = 'flow-grid';
+grid.className = 'flow-groups';
+if (paths.length>1) {
+  board.insertAdjacentHTML('beforeend',`<div class="role-links">${paths.map(([role,,,steps],i)=>`<a href="#flow-${i+1}">${role} · ${steps.length} screens ↓</a>`).join('')}</div>`);
+}
 board.append(grid);
+const positions = [];
+paths.forEach(([role,goal,description,steps],i)=>{
+  const section=document.createElement('section');
+  section.id=`flow-${i+1}`;
+  section.className='role-section';
+  section.setAttribute('aria-label',`${role} flow`);
+  if (paths.length>1) section.innerHTML=`<div class="role-heading"><div><small>Flow 0${i+1} / ${role}</small><h3>${goal}</h3></div><p>${description}</p></div>`;
+  const group=document.createElement('div');
+  group.className='flow-grid';
+  section.append(group);
+  grid.append(section);
+  steps.forEach(([label,id],step)=>positions[id]={group,role,label,step:step+1,count:steps.length,following:steps[step+1]});
+});
+// The primary buttons follow one transaction across roles. The boards show each role separately.
+const sequence = {
+  snow:[0,1,10,2,3,4,5,11,6,7,8,9],
+  tow:[0,1,2,8,3,4,9,5,10,11,6,7]
+}[key] || paths[0][3].map(([,id])=>id);
 const phones = build().map((_,i)=>{
+  const {role,step,label,group}=positions[i];
   const article = document.createElement('article');
   article.id = `screen-${i+1}`;
   article.tabIndex = -1;
   article.innerHTML = `<div class="device"><div class="app ${key==='quest' && i===1?'grades-open':''}">
     <div class="app-bar"><b>${brand}</b><span></span></div>
     <div class="app-title"></div><div class="app-content"></div>
-    <button class="app-next"></button></div></div><p></p>`;
+    <button class="app-next"></button></div></div>
+    <div class="screen-caption"><small>${role} / ${String(step).padStart(2,'0')}</small><h4>${label}</h4><p></p></div>`;
+  const next = positions[sequence[sequence.indexOf(i)+1]];
+  if (next && next.role!==role) {
+    const following = positions[i].following;
+    article.querySelector('.screen-caption').insertAdjacentHTML('beforeend',
+      `<strong>Handoff to ${next.role.toLowerCase()}: ${next.label.toLowerCase()}</strong>
+       ${following?`<a class="text-link" href="#screen-${following[1]+1}">Stay with ${role.toLowerCase()}: ${following[0].toLowerCase()} ↗</a>`:''}`);
+  }
   if (key==='kelapa') {
     const header = article.querySelector('.app-bar');
     if (i) header.insertAdjacentHTML('afterbegin',`<button data-go="${i-1}" aria-label="Back">←</button>`);
     else header.insertAdjacentHTML('afterbegin','<button data-favorites aria-label="Show saved products" aria-pressed="false">♡</button>');
     header.insertAdjacentHTML('beforeend','<button data-go="2" aria-label="Shopping bag"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg></button>');
   }
-  grid.append(article);
+  group.append(article);
   return article;
 });
 function filterCollection() {
@@ -227,7 +270,8 @@ function render() {
   build().forEach(([title,action,content,note],i)=>{
     const phone = phones[i];
     phone.setAttribute('aria-label',title);
-    phone.querySelector('.app-bar span').textContent=`${i+1} / ${phones.length}`;
+    const {step,count,role}=positions[i];
+    phone.querySelector('.app-bar span').textContent=`${role} · ${step}/${count}`;
     phone.querySelector('.app-title').textContent=title;
     phone.querySelector('.app-content').innerHTML=content;
     phone.querySelector('.app-next').textContent=key==='kelapa'?action:action+' →';
@@ -243,7 +287,7 @@ function visit(index) {
   active.querySelector('.device').scrollIntoView({block:'center'});
 }
 function advance(i) {
-  if (i===phones.length-1) {
+  if (i===sequence.at(-1)) {
     stopClock();
     state=initial();
     remaining=180;
@@ -251,7 +295,7 @@ function advance(i) {
   }
   if (key==='snow') {
     if (i===4) startClock();
-    if (i===5) stopClock();
+    if (i===11) stopClock();
     if (i===8 && state.open) {
       state.open=false;
       return visit(i);
@@ -266,7 +310,7 @@ function advance(i) {
     }
     state.equipped=state.item;
   }
-  visit(i+1);
+  visit(sequence[sequence.indexOf(i)+1]);
 }
 grid.addEventListener('click',event=>{
   const button = event.target.closest('button');
@@ -319,7 +363,7 @@ if (key==='quest') {
 }
 render();
 const bookmark = location.hash;
-if (['#demo','#walkthrough','#originals','#grades','#process','#full-flow','#design-process'].includes(bookmark) || /^#screen-\d+$/.test(bookmark)) {
+if (['#demo','#walkthrough','#originals','#grades','#process','#full-flow','#design-process','#user-flows'].includes(bookmark) || /^#(screen|flow)-\d+$/.test(bookmark)) {
   document.fonts.ready.then(()=>{
     if (location.hash===bookmark) (document.querySelector(bookmark)||board).scrollIntoView({behavior:'instant'});
   });

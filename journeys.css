@@ -9,6 +9,8 @@
 .app-bar,.line,.stepper,.trip-stars{display:flex;justify-content:space-between;align-items:center;gap:2cqw}
 .app-bar b{font-size:5cqw;color:var(--primary)}
 .app-bar span,.app small{font:700 3.65cqw/1.4 monospace;letter-spacing:.035em}
+.app-bar span{font-size:3.55cqw;white-space:nowrap}
+.app .line b{text-align:right;font-variant-numeric:tabular-nums}
 .app-title,.app strong{font-size:8.4cqw;letter-spacing:-.05em;line-height:1.15;font-weight:800}
 .app-content,.slab,.dispatch{display:flex;flex-direction:column;gap:3.2cqw}
 .slab{background:white;border-radius:5cqw;padding:5cqw;box-shadow:0 1px 2px #102f5214;border:1px solid #17204516}
@@ -102,7 +104,7 @@
 .shop-tile b,.shop-tile span{padding-inline:2cqw}
 .shop-tile b{font-style:italic;font-weight:800}
 .shop-tile span{font-weight:600;font-size:3.85cqw}
-.app .save-item{position:absolute;right:0;bottom:0;background:none;width:11cqw;min-height:11cqw;font-size:6cqw}
+.app .save-item{position:absolute;right:0;bottom:0;background:none;width:12cqw;min-height:13cqw;font-size:6cqw}
 .kelapa #screen-2 .app-content{gap:3cqw}
 .kelapa #screen-2 .app-content>.product-photo{width:100cqw;max-width:none;height:100cqw;margin-inline:-5cqw;border-radius:0 0 2cqw 2cqw}
 .kelapa #screen-2 em{display:block;font-size:5cqw;font-weight:700}
