@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SalesMind AI: From landing page to booked call | Hein Thant</title>
-  <meta name="description" content="How Hein Thant designed and shipped the SalesMind AI website, tested booking flows in PostHog and improved search and AI discovery.">
+  <title>SalesMind AI: Search, booking and self-service onboarding | Hein Thant</title>
+  <meta name="description" content="Hein Thant’s work on SalesMind AI: booking experiments, a 13-screen Storybook onboarding prototype and search discovery across SEO, AEO and GEO.">
   <link rel="stylesheet" href="portfolio.css">
   <script type="module" src="studio.js"></script>
   <link rel="icon" href="mark.svg">
@@ -17,18 +17,18 @@
   </nav></header>
   <main class="wrap block case">
     <small>SalesMind AI · B2B SaaS · Internship to full-time</small>
-    <h1>Designing for a<br>booked call<span>.</span></h1>
-    <p>After a visitor pressed “Book”, one static message left them wondering whether they had a meeting. I redesigned the flow so they could tell the difference between reserving a slot and confirming a call.</p>
+    <h1>From first search<br>to first campaign<span>.</span></h1>
+    <p>Can a buyer understand the offer, book a call and set up a campaign without waiting for someone to walk them through each step? I worked on the public website and prototyped the setup experience inside the product.</p>
     <dl class="scope">
       <div><dt>My role</dt><dd>UX/UI Design Intern, June to November 2026<br>Website and Application Designer and Developer, full-time from December 2026</dd></div>
-      <div><dt>My scope</dt><dd>Website, design system, experiments and automation</dd></div>
+      <div><dt>My scope</dt><dd>Booking UX, self-service onboarding, design systems and search discovery</dd></div>
       <div><dt>My tools</dt><dd>Figma, Storybook, OpenCode, PostHog and Autopilot</dd></div>
     </dl>
     <img src="home.webp" width="2160" height="1104" alt="SalesMind AI homepage: an agent conversation sits beside the strategy call button">
     <section class="metrics" aria-label="What I built">
-      <div><b>03</b><strong>Intake form variants</strong>Including an email-first entry point.</div>
       <div><b>04</b><strong>Scheduling layouts</strong>Including a multi-day view with pinned day labels.</div>
-      <div><b>13</b><strong>Locales</strong>Meeting guarantee FAQs published with the team.</div>
+      <div><b>13</b><strong>Onboarding screens</strong>Prototyped in Storybook and packaged for the app team.</div>
+      <div><b>144</b><strong>Localized page titles</strong>12 integration pages across 12 locales.</div>
     </section>
     <h2>01 / Find the moment of doubt</h2>
     <p>I joined as a UX/UI intern and took on much of the website’s day-to-day design and development. I followed the journey from the first sales pitch through pricing and into the calendar. Clicking a button told me someone was interested. A confirmed appointment told me they had actually finished.</p>
@@ -72,14 +72,27 @@
     <h3>Design system QA at website scale</h3>
     <p>A desktop audit of 737 English pages found 405 below a perfect accessibility score. Fixing pages individually would have repeated the same work. I traced failures back to shared components, including a decorative reading indicator exposed to assistive technology and invalid markup around the pricing stars.</p>
     <p>The pricing issue affected two of the three layouts. The browser and React disagreed about the page structure, so the interface had to render again. Fixing the shared markup removed that difference between variants. I added regression checks so future changes would flag the same issue before release.</p>
-    <h2>05 / Make answers easier to find</h2>
-    <p>The journey often begins before someone lands on the site. I worked on how search engines and AI assistants find and interpret SalesMind’s content.</p>
+    <h2>05 / Could setup work without a live walkthrough?</h2>
+    <p>A sales call helps a buyer decide whether the product fits. An onboarding call serves a different purpose: it helps a new customer get started. I wanted customers to be able to set up their first campaign without having to schedule that second meeting.</p>
+    <p>I built a 13-screen interactive prototype in Storybook using the existing product as a reference. I focused on the decisions a specialist would normally explain, especially who to target and how the AI should sound.</p>
+    <div class="process" aria-label="Three decisions in the onboarding prototype">
+      <div><b>01 / Audience</b><strong>Who should I contact?</strong>Start with an AI-generated customer profile or build one manually. Review the persona before using it.</div>
+      <div><b>02 / Voice</b><strong>Does this sound like me?</strong>Preview an outreach message, edit the tone or regenerate the example before launch.</div>
+      <div><b>03 / Launch</b><strong>What happens next?</strong>Review outreach settings and see what to expect after launch, with an option to book a support call.</div>
+    </div>
+    <h3>Why I used Storybook</h3>
+    <p>A static mockup could show the form, but I wanted the team to try editing a persona, regenerating a message and moving through the wizard. I documented reusable controls, added light and dark themes and ran automated accessibility checks across 130 Storybook examples. I then packaged the screens in the design system so the front-end team could reuse them in the app.</p>
+    <p><b>How I’d measure success:</b> Track how many new customers launch a first campaign without a setup call, then check where others ask for help. Fewer meetings would only be a win if customers still finished setup.</p>
+    <h2>06 / Help buyers find an answer before they book</h2>
+    <p>“Does it work with my CRM?” and “What counts as a qualified meeting?” are different buying questions. The first needs a page a buyer can find. The second needs a precise answer they can trust, even when they first see it in an AI assistant.</p>
     <h3>SEO · Search engine optimization</h3>
-    <p>I used Google Search Console queries to guide integration page titles, removed redirects from the sitemap and aligned structured data with each page’s language.</p>
+    <p>I used Google Search Console queries to see how buyers searched for integrations. I rewrote 144 page titles across 12 integrations and 12 locales, putting the relevant search terms first. I also fixed a repeated brand name that was taking up space in search results.</p>
+    <p>Behind the page, I removed redirecting URLs from the sitemap and made the structured data match the language of each page. That gave search engines a direct route to the correct version.</p>
     <h3>AEO · Answer engine optimization</h3>
-    <p>What exactly does a meeting guarantee cover? I helped publish the mechanics in the FAQ across 13 locales, giving readers a direct answer in their own language.</p>
+    <p>A buyer comparing meeting guarantees needs to know what qualifies, what happens if someone doesn’t show up and how to dispute a result. I helped publish a direct FAQ answer across 13 locales. The same content also supplied the page’s structured FAQ data, keeping the visible and machine-readable answers in sync.</p>
     <h3>GEO · Generative engine optimization</h3>
-    <p>I expanded access for AI crawlers, added a direct pricing reference to <code>llms.txt</code> and tracked questions where AI answers lacked useful information about SalesMind.</p>
+    <p>I built a weekly check that ran 15 buyer questions through Perplexity and OpenAI web search. I compared which brands appeared and looked for details missing from answers about SalesMind. One gap was the meeting guarantee: buyers needed the terms, not just the price. That finding informed the FAQ update.</p>
+    <p>I also expanded the site’s AI crawler list from 11 to 19 and added pricing and guide references to <code>llms.txt</code>. To evaluate the changes, I’d rerun the same questions and check whether the answers accurately described the offer and cited the right pages.</p>
     <h2>What I took away</h2>
     <p>I now sketch the waiting, failure and confirmation states alongside the happy path. My next test would compare repeat submission attempts and confirmed appointments on mobile, especially for visitors on slow connections. That would tell me whether clearer feedback also reduced uncertainty.</p>
     <div class="actions"><a class="button" href="https://sales-mind.ai/">Visit SalesMind AI ↗</a><a class="text-link" href="recommendation.html">Read the CEO’s recommendation →</a></div>
