@@ -1,3 +1,5 @@
+import { mountConcept } from './concepts.js';
+
 // Each action references a point (percent of screen width and height) on a Figma frame.
 const journeys = {
   snow: [
@@ -142,3 +144,4 @@ player.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') get('.previous').click();
 });
 show(0);
+mountConcept(player);

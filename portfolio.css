@@ -1,3 +1,4 @@
+@import url('concepts.css');
 @font-face{font-family:Manrope;src:url(manrope.ttf);font-weight:200 800;font-display:swap}
 :root{--paper:#fcfbf7;--ink:#18171a;--muted:#504e54;--orange:#fa5023;--rule:1px solid #d9d7d3;--accent:#ffddd0}
 *{box-sizing:border-box}

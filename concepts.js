@@ -1,0 +1,211 @@
+// Portfolio explorations. Values are fictional and stay in the browser.
+const flows = {
+  snow: {
+    brand: 'Snowflake', symbol: '❄',
+    steps: [
+      ['Supply shop', 'Know what you can afford', 'The original flow changed from host to player mid-task. This version stays with Team 01. Change the quantity to see the cost and remaining balance before buying.', 'Buy paper'],
+      ['Pickup receipt', 'Make the handoff visible', 'A large team number and item count give the booth operator a quick check. The team can see exactly what left its wallet.', 'Collect supplies'],
+      ['Craft round', 'Keep the timer in view', 'The clock is the largest element. The team can put the phone down while folding, then submit one finished snowflake for a stated price.', 'Sell snowflake'],
+      ['Round result', 'Explain the score', 'A ranking alone hides how a team got there. The receipt below the standings ties the final balance to the decisions you just made.', 'Play again']
+    ]
+  },
+  quest: {
+    brand: 'AU Quest', symbol: '✦',
+    steps: [
+      ['My progress', 'Start with one clear next step', 'A new result used to compete with several chapter cards. Now a student can check the latest course first, without opening the rewards store.', 'Check result'],
+      ['Course result', 'Show the grade first', 'The course result is separate from the points it earns. The progress bar shows the change without comparing the student to classmates.', 'Open wardrobe'],
+      ['Wardrobe', 'Preview before spending', 'Select an accessory. Only the gem balance changes when you confirm. The academic record stays visible throughout.', 'Equip item'],
+      ['My profile', 'Protect earned progress', 'The selected item, remaining gems and unchanged XP are visible together. Students can check that their purchase did not cost academic progress.', 'Restart quest']
+    ]
+  },
+  tow: {
+    brand: 'TOWAY', symbol: '↗',
+    steps: [
+      ['Request a tow', 'Confirm the right pickup', 'A nearby landmark is often easier to identify than a street number. Choose a pickup point and check the destination and price before sending.', 'Request tow'],
+      ['Finding a truck', 'One request, even on retry', 'The request stays visible while dispatch looks for a truck. Try the unavailable-driver option to see how the same job can be reassigned without another submission.', 'Simulate match'],
+      ['Truck assigned', 'Make the driver recognizable', 'Once matched, the driver, truck plate and arrival estimate replace the search status. The pickup stays visible so the customer can check the meeting point.', 'Simulate arrival'],
+      ['Trip receipt', 'Close the loop', 'The receipt retains the request ID, destination and agreed price. A customer can review the trip and rate it without searching through account settings.', 'New request']
+    ]
+  },
+  kelapa: {
+    brand: 'Kelapa Studio', symbol: '◒',
+    steps: [
+      ['Coconut lamp', 'See the object in context', 'Start with the lamp in a room. The material and price sit beside the purchase action so shoppers can make a decision without leaving the product.', 'Add to bag'],
+      ['Shopping bag', 'Edit one line item', 'The original cart showed the same lamp twice. Adjust a single quantity here and see the item subtotal, delivery fee and total update together.', 'Review delivery'],
+      ['Delivery', 'Compare the full cost', 'Switch delivery speeds. The final amount updates before you commit, including the difference in shipping cost.', 'Place demo order'],
+      ['Order receipt', 'Separate the pledge from the price', 'The proposed contribution is a share of profit, not a fee added to the purchase. The receipt keeps the two separate.', 'Shop again']
+    ]
+  }
+};
+
+const stepper = (n, max) => `<div class="stepper">
+  <button data-change="-1" aria-label="Decrease quantity" ${n === 1 ? 'disabled' : ''}>−</button>
+  <b>${n}</b>
+  <button data-change="1" aria-label="Increase quantity" ${n === max ? 'disabled' : ''}>+</button></div>`;
+const row = (label, value) => `<div class="line"><span>${label}</span><b>${value}</b></div>`;
+const choice = (id, label, selected) => `<button class="choice" aria-pressed="${id === selected}" data-choice="${id}">${label}</button>`;
+const money = value => `IDR ${value.toLocaleString('en-US')}`;
+const scene = `<div class="mountains" aria-hidden="true">
+  <svg viewBox="0 0 320 150" preserveAspectRatio="none">
+    <path fill="#9bd5f7" d="M0 110 76 39 168 124 252 30 320 98V150H0Z"/>
+    <path fill="white" d="M49 64 76 39 108 69 85 59 79 68 70 57ZM217 67 252 30 293 71 254 56 244 65 239 57Z"/>
+    <path fill="#538ecc" d="M0 80 100 132 171 104 230 132 320 76V150H0Z"/>
+    <path fill="#174269" d="M0 96 13 115 6 115 22 136H0ZM270 142 284 120 278 120 288 104 284 104 295 84 306 104 302 104 313 120 307 120 320 142Z"/>
+    <path fill="#eff9ff" d="M0 124Q68 111 160 136T320 124V150H0Z"/>
+  </svg></div>`;
+
+function screen(key, step, state) {
+  const {qty, option} = state;
+  if (key === 'snow') {
+    const cost = 2 * qty;
+    const balance = 10 - cost;
+    const score = balance + 5;
+    const teams = [['Team 01',score],['Team 02',12],['Team 03',8]].sort((a,b) => b[1]-a[1]);
+    const ledger = row('Starting balance', '10 tokens') + row(`Paper × ${qty}`, `−${cost} tokens`);
+    return [
+      `<div class="landscape">${scene}<small>Team 01 · Round 1</small><strong>10 tokens</strong></div>
+       <div class="slab"><div class="line"><div><b>Craft paper</b><div>2 tokens / sheet</div></div><i class="paper-stack"></i></div>
+       <div class="line">Sheets ${stepper(qty,5)}</div></div>
+       <div class="slab">${row('Purchase', `${cost} tokens`)}${row('Balance after', `${balance} tokens`)}</div>`,
+      `<div class="landscape">${scene}<small>Show at the booth</small><strong>Team 01</strong></div>
+       <div class="slab ticket"><small>Ready for pickup</small><strong>${qty} ${qty === 1 ? 'sheet' : 'sheets'} of paper</strong>
+       ${ledger}${row('Balance',`${balance} tokens`)}</div>`,
+      `<div class="landscape">${scene}<small>Time left · Preview</small><strong role="timer">03:00</strong></div>
+       <div class="slab"><b>Fold a snowflake</b><div>Use one sheet. Show your finished work at the booth.</div>
+       <div class="flake" aria-hidden="true">❄</div>${row('Selling price','5 tokens')}</div>`,
+      `<div class="landscape">${scene}<small>Team 01 · Final balance</small><strong>${score} tokens</strong></div>
+       <div class="slab">${teams.map(([team,value],i)=>`<div class="rank ${team === 'Team 01' ? 'mine' : ''}">${row(`${i+1}　${team}`,`${value} tokens`)}</div>`).join('')}</div>
+       <div class="slab">${ledger}${row('Snowflake sale','+5 tokens')}</div>`
+    ][step];
+  }
+  if (key === 'quest') {
+    const hat = option === 'hat';
+    const xp = step ? 290 : 270;
+    const gems = step === 3 ? (hat ? 50 : 100) : 200;
+    const avatar = `<div class="quest-sky"><span class="pixel-face ${step >= 2 ? option : ''}"><i></i></span><b>Level 2</b></div>`;
+    const stats = `<div class="slab">${row(`✦ ${xp} XP`, `◆ ${gems} gems`)}<progress max="300" value="${xp}" aria-label="Level progress"></progress>${300-xp} XP to level 3</div>`;
+    return [
+      `${avatar}${stats}<div class="slab"><small>New result · Chapter 2</small><strong>Cloud Computing</strong>Your course grade is ready.</div>`,
+      `<div class="quest-sky"><b>Cloud Computing</b><strong>Grade B</strong></div><div class="slab">${row('Previous progress','270 XP')}${row('Course reward','+20 XP')}</div>${stats}`,
+      `${avatar}${stats}${choice('glasses','Glasses · 100 gems',option)}${choice('hat','Sun hat · 150 gems',option)}`,
+      `${avatar}${stats}<div class="slab"><small>Equipped</small><strong>${hat ? 'Sun hat' : 'Glasses'}</strong>${row('Cloud Computing','Grade B')}</div>`
+    ][step];
+  }
+  if (key === 'tow') {
+    const pickup = option === 'east' ? 'East gate' : 'Main entrance';
+    const route = `<div class="slab">${row('Pickup',pickup)}${row('Drop-off','Silom Garage')}${row('Tow fee','฿500')}</div>`;
+    const map = `<div class="street ${option === 'east' ? 'east' : ''}"><i></i></div>`;
+    return [
+      `${map}<b>Pickup on Sukhumvit Rd.</b>${choice('main','Main entrance',option)}${choice('east','East gate',option)}
+       <div class="slab">${row('To','Silom Garage')}${row('Engine failure','฿500')}</div>`,
+      `<div class="dispatch"><small>Request #234</small><strong>${state.retry ? 'Reassigning' : 'Searching…'}</strong>We have your location. No need to send another request.</div>${route}
+       ${state.retry ? '<div role="status">First driver unavailable. Trying another truck.</div>' : '<button class="choice" data-retry>Simulate unavailable driver</button>'}`,
+      `${map}<div class="slab"><small>Truck · TW 234</small><strong>Arriving in 8 min</strong>Driver: Mai · Blue tow truck</div>${route}`,
+      `<div class="dispatch"><small>Request #234</small><strong>Trip complete</strong>Vehicle delivered to Silom Garage.</div>${route}<b>Rate the trip</b><div class="trip-stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} stars" data-rate="${i}" aria-pressed="${state.rating === i}">${i <= state.rating ? '★' : '☆'}</button>`).join('')}</div>`
+    ][step];
+  }
+  const fee = option === 'fast' ? 20000 : 10000;
+  const total = money(qty * 50000 + fee);
+  const summary = `<div class="slab">${row(`Lamp × ${qty}`,money(qty * 50000))}${row('Delivery',money(fee))}${row('Total',total)}</div>`;
+  const lamp = '<div class="lamp-photo" role="img" aria-label="Coconut shell pendant lamps lighting a room"></div>';
+  return [
+    `${lamp}<div class="slab"><small>Lighting / 01</small><strong>Coconut lamp</strong>Light filters through a pattern cut into a reclaimed coconut shell.${row('Price',money(50000))}</div>`,
+    `<div class="slab">${lamp}<div class="line"><b>Lamp</b>${stepper(qty,5)}</div></div>${summary}`,
+    `<b>Delivery speed</b>${choice('standard','Standard · 3 days',option)}${choice('fast','Express · 1 day',option)}${summary}<div>Sample checkout. No payment will be taken.</div>`,
+    `${lamp}<div class="slab"><small>Demo order confirmed</small>${row(`Lamp × ${qty}`,total)}<b>Our proposal</b><div>5% of profit would support sustainable development. No extra charge.</div></div>`
+  ][step];
+}
+
+export function mountConcept(original) {
+  const key = original.dataset.journey;
+  const {brand, symbol, steps} = flows[key];
+  const switcher = document.createElement('div');
+  switcher.className = 'version-switch';
+  switcher.innerHTML = '<button>New concept</button><button>Original Figma flow</button>';
+  const panel = document.createElement('section');
+  panel.className = `player concept ${key}`;
+  panel.setAttribute('aria-label', `${brand} redesign prototype`);
+  panel.innerHTML = `<div class="device-stage"><div class="device">
+    <div class="app"><div class="app-bar"><b>${symbol} ${brand}</b><span></span></div>
+    <div class="app-title"></div><div class="app-content"></div>
+    <button class="app-next"></button></div></div></div>
+    <div class="guide"><small>Redesign concept · Sample data</small><div class="timeline"></div>
+    <div aria-live="polite" aria-atomic="true"><small class="position"></small><h2></h2><p></p></div>
+    <div class="journey-actions"><button class="previous" aria-label="Previous step">←</button><button class="advance button"></button></div>
+    <div class="guide-footer">Try the controls inside the phone. This is a design exploration, not a live service.</div></div>`;
+  original.before(switcher, panel);
+  const get = selector => panel.querySelector(selector);
+  const versions = [...switcher.children];
+  function select(index) {
+    versions.forEach((btn,i)=>btn.setAttribute('aria-pressed', i === index));
+    original.hidden = index === 0;
+    panel.hidden = index === 1;
+  }
+  versions.forEach((btn,i)=>btn.onclick=()=>select(i));
+  select(0);
+  let step = 0;
+  let state;
+  let timer;
+  function reset() {
+    state = {qty:1, option:{quest:'glasses',tow:'main',kelapa:'standard'}[key], retry:false, rating:0};
+  }
+  const tabs = steps.map(([label],i)=>{
+    const tab = document.createElement('button');
+    tab.setAttribute('aria-label', `Step ${i+1}: ${label}`);
+    tab.onclick = () => render(i);
+    get('.timeline').append(tab);
+    return tab;
+  });
+  function render(index) {
+    clearInterval(timer);
+    step = index;
+    const [title, heading, note, action] = steps[step];
+    get('.app-bar span').textContent = `${step+1} / ${steps.length}`;
+    get('.app-title').textContent = title;
+    get('.app-content').innerHTML = screen(key,step,state);
+    const clock = get('[role=timer]');
+    if (clock) {
+      const end = Date.now() + 180000;
+      timer = setInterval(() => {
+        const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+        clock.textContent = [Math.floor(left / 60), left % 60].map(n=>String(n).padStart(2,'0')).join(':');
+        if (!left) {
+          clearInterval(timer);
+          clock.previousElementSibling.textContent = 'Time to sell';
+        }
+      }, 1000);
+    }
+    get('.app-next').textContent = action + ' →';
+    get('.advance').textContent = action + ' →';
+    get('.previous').disabled = !step;
+    get('.position').textContent = `0${step+1} / ${title}`;
+    get('h2').textContent = heading;
+    get('p').textContent = note;
+    tabs.forEach((tab,i)=>tab.setAttribute('aria-current', i === step ? 'step' : 'false'));
+  }
+  panel.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') get('.previous').click();
+    if (event.key === 'ArrowRight') get('.advance').click();
+  });
+  get('.app-content').onclick = e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const {change, choice, rate} = button.dataset;
+    if (change) state.qty += Number(change);
+    if (choice) state.option = choice;
+    if (rate) state.rating = Number(rate);
+    if (button.hasAttribute('data-retry')) state.retry = true;
+    const index = [...get('.app-content').querySelectorAll('button')].indexOf(button);
+    render(step);
+    const buttons = [...get('.app-content').querySelectorAll('button')];
+    const target = buttons[index];
+    (target && !target.disabled ? target : buttons.find(b=>!b.disabled) || get('.app-next')).focus({preventScroll:true});
+  };
+  get('.previous').onclick = () => render(step-1);
+  get('.advance').onclick = get('.app-next').onclick = () => {
+    if (step === steps.length-1) reset();
+    render((step+1) % steps.length);
+  };
+  reset();
+  render(0);
+}

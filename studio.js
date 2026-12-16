@@ -2,15 +2,6 @@ if (document.querySelector('.player')) import('./journeys.js');
 
 // Small, self-contained reconstructions. No live customer or experiment data.
 const demos = {
-  shop: {
-    title: 'A trade at the paper shop',
-    steps: [
-      ['Team 03', '10 tokens', 'You need one sheet of paper. The shop price is 2 tokens.', 'Buy paper'],
-      ['Receipt 01', '8 tokens', 'Show the receipt at the booth. The host can match the team, quantity and price.', 'Collect paper'],
-      ['Inventory', '1 sheet', 'The order is fulfilled. Turn the paper into a snowflake and bring it to the host.', 'Sell for 5 tokens'],
-      ['Transaction log', '13 tokens', '10 starting tokens, minus 2 for supplies, plus 5 for the sale. The team made 3 tokens.']
-    ]
-  },
   quest: {
     title: 'Try the reward loop',
     steps: [
