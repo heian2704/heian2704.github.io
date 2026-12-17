@@ -54,13 +54,13 @@ function roster(s,mode) {
     ${s.count>size?`<div class="paging">${btn(`page:${start-size}`,'←',`aria-label="Previous teams" ${start?'':'disabled'}`)}${start+1}–${Math.min(start+size,s.count)} of ${s.count}${btn(`page:${start+size}`,'→',`aria-label="Next teams" ${start+size>=s.count?'disabled':''}`)}</div>`:''}`;
 }
 const rankSize=6;
-function ranking(s,final) {
+function ranking(s) {
   const list=standings(s),mine=list.find(t=>t.id===s.team),order=account(s);
   const tied=list.filter(t=>t.rank===mine.rank).length;
   const allTied=tied===s.count;
   const pages=Math.ceil(s.count/rankSize),start=s.rankPage*rankSize;
   const tile=({id,rank,total})=>btn(`gallery:${id}`,
-    `<span>${allTied?'=':rank}</span><span>${team(id)}${id===s.team?'<small>You</small>':''}</span><b>${total}</b><span aria-hidden="true">›</span>`,
+    `<span>${allTied?'·':rank}</span><span>${team(id)}</span><b>${total}</b><span aria-hidden="true">›</span>`,
     `class="${id===s.team?'mine':''} ${id===s.rankTarget?'found':''}" aria-label="Open ${team(id)} gallery, rank ${rank}, ${money(total)}${id===s.team?', your team':''}"`);
   return `<details class="rank-summary">
       <summary><span>${team(s.team)}<small>${allTied?'All teams tied':`${tied>1?'Tied ':''}#${mine.rank} of ${s.count}`}</small></span><b>${money(mine.total)}</b></summary>
@@ -70,6 +70,24 @@ function ranking(s,final) {
     <div class="rank-hint"><span>Rank</span><span>Team</span><span>Tokens</span></div>
     <div class="rank-list">${list.slice(start,start+rankSize).map(tile).join('')}</div>
     ${pages>1?`<div class="paging">${btn('prevRank','←',`aria-label="Previous ranks" ${start?'':'disabled'}`)}<span role="status">${start+1}–${Math.min(start+rankSize,s.count)} of ${s.count}</span>${btn('nextRank','→',`aria-label="Next ranks" ${s.rankPage+1===pages?'disabled':''}`)}</div>`:''}`;
+}
+function gallery(s,flake) {
+  const order=s.orders[s.gallery];
+  const status=order?.paid?`Awarded ${money(order.paid)}`:order?.submitted?'Awaiting review':'Sample photo';
+  const photo=btn(s.zoom?'shrink':'photo:1',flake+`<span>${s.zoom?'Close':'Enlarge'}</span>`,`class="flake-photo" aria-expanded="${s.zoom}"`);
+  if(s.zoom)return photo;
+  return `<div class="gallery-team"><b>${team(s.gallery)}</b><span>Round ${s.round}</span></div>
+    ${photo}
+    <div class="photo-info"><b>Paper snowflake</b><span>${status}</span></div>
+    <label class="gallery-picker">View team<select data-gallery>${Array.from({length:s.count},(_,i)=>`<option value="${i+1}" ${s.gallery===i+1?'selected':''}>${team(i+1)}</option>`).join('')}</select></label>`;
+}
+function results(s) {
+  const list=standings(s),mine=list.find(t=>t.id===s.team),order=account(s);
+  const tied=list.filter(t=>t.rank===mine.rank).length;
+  const rank=tied===s.count?'All teams tied':`${tied>1?'Tied ':''}#${mine.rank} of ${s.count}`;
+  return `<div class="round-hero">${image('room-logo')}<span>Round ${s.round} of ${s.rounds}</span><b>${money(mine.total)}</b><span>${team(s.team)} · ${rank}</span></div>
+    <div class="round-ledger">${line('Starting balance',s.budget)}${line('Supplies',order.spent?'−'+order.spent:0)}${line('Snowflake award',order.paid?'+'+order.paid:0)}</div>
+    ${link(14,'View leaderboard ›')}`;
 }
 export function snow(s) {
   const order=account(s),wallet=s.budget-order.spent+order.paid;
@@ -103,8 +121,8 @@ export function snow(s) {
     ['Snowflake','Open shop',clock(s,1,false),'Players see the same shop timer as the host. A different illustration signals the new task.'],
     ['Team shop',order.paid?'View leaderboard':order.submitted?'Review as host':'Send snowflake',summary+'<b>Buy supplies · tokens</b>'+inventory(false)+'<b>Sell your snowflake</b>'+flake+'<b>Notifications</b>'+banner,'A purchase deducts tokens and creates a pickup notice. Send the sample photo to the host for review.'],
     ['Leaderboard','View my gallery',ranking(s),'Tap your balance to see the calculation. Select any row to open the team’s gallery. Equal balances share a rank.'],
-    [team(s.gallery),'View results',`<b>Gallery</b><div class="gallery-strip">${s.zoom?btn('shrink',flake+'Close photo'): [0,1,2].map(n=>btn(`photo:${n}`,flake,`aria-label="Enlarge sample ${n+1}"`)).join('')}</div>`,'Open a submission for a closer look. This walkthrough uses the same sample photo for each entry.'],
-    ['Round results',s.confirmRound?'Confirm reset':s.round<s.rounds?'Start next round':'Restart game',s.confirmRound?`<div class="round-check"><b>Reset team balances?</b>Starting ${s.round<s.rounds?'the next round':'a new game'} clears this round’s purchases and awards for all ${s.count} teams.${btn('cancelReset','Keep results')}</div>`:ranking(s,true),'Review the current standings before starting another round. Equal balances share a rank.']
+    ['Gallery',s.zoom?'Close photo':'View my results',gallery(s,flake),'Enlarge the sample photo or switch teams to check submission status without changing your wallet.'],
+    ['Round results',s.confirmRound?'Confirm reset':s.round<s.rounds?'Start next round':'Restart game',s.confirmRound?`<div class="round-check"><b>Reset team balances?</b>Starting ${s.round<s.rounds?'the next round':'a new game'} clears this round’s purchases and awards for all ${s.count} teams.${btn('cancelReset','Keep results')}</div>`:results(s),'Check your balance against supply costs and the host’s award before moving on.']
   ];
 }
 
@@ -155,11 +173,17 @@ export function snowFields(grid,s,render) {
     }
     const dest=previous(s,i);
     const close=(i===15&&s.zoom)||(i===4&&s.confirm)||(i===7&&s.confirmPayment)||(i===16&&s.confirmRound);
-    const label=close?(i===15?'Close photo':'Cancel'):`Back to ${phones[dest].querySelector('h4').textContent}`;
+    const label=close?(i===15?'Close':'Cancel'):`Back to ${phones[dest].querySelector('h4').textContent}`;
     nav.innerHTML=btn('back',close?label:'<span aria-hidden="true">‹</span> Back',`aria-label="${label}"`)+
       (dest||close?btn('home',homeIcon,'aria-label="Main menu"'):'');
   });
   phones[1].querySelector('.app-next').disabled=!s.role;
+  const picker=grid.querySelector('[data-gallery]');
+  if(picker)picker.onchange=()=>{
+    s.gallery=Number(picker.value);
+    render();
+    grid.querySelector('[data-gallery]').focus({preventScroll:true});
+  };
   grid.querySelectorAll('[data-find-rank]').forEach(select=>{
     select.onchange=()=>{
       const phone=select.closest('article');
@@ -283,6 +307,7 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
         order.submitted=true;
         return visit(7);
       case 14:s.gallery=s.team;s.returnTo=14;s.zoom=false;return visit(15);
+      case 15:return visit(s.zoom?15:16);
       case 16:
         if(!s.confirmRound){s.confirmRound=true;break}
         run(s,-1,grid);
@@ -332,6 +357,6 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
   }
   render();
   const phone=grid.querySelector('#'+id);
-  const focus=phone.querySelector(`[data-snow="${button.dataset.snow}"]:not(:disabled)`)||phone.querySelector('.paging button:enabled')||phone.querySelector('.app-next');
+  const focus=phone.querySelector(`[data-snow="${button.dataset.snow}"]:not(:disabled)`)||phone.querySelector('.flake-photo,.paging button:enabled')||phone.querySelector('.app-next');
   focus.focus({preventScroll:true});
 }
