@@ -72,22 +72,30 @@
 .trade-note{font-size:4cqw;line-height:1.5;border-top:1px solid #d4e3eb;padding-top:2cqw}
 .snow :is(#screen-15,#screen-17) .app{background:linear-gradient(#afe3f3 0 20%,white 20%);gap:2.5cqw}
 .snow :is(#screen-15,#screen-17) .app-content{gap:2cqw;font-variant-numeric:tabular-nums}
-.rank-summary{background:white;border:1px solid #c6dfe9;box-shadow:0 1cqw 2cqw #102a4110;border-radius:4cqw;padding:3cqw 4cqw;color:#34576b;font-size:3.9cqw}
-.rank-summary .line+.line{border-top:1px solid #d4e3eb;margin:2cqw 0 1cqw;padding-top:2cqw;font-weight:800;font-size:4.8cqw;color:#102f42}
-.rank-tools,.rank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8cqw}
-.rank-tools select{text-align:center}
-.rank-hint{text-align:center;font-weight:700;color:#456174;font-size:3.95cqw}
-.snow .rank-list button{display:flex;align-items:center;justify-content:space-between;background:white;border:1px solid #cbdfe8;color:#112c39;font-size:3.9cqw;padding:0 1.7cqw;min-height:max(36px,12cqw);letter-spacing:-.03em}
-.rank-list button span:first-child{color:#456174;font-size:3.65cqw}
-.rank-list button b{color:#09577c;font-size:4.5cqw}
-.snow .rank-list .mine{background:#d8f4ff;border-color:#197296}
-.snow .rank-list .found{box-shadow:inset 0 0 0 2px #12597a}
-.snow .rank-list button:hover{background:#e1f5ff}
+.rank-summary{background:white;box-shadow:0 1cqw 4cqw #102a411a;border-radius:4cqw;padding:4cqw 5cqw;margin-top:1cqw}
+.rank-summary summary{display:flex;align-items:center;gap:4cqw;cursor:pointer;font-size:5.3cqw;font-weight:800}
+.rank-summary summary b{margin-left:auto;color:#075476}
+.rank-summary summary:after{content:'';width:2cqw;height:2cqw;border:solid #406074;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.rank-summary[open] summary:after{transform:rotate(225deg)}
+.rank-summary div{padding-top:2cqw;color:#34576b}
+.snow .rank-summary small,.snow .rank-list small{font:600 4cqw Manrope,sans-serif;color:#406074;letter-spacing:0}
+.rank-summary small{display:block;margin-top:1cqw}
+.rank-tools{display:flex;align-items:center;justify-content:space-between}
+.snow .rank-tools :is(select,button){background:white;border:none;color:#12597a;font-weight:700;padding:1cqw 3cqw;min-height:13cqw}
+.rank-hint,.snow .rank-list button{display:grid;grid-template-columns:17cqw 1fr 18cqw 7cqw;align-items:center;padding:0 3cqw;text-align:left}
+.rank-hint{font-weight:600;color:#526778;font-size:4cqw}
+.rank-hint span:last-child,.rank-list b{text-align:right}
+.snow .rank-list button{width:100%;background:white;border-radius:0;border-top:1px solid #e4ebef;color:#112c39;font-size:4.65cqw;min-height:15cqw;font-weight:600}
+.rank-list button span:first-child{color:#526778;padding-left:3cqw}
+.rank-list button span:last-child{text-align:right;font:6cqw Arial;color:#668190}
+.snow .rank-list small{margin-left:2cqw;color:#075476}
+.snow .rank-list .mine,.snow .rank-list button:hover{background:#e3f6fc;border-radius:2cqw}
+.snow .rank-list .found:not(.mine){background:#e3f6fc;box-shadow:inset 3px 0 #12597a}
+.snow .rank-list+.paging{color:#456174;font-size:4cqw}
+.snow .rank-list+.paging button{background:white;font-size:6cqw}
 @container(max-width:300px){
-  .snow .rank-list{row-gap:1cqw}
-  .snow :is(#screen-15,#screen-17) .app-content{gap:1.4cqw}
-  .snow .rank-summary{padding:2cqw 3cqw}
-  .snow .rank-list button{font-size:3.75cqw;padding-inline:1cqw}
+  .snow :is(#screen-15,#screen-17) .app-content{gap:1cqw}
+  .snow .rank-summary{padding:3cqw 4cqw}
 }
 .snow .app .gallery-strip button{padding:0;background:none;overflow:hidden}
 .gallery-strip img{width:100%;height:46cqw;object-fit:cover}

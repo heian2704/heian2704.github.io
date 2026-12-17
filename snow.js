@@ -53,26 +53,23 @@ function roster(s,mode) {
     }).join('')}</div>
     ${s.count>size?`<div class="paging">${btn(`page:${start-size}`,'←',`aria-label="Previous teams" ${start?'':'disabled'}`)}${start+1}–${Math.min(start+size,s.count)} of ${s.count}${btn(`page:${start+size}`,'→',`aria-label="Next teams" ${start+size>=s.count?'disabled':''}`)}</div>`:''}`;
 }
-const rankSize=12;
+const rankSize=6;
 function ranking(s,final) {
   const list=standings(s),mine=list.find(t=>t.id===s.team),order=account(s);
   const tied=list.filter(t=>t.rank===mine.rank).length;
-  const first=list.filter(t=>t.rank===1);
-  const lead=first.length===s.count?'All teams tied':first.length>1?`${first.length} teams share first`:`${team(first[0].id)} leads`;
+  const allTied=tied===s.count;
   const pages=Math.ceil(s.count/rankSize),start=s.rankPage*rankSize;
   const tile=({id,rank,total})=>btn(`gallery:${id}`,
-    `<span>#${rank}</span><span>${team(id)}</span><b>${total}</b>`,
+    `<span>${allTied?'=':rank}</span><span>${team(id)}${id===s.team?'<small>You</small>':''}</span><b>${total}</b><span aria-hidden="true">›</span>`,
     `class="${id===s.team?'mine':''} ${id===s.rankTarget?'found':''}" aria-label="Open ${team(id)} gallery, rank ${rank}, ${money(total)}${id===s.team?', your team':''}"`);
-  return `<div class="rank-summary" role="status">
-      ${line(`Round ${s.round} / ${s.rounds}`,lead)}
-      ${line(`${team(s.team)} · ${tied>1?'Tied ':''}#${mine.rank}`,money(mine.total))}
+  return `<details class="rank-summary">
+      <summary><span>${team(s.team)}<small>${allTied?'All teams tied':`${tied>1?'Tied ':''}#${mine.rank} of ${s.count}`}</small></span><b>${money(mine.total)}</b></summary>
       <div>${s.budget} start − ${order.spent} spent + ${order.paid} earned</div>
-    </div>
-    <div class="rank-tools">${btn('mine','My team')}<select data-find-rank aria-label="Find team in standings"><option value="">Find team</option>${Array.from({length:s.count},(_,i)=>`<option value="${i+1}" ${s.rankTarget===i+1?'selected':''}>${team(i+1)}</option>`).join('')}</select></div>
-    <div class="rank-hint">Rank · Team · Tokens</div>
+    </details>
+    <div class="rank-tools">${btn('mine','My team')}<select data-find-rank aria-label="Find team in standings"><option value="">Find team</option>${Array.from({length:s.count},(_,i)=>`<option value="${i+1}" ${s.rankTarget===i+1&&i+1!==s.team?'selected':''}>${team(i+1)}</option>`).join('')}</select></div>
+    <div class="rank-hint"><span>Rank</span><span>Team</span><span>Tokens</span></div>
     <div class="rank-list">${list.slice(start,start+rankSize).map(tile).join('')}</div>
-    ${pages>1?`<div class="paging">${btn('prevRank','←',`aria-label="Previous ranks" ${start?'':'disabled'}`)}<span role="status">Page ${s.rankPage+1} of ${pages}</span>${btn('nextRank','→',`aria-label="Next ranks" ${s.rankPage+1===pages?'disabled':''}`)}</div>`:''}
-    <div class="phase">${final?'Equal balances share a rank':'Tap a team to open its gallery'}</div>`;
+    ${pages>1?`<div class="paging">${btn('prevRank','←',`aria-label="Previous ranks" ${start?'':'disabled'}`)}<span role="status">${start+1}–${Math.min(start+rankSize,s.count)} of ${s.count}</span>${btn('nextRank','→',`aria-label="Next ranks" ${s.rankPage+1===pages?'disabled':''}`)}</div>`:''}`;
 }
 export function snow(s) {
   const order=account(s),wallet=s.budget-order.spent+order.paid;
@@ -105,7 +102,7 @@ export function snow(s) {
     ['Snowflake','View shop round',clock(s,0,false),'A large countdown and the snowman tell players when to fold. The host’s message appears below.'],
     ['Snowflake','Open shop',clock(s,1,false),'Players see the same shop timer as the host. A different illustration signals the new task.'],
     ['Team shop',order.paid?'View leaderboard':order.submitted?'Review as host':'Send snowflake',summary+'<b>Buy supplies · tokens</b>'+inventory(false)+'<b>Sell your snowflake</b>'+flake+'<b>Notifications</b>'+banner,'A purchase deducts tokens and creates a pickup notice. Send the sample photo to the host for review.'],
-    ['Leaderboard','View my gallery',ranking(s,false),'Teams rank by remaining tokens. Find a team without switching wallets, or tap its score to open the gallery.'],
+    ['Leaderboard','View my gallery',ranking(s),'Tap your balance to see the calculation. Select any row to open the team’s gallery. Equal balances share a rank.'],
     [team(s.gallery),'View results',`<b>Gallery</b><div class="gallery-strip">${s.zoom?btn('shrink',flake+'Close photo'): [0,1,2].map(n=>btn(`photo:${n}`,flake,`aria-label="Enlarge sample ${n+1}"`)).join('')}</div>`,'Open a submission for a closer look. This walkthrough uses the same sample photo for each entry.'],
     ['Round results',s.confirmRound?'Confirm reset':s.round<s.rounds?'Start next round':'Restart game',s.confirmRound?`<div class="round-check"><b>Reset team balances?</b>Starting ${s.round<s.rounds?'the next round':'a new game'} clears this round’s purchases and awards for all ${s.count} teams.${btn('cancelReset','Keep results')}</div>`:ranking(s,true),'Review the current standings before starting another round. Equal balances share a rank.']
   ];
