@@ -13,7 +13,7 @@ const studies = {
     example:'A team starts with 10 tokens, spends 2 on paper and earns 5 for its snowflake. The number that matters is 13, but the interface needs to explain how the team got there.',
     details:[
       ['Pickup','Paid doesn’t mean collected.','The team needs proof of payment while the host needs a quantity. A purchase adds a notification to the player’s shop. The host checks that order when handing over the supplies.','Try the shop',13,'Player shop with prices, balance and supplies'],
-      ['Transfer','Inspect before paying.','A photo invites a closer look. Using it to trigger payment risks an accidental transfer. The host chooses 1, 3 or 5 tokens, checks the resulting balance and approves separately.','Change the award',7,'Award options with the balance before and after transfer'],
+      ['Transfer','Inspect before paying.','I grouped photo reviews and pickups by team so a host can work through requests in order. Tapping a photo enlarges it. Paying takes a separate check of the team, award and new balance.','Open team transfer',7,'Photo review, award options and a separate pickup notice'],
       ['Results','Keep the team’s rank in view.','I pinned the team’s balance and showed how purchases and awards change it. Equal balances share a rank. Players can find another team without switching wallets.','Check the rankings',14,'Team standings and the selected team’s rank and balance']
     ]
   },

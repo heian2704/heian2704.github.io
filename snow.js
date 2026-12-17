@@ -21,11 +21,21 @@ function sampleOrders(budget) {
     const spent=items.reduce((sum,n,i)=>sum+n*supplies[i][2],0);
     if(spent<=budget)orders[id]={items,spent,paid,submitted:paid>0,collected:true};
   }
+  orders[1]={items:[0,0,0],spent:0,paid:0,submitted:true,collected:false};
+  for(const id of [3,5,9]){
+    if(orders[id])orders[id].submitted=true;
+  }
+  for(const id of [3,7]){
+    if(orders[id]){
+      orders[id].collected=false;
+      orders[id].pickup=[...orders[id].items];
+    }
+  }
   return orders;
 }
 export const snowState=()=>({
   count:12,budget:10,team:1,joined:true,stock:[8,32,5],price:5,orders:sampleOrders(10),page:0,rankPage:0,
-  traded:false,
+  traded:false,recipient:0,transferView:'',queueFilter:'waiting',requestNumber:0,
   seconds:[180,120],running:-1,confirm:false,round:1,rounds:4,notes:['',''],draft:['',''],
   code:'0123',player:'Pied Piper',blankcode:'',blankplayer:'',gallery:1,returnTo:14,role:'',error:'',duration:[180,120],
   trail:[],zoom:false,confirmPayment:false,confirmRound:false,rankTarget:0
@@ -68,6 +78,45 @@ function clock(s,k,host) {
     ${!k && s.confirm?btn('cancel','Keep crafting'):''}`:
     `<div class="callout" aria-live="polite">${message}</div><div class="phase">${!s.seconds[k]?'Time’s up':active?'Clock running':'Waiting for host'}</div>`}`;
 }
+function pending(order) {
+  return !!(order && ((order.submitted&&!order.paid)||(order.spent&&!order.collected)));
+}
+function queue(s) {
+  return Array.from({length:s.count},(_,i)=>i+1).filter(id=>pending(s.orders[id]))
+    .sort((a,b)=>(s.orders[a].arrival||0)-(s.orders[b].arrival||0));
+}
+function transfer(s,flake) {
+  const id=s.recipient||s.team,order=account(s,id),wallet=balance(s,id);
+  const waiting=queue(s),next=waiting.find(n=>n!==id);
+  const title='Team transfer';
+  const note='Open the queue to find a team. Check the photo and amount before paying. Confirm pickup separately when handing over supplies.';
+  if(s.transferView==='queue'){
+    const all=s.queueFilter==='all';
+    const ids=all?Array.from({length:s.count},(_,i)=>i+1):waiting;
+    const rows=ids.map(n=>{
+      const o=s.orders[n],photo=o?.submitted&&!o.paid,pickup=o?.spent&&!o.collected;
+      const status=photo?(pickup?'Review + pickup':'Review photo'):pickup?'Pickup ready':o?.paid?'Paid':'No requests';
+      return btn(`recipient:${n}`,`${photo?flake:image('room-logo')}<span>${team(n)}<small>${status}</small></span><b>›</b>`,`data-queue-id="${n}"`);
+    }).join('');
+    return ['Team queue','Back to transfer',`<input class="queue-search" type="search" inputmode="numeric" maxlength="3" aria-label="Find team number" placeholder="Find team number">
+      <div class="roles">${btn('filter:waiting',`Waiting (${waiting.length})`,`aria-pressed="${!all}"`)}${btn('filter:all',`All (${s.count})`,`aria-pressed="${all}"`)}</div>
+      <div class="queue-list">${rows}<div class="phase" role="status">${ids.length?'No matching team':'No teams waiting'}</div></div>`,note];
+  }
+  if(s.transferView==='photo')return [team(id),'Close photo',`<div class="transfer-photo">${flake}</div>`,note];
+  const pickup=order.spent&&!order.collected;
+  const items=(order.pickup||order.items).map((n,i)=>n?`${supplies[i][0]} × ${n}`:'').filter(Boolean).join(' · ');
+  const head=`<div class="transfer-head"><div><b>${team(id)}</b><span>${money(wallet)}</span></div>
+    ${btn('queue',`Queue <b>${waiting.length}</b>`, 'aria-label="Open team queue"')}</div>`;
+  const photo=order.submitted||order.paid?btn('inspect',`${flake}<span>Enlarge</span>`,'class="flake-photo"'):'';
+  const notice=`<div class="pickup-note" role="status">${pickup?`<div><b>Ready for pickup</b><span>${items}</span></div>${btn('collect','Confirm pickup')}`:
+    order.spent?`<div><b>✓ Collected</b><span>${items}</span></div>`:'No supplies to collect'}</div>`;
+  if(s.confirmPayment)return [title,`Pay ${team(id)} · ${money(s.price)}`,`<div class="payment-review"><b>Confirm transfer</b>${line('Recipient',team(id))}${line('Award',money(s.price))}${line('Current balance',money(wallet))}${line('New balance',money(wallet+s.price))}</div>${btn('cancelPay','Cancel transfer')}`,note];
+  const award=order.paid?`<div class="paid-note" role="status">✓ Paid ${team(id)} · +${money(order.paid)}</div>`:order.submitted?
+    `<div class="award-label">${line('Award tokens',`Balance → ${wallet+s.price}`)}</div><div class="awards">${[1,3,5].map(n=>btn(`award:${n}`,n,`aria-pressed="${s.price===n}"`)).join('')}</div>`:
+    '<div class="phase">Waiting for a snowflake</div>';
+  const action=order.submitted&&!order.paid?'Review transfer':pickup?'View queue':next?`Next: ${team(next)}`:'View leaderboard';
+  return [title,action,head+photo+award+notice+(next&&(order.paid||!order.submitted)?link(14,'View leaderboard'):''),note];
+}
 function roster(s,mode) {
   const size=mode==='shop'?6:4;
   const start=Math.min(Math.floor(s.page/size)*size,Math.floor((s.count-1)/size)*size);
@@ -75,7 +124,7 @@ function roster(s,mode) {
   return `<div class="line"><b>Team list</b><select data-jump aria-label="Find team">${ids.map(n=>`<option value="${n}" ${n===s.team?'selected':''}>${team(n)}</option>`).join('')}</select></div>
     <div class="teams ${mode}">${ids.slice(start,start+size).map(id=>{
       const selected=id===s.team && (mode!=='join'||s.joined);
-      const title=mode==='join'?(selected?'Leave':'Join'):mode==='shop'?'':`Code ${pad(id)}`;
+      const title=mode==='join'?(selected?'Leave':'Join'):mode==='shop'?(pending(s.orders[id])?'<i class="queue-dot" aria-label="Waiting"></i>':''):`Code ${pad(id)}`;
       return btn(`${mode}:${id}`,`<span>${team(id)}<b>${title}</b></span><span>${mode==='shop'?'':mode==='join'&&selected?text(s.player||'Player'):'Wallet'}<b>${money(balance(s,id))}</b></span>`,`aria-pressed="${selected}"`);
     }).join('')}</div>
     ${s.count>size?`<div class="paging">${btn(`page:${start-size}`,'←',`aria-label="Previous teams" ${start?'':'disabled'}`)}${start+1}–${Math.min(start+size,s.count)} of ${s.count}${btn(`page:${start+size}`,'→',`aria-label="Next teams" ${start+size>=s.count?'disabled':''}`)}</div>`:''}`;
@@ -119,10 +168,10 @@ export function snow(s) {
     <label>Your name<input data-room="player" maxlength="18" placeholder="Enter your name"></label><span role="status">${s.error||'Sample code: 0123'}</span></div>`;
   const inventory=host=>`<div class="inventory">${supplies.map(([name,icon,price],i)=>`<div>${image(icon+'-cutout')}<b>${name}</b>${s.stock[i]} left
     ${host?`<input aria-label="${name} stock" type="number" data-setting="stock${i}" min="0" max="999" value="${s.stock[i]}">`:btn(`buy:${i}`,`Buy · ${price}`,`${!s.stock[i]||wallet<price?'disabled':''} aria-label="Buy ${name} for ${money(price)}"`)}</div>`).join('')}</div>`;
-  const receipt=order.items.map((n,i)=>n?`${supplies[i][0]} × ${n}`:'').filter(Boolean).join(' · ');
+  const receipt=(order.pickup||order.items).map((n,i)=>n?`${supplies[i][0]} × ${n}`:'').filter(Boolean).join(' · ');
   const summary=line(team(s.team),money(wallet));
   const flake=image('paper-flake','Paper snowflake held up for review');
-  const banner=`<div class="trade-note">${receipt||'No purchases yet'}${receipt?`<br>${money(order.spent)} paid · ${order.collected?'Collected':'Ready for pickup'}`:''}${order.paid?`<br>Snowflake sold · +${money(order.paid)}`:''}</div>`;
+  const banner=`<div class="trade-note" role="status">${receipt?`<div>${order.collected?'Collected':'Ready for pickup'} · ${receipt}</div>`:''}${order.paid?`<div>✓ Award received · +${money(order.paid)}</div>`:order.submitted?'<div>Photo sent · Awaiting review</div>':receipt?'':'No notifications yet'}</div>`;
   return [
     ['Snowflake','Create a room',logo+link(1,'Join a room'),'The host creates a room. Players and a second host can join with a code.'],
     ['Choose a role',s.role?`Join as ${s.role.toLowerCase()}`:'Select a role',logo+roleTabs(s.role),'Choosing a role determines which controls appear after joining.'],
@@ -137,9 +186,7 @@ export function snow(s) {
     ['Snowflake',s.confirm?'Confirm shop round':'Switch to shop ›',clock(s,0,true),'The host can pause the clock, adjust time and send instructions. A second tap confirms the switch to trading.'],
     ['Snowflake','Open shop',clock(s,1,true),'The shop illustration replaces the snowman when trading starts. The host can still adjust time and send a message.'],
     ['Shop',`View ${team(s.team)}`,'<b>Items</b>'+inventory(true)+roster(s,'shop'),'The host checks stock against physical supplies and picks the team at the counter.'],
-    ['Team transfer',order.paid?'View leaderboard':s.confirmPayment?`Pay ${team(s.team)} · ${money(s.price)}`:'Review transfer',summary+flake+
-      `<b>${order.paid?'Paid':s.confirmPayment?'Confirm transfer':'Transfer to '+team(s.team)}</b><div class="awards">${[1,3,5].map(n=>btn(`award:${n}`,n,`aria-pressed="${(order.paid||s.price)===n}" ${order.paid?'disabled':''}`)).join('')}</div>
-      ${line(order.paid?'Balance':'After transfer',money(wallet+(order.paid?0:s.price)))}<b>Notifications</b>${banner}${s.confirmPayment?btn('cancelPay','Cancel transfer'):order.spent&&!order.collected?btn('collect','Confirm pickup'):''}`,'Check the team, award and new balance before confirming payment. Handing over supplies is a separate action.'],
+    transfer(s,flake),
     ['Join a room','Join a room',logo+roleTabs('Player')+room,'A player enters a room code and a name. The sample details can be edited.'],
     ['Enter room','Join a room',logo+roleTabs('Player')+room.replaceAll('data-room="','data-room="blank'),'A missing code or name is flagged before the player enters the lobby.'],
     ['Room 0123',s.joined?`Continue as ${team(s.team)}`:'Choose a team',roster(s,'join')+'<div class="phase">Waiting for the host to start</div>','Join or leave a team before the timer begins. The selected team follows the player into the shop.'],
@@ -171,6 +218,7 @@ function run(s,k,grid) {
   },250);
 }
 function chooseTeam(s,n) {
+  s.recipient=0;s.transferView='';
   s.confirmPayment=false;
   s.team=n;
   s.joined=true;
@@ -208,12 +256,19 @@ export function snowFields(grid,s,render) {
       app.prepend(nav);
     }
     const dest=previous(s,i);
-    const close=(i===15&&s.zoom)||(i===4&&s.confirm)||(i===7&&s.confirmPayment)||(i===16&&s.confirmRound);
-    const label=close?(i===15?'Close':'Cancel'):`Back to ${phones[dest].querySelector('h4').textContent}`;
+    const close=(i===15&&s.zoom)||(i===4&&s.confirm)||(i===7&&(s.confirmPayment||s.transferView))||(i===16&&s.confirmRound);
+    const label=close?(i===15||i===7&&s.transferView?'Close':'Cancel'):`Back to ${phones[dest].querySelector('h4').textContent}`;
     nav.innerHTML=btn('back',close?label:'<span aria-hidden="true">‹</span> Back',`aria-label="${label}"`)+
       (dest||close?btn('home',homeIcon,'aria-label="Main menu"'):'');
   });
   phones[1].querySelector('.app-next').disabled=!s.role;
+  const search=grid.querySelector('.queue-search');
+  if(search)search.oninput=()=>{
+    const query=search.value.trim().replace(/^0+/,'');
+    const list=grid.querySelector('.queue-list');
+    list.querySelectorAll('[data-queue-id]').forEach(row=>row.hidden=!row.dataset.queueId.startsWith(query));
+    list.scrollTop=0;
+  };
   const picker=grid.querySelector('[data-gallery]');
   if(picker)picker.onchange=()=>{
     s.gallery=Number(picker.value);
@@ -272,9 +327,11 @@ function locateRank(s,id) {
 }
 export function snowAction({button,i,state:s,grid,visit:show,render}) {
   const [action,value]=button.dataset.snow?.split(':')||['next'];
-  const n=Number(value),order=account(s);
+  const n=Number(value),recipient=s.recipient||s.team,order=account(s,i===7?recipient:s.team);
   const id=button.closest('article').id;
   function visit(to) {
+    s.transferView='';
+    if(to===7&&i!==7)s.recipient=0;
     s.confirm=s.confirmPayment=s.confirmRound=s.zoom=false;
     s.error='';
     if(s.trail.at(-1)!==i)s.trail=[i];
@@ -288,7 +345,7 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
   }
   if(action==='home')return visit(0);
   if(action==='back'){
-    if((i===15&&s.zoom)||(i===4&&s.confirm)||(i===7&&s.confirmPayment)||(i===16&&s.confirmRound))return visit(i);
+    if((i===15&&s.zoom)||(i===4&&s.confirm)||(i===7&&(s.confirmPayment||s.transferView))||(i===16&&s.confirmRound))return visit(i);
     const dest=previous(s,i);
     if(s.trail.at(-1)!==i || s.trail.length<2)s.trail=[dest,i];
     return visit(dest);
@@ -337,11 +394,20 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
         s.confirm=false;
         run(s,1,grid);
         return visit(5);
-      case 7:
-        if(!order.paid && !s.confirmPayment){s.confirmPayment=true;break}
-        if(!order.paid){order.paid=s.price;s.traded=true}
-        locateRank(s,s.team);
-        return visit(14);
+      case 7:{
+        if(s.transferView)return visit(7);
+        if(order.paid||!order.submitted){
+          if(pending(order)){s.transferView='queue';s.queueFilter='waiting';break}
+          const next=queue(s).find(id=>id!==recipient);
+          if(!next)return visit(14);
+          s.recipient=next;s.price=5;
+          return visit(7);
+        }
+        if(!s.confirmPayment){s.confirmPayment=true;break}
+        order.paid=s.price;s.traded=true;s.confirmPayment=false;
+        locateRank(s,recipient);
+        break;
+      }
       case 8:case 9:{
         const code=i===8?s.code:s.blankcode,player=i===8?s.player:s.blankplayer;
         s.error=code!=='0123'?'Enter room code 0123.':!player?.trim()?'Enter your name.':'';
@@ -355,6 +421,7 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
       }
       case 13:
         if(order.paid)return visit(14);
+        if(!pending(order))order.arrival=++s.requestNumber;
         order.submitted=true;
         return visit(7);
       case 14:s.gallery=s.team;s.returnTo=14;s.zoom=false;return visit(15);
@@ -364,7 +431,7 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
         run(s,-1,grid);
         if(s.round===s.rounds){Object.assign(s,snowState());return show(0)}
         s.round++;s.seconds=[...s.duration];s.confirm=false;s.notes=['',''];s.orders={};s.traded=false;
-        s.trail=[3];s.confirmRound=false;locateRank(s,0);
+        s.trail=[3];s.confirmRound=false;s.recipient=0;s.transferView='';locateRank(s,0);
         return show(3);
       default:return visit(i+1);
     }
@@ -384,22 +451,29 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
       s.notes[n]=text(s.draft[n].trim());s.draft[n]='';break;
     case 'cancel':s.confirm=false;break;
     case 'cancelPay':s.confirmPayment=false;break;
+    case 'queue':s.transferView='queue';s.queueFilter=queue(s).length?'waiting':'all';break;
+    case 'filter':s.queueFilter=value;break;
+    case 'recipient':s.recipient=n;s.price=5;return visit(7);
+    case 'inspect':s.transferView='photo';break;
     case 'cancelReset':s.confirmRound=false;break;
     case 'award':s.price=n;s.confirmPayment=false;break;
     case 'buy':{
       s.confirmPayment=false;
       const price=supplies[n][2];
       if(s.stock[n]>0 && balance(s,s.team)>=price) {
+        if(!pending(order))order.arrival=++s.requestNumber;
         s.traded=true;
         s.stock[n]--;
         order.items[n]++;
+        order.pickup??=[0,0,0];
+        order.pickup[n]++;
         order.spent+=price;
         locateRank(s,s.team);
         order.collected=false;
       }
       break;
     }
-    case 'collect':order.collected=true;break;
+    case 'collect':order.collected=true;order.pickup=null;break;
     case 'prevRank':s.rankTarget=0;s.rankPage--;break;
     case 'nextRank':s.rankTarget=0;s.rankPage++;break;
     case 'mine':locateRank(s,s.team);break;
