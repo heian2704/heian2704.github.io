@@ -178,11 +178,21 @@ function previous(s,i) {
   return i===15?s.returnTo:parents[i];
 }
 const homeIcon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>';
+const statusBar=`<div class="ios-status" aria-hidden="true">
+  <span>9:41</span>
+  <svg viewBox="0 0 76 14" fill="currentColor">
+    <rect x="0" y="8" width="3.5" height="5" rx="1"/><rect x="5" y="6" width="3.5" height="7" rx="1"/>
+    <rect x="10" y="3.5" width="3.5" height="9.5" rx="1"/><rect x="15" y="1" width="3.5" height="12" rx="1"/>
+    <path d="M24 4.6Q32.5 -3 41 4.6L39 6.6Q32.5 1 26 6.6ZM27.3 8Q32.5 3.3 37.7 8L35.8 10Q32.5 7 29.2 10ZM30.4 11.3Q32.5 9.3 34.6 11.3L32.5 13.5Z"/>
+    <rect x="47" y="1" width="25" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/>
+    <rect x="48.5" y="2.5" width="22" height="9" rx="2"/><path d="M73.5 5q4 2 0 4Z" opacity=".5"/>
+  </svg></div>`;
 export function snowFields(grid,s,render) {
   const phones=[...grid.querySelectorAll('article')].sort((a,b)=>Number(a.id.slice(7))-Number(b.id.slice(7)));
   phones.forEach((phone,i)=>{
-    if(!i)return;
     const app=phone.querySelector('.app');
+    if(!app.querySelector('.ios-status'))app.insertAdjacentHTML('afterbegin',statusBar);
+    if(!i)return;
     let nav=app.querySelector('.snow-nav');
     if(!nav){
       nav=document.createElement('div');

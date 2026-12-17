@@ -7,9 +7,13 @@
   --soft:#edf8fc;--divider:#d6e5ec;--radius:3cqw;--space:4cqw;
   --control:max(38px,13cqw);--body:4.4cqw;--caption:4cqw;
 }
-.flow-board.snow .app{padding:9cqw 5cqw 6cqw;font:500 var(--body)/1.4 Manrope,sans-serif;gap:var(--space);font-variant-numeric:tabular-nums}
-.snow .app:not(:has(.snow-logo,.dial)){background:linear-gradient(var(--tint) 22cqw,white 22cqw);gap:2.5cqw}
-.snow .app:not(:has(.snow-logo,.dial)) .app-content{padding-top:7cqw}
+.flow-board.snow .app{padding:16cqw 5cqw 7cqw;font:500 var(--body)/1.4 Manrope,sans-serif;gap:var(--space);font-variant-numeric:tabular-nums}
+.ios-status{position:absolute;inset:0 0 auto;height:12cqw;display:flex;align-items:center;justify-content:space-between;padding:0 7cqw 0 12cqw;color:#080e13;font:700 4.3cqw/1 -apple-system,Arial,sans-serif;letter-spacing:-.03em;pointer-events:none}
+.ios-status:before{content:'';position:absolute;left:35%;width:30%;height:8.4cqw;background:#050505;border-radius:6cqw}
+.ios-status svg{width:19cqw;height:auto}
+.snow .app:after{content:'';position:absolute;bottom:2.2cqw;left:33%;width:34%;height:1.2cqw;background:#080e13;border-radius:1cqw;pointer-events:none}
+.snow .app:not(:has(.snow-logo,.dial)){background:linear-gradient(var(--tint) 27cqw,white 27cqw);gap:2.5cqw}
+.snow .app:not(:has(.snow-logo,.dial)) .app-content{padding-top:5cqw}
 .snow .app .app-title{font-size:6.3cqw;letter-spacing:-.03em}
 .flow-board.snow .app-content{gap:var(--space)}
 .snow .app button{font-size:var(--body);background:var(--soft);color:var(--primary);min-height:var(--control);padding:1cqw 2cqw;border-radius:var(--radius);font-weight:700}
@@ -118,7 +122,7 @@
 .round-ledger .line{min-height:15cqw;font-size:4.7cqw}
 .round-ledger .line+.line{border-top:1px solid #dbe6ec}
 .snow #screen-17 .app [data-snow="go:14"]{background:white;color:#11618a}
-.snow-nav{position:absolute;inset:4cqw 3cqw auto;display:flex;justify-content:space-between;pointer-events:none}
+.snow-nav{position:absolute;inset:12cqw 3cqw auto;display:flex;justify-content:space-between;pointer-events:none}
 .snow .snow-nav button{display:flex;align-items:center;justify-content:center;gap:1cqw;min-width:44px;min-height:max(44px,15cqw);padding:0 1cqw;background:transparent;color:#104966;pointer-events:auto;font-weight:700;font-size:4.1cqw}
 .snow-nav button span{font:400 8cqw/.9 Arial,sans-serif;margin-top:-1cqw}
 .flow-board.snow .app:has(.snow-nav) .app-title{text-align:center;font-size:5.8cqw;line-height:1.25;letter-spacing:-.035em}
