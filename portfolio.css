@@ -80,20 +80,17 @@ nav .button{padding:10px 19px}
 .pitch .text-link{margin-top:26px;font-size:15px}
 .pitch h3{font-size:clamp(38px,3.6vw,56px);margin:16px 0}
 .gallery,.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 38px}
-.gallery{margin-top:60px}
-.gallery .visual{aspect-ratio:45/28;margin-bottom:24px}
+.gallery{margin-top:60px;gap:clamp(48px,6vw,84px) 4%;scroll-margin-top:32px}
+.gallery .visual{aspect-ratio:45/29;margin-bottom:18px}
 .gallery a{align-self:start}
-.gallery p{max-width:50ch}
-@media(min-width:960px){
-  .gallery{column-gap:6%;row-gap:76px}
-  .gallery a:nth-child(even){transform:translateY(70px)}
-  .gallery{padding-bottom:70px}
-}
+.gallery small{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:clamp(10px,1vw,12px);letter-spacing:.045em}
+.gallery small span{color:var(--muted)}
+.gallery p{max-width:52ch;font-size:clamp(16px,1.25vw,18px);line-height:1.55}
 .gallery .visual img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .45s}
-.gallery a:hover img{transform:scale(1.05)}
-.gallery h3{margin:9px 0 12px;display:flex;justify-content:space-between}
-.gallery h3:after{content:"↗";font-weight:500;margin-left:12px}
-.gallery a:hover h3:after{color:var(--orange)}
+.gallery a:is(:hover,:focus-visible) img{transform:scale(1.035)}
+.gallery h3{margin:14px 0 10px;display:flex;align-items:center;justify-content:space-between;font-size:clamp(26px,3vw,42px)}
+.gallery h3:after{content:"↗";font-size:.78em;font-weight:500;margin-left:10px;transition:transform .2s}
+.gallery a:is(:hover,:focus-visible) h3:after{color:var(--orange);transform:translate(2px,-2px)}
 .olive{background:linear-gradient(135deg,#e3e9cb,#afbf90)}
 .about{border-top:var(--rule);align-items:center;gap:8%}
 .about h2{font-size:clamp(36px,3.5vw,52px);margin:18px 0 26px}
