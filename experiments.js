@@ -1,4 +1,21 @@
 const get = id => document.getElementById(id);
+const templateIndex = document.querySelector('.template-index');
+const pages = [...document.querySelectorAll('[data-page]')];
+const pageButtons = pages.map((page,index)=>{
+  const button = document.createElement('button');
+  button.textContent = page.dataset.page;
+  button.onclick = () => showPage(index);
+  templateIndex.append(button);
+  return button;
+});
+function showPage(index) {
+  pages.forEach((page,i)=>{
+    page.hidden = i !== index;
+    pageButtons[i].setAttribute('aria-pressed',i === index);
+  });
+}
+showPage(0);
+
 const setup = document.querySelector('.setup-grid');
 const val = id => get(id).value;
 let alternate = false;
