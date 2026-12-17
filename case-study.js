@@ -6,15 +6,15 @@ const studies = {
     scope:'I mapped the handoffs between the timekeeper, shop host and teams. I kept the physical craft and the quality judgment in the room. The phone handles the clock, stock and transaction history.',
     challenge:'Two hosts can share one room. While one handles a queue, the other needs to run the clock without interrupting a sale. A team should be able to check a payment without asking either host to reopen a spreadsheet.',
     paths:[
-      ['Host','Run the round without losing track of a trade.','The timekeeper and shopkeeper share the host controls. Match the team and order at pickup, then inspect the finished piece before releasing tokens.',[['Set rules',0],['Find team',1],['Check receipt',4],['Run timer',5],['Pay team',7],['Close round',8]]],
-      ['Player','Keep the team focused on the craft.','Join a team and spend from its wallet. The receipt connects the digital purchase to the paper handed over at the booth. The final ledger explains the score.',[['Join room',10],['Buy paper',2],['Show receipt',3],['Fold',11],['Sell',6],['Check rank',9]]]
+      ['Host','Run the round without losing track of a trade.','Create a room or join as a second host. Set the rules, check teams, control both timers and review the work before paying.',[['Create room',0],['Pick role',1],['Settings',2],['Team list',3],['Craft timer',4],['Shop timer',5],['Shop',6],['Transfer',7]]],
+      ['Player','Keep the team focused on the craft.','Enter the room, join a team and follow the host’s clock. Buy supplies, submit a snowflake and open a team’s gallery from the leaderboard.',[['Join room',8],['Enter code',9],['Join team',10],['Craft',11],['Sell',12],['Trade',13],['Rankings',14],['Gallery',15],['Results',16]]]
     ],
     title:'The cost of one sheet of paper',
     example:'A team starts with 10 tokens, spends 2 on paper and earns 5 for its snowflake. The number that matters is 13, but the interface needs to explain how the team got there.',
     details:[
-      ['Pickup','Paid doesn’t mean collected.','The team needs proof of payment while the host needs a quantity. I separated the wallet deduction from the physical pickup and put the same team number on both sides.','Try the receipt',3,'Pickup ticket with one sheet, the two-token debit and remaining balance'],
+      ['Pickup','Paid doesn’t mean collected.','The team needs proof of payment while the host needs a quantity. A purchase adds a notification to the player’s shop. The host checks that order when handing over the supplies.','Try the shop',13,'Player shop with prices, balance and supplies'],
       ['Transfer','Inspect before paying.','A photo invites a closer look. Using it to trigger payment risks an accidental transfer. The host chooses 1, 3 or 5 tokens, checks the resulting balance and approves separately.','Change the award',7,'Award options with the balance before and after transfer'],
-      ['Results','Keep the team’s rank in view.','A podium only helps the first three teams. I pinned the selected team’s rank above the list so players can check the leaders without losing their place. The ledger below explains their score.','Check the ledger',9,'Team standings and the selected team’s rank and balance']
+      ['Results','Keep the team’s rank in view.','I kept the first three places prominent and put the remaining teams in two columns. Players can jump to their position or open a team’s gallery to see the work behind a score.','Check the rankings',14,'Team standings and the selected team’s rank and balance']
     ]
   },
   quest: {

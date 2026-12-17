@@ -1,4 +1,5 @@
 import {paths} from './case-study.js';
+import {snow, snowState, snowAction, snowFields} from './snow.js';
 
 // Each case study renders one sequence. All screens share the same sample session.
 const board = document.querySelector('[data-journey]');
@@ -6,81 +7,12 @@ const key = board.dataset.journey;
 const row = (label,value) => `<div class="line"><span>${label}</span><b>${value}</b></div>`;
 const card = content => `<div class="slab">${content}</div>`;
 const choice = (field,value,label) => `<button class="choice" data-field="${field}" data-value="${value}" aria-pressed="${state[field]===value}">${label}</button>`;
-const choices = (field,values) => `<div class="budgets">${values.map(n=>choice(field,n,n)).join('')}</div>`;
 const quantity = max => `<div class="stepper">
   <button data-change="-1" aria-label="Decrease quantity" ${state.qty===1?'disabled':''}>−</button>
   <b>${state.qty}</b>
   <button data-change="1" aria-label="Increase quantity" ${state.qty===max?'disabled':''}>+</button></div>`;
 const photo = (name,alt) => `<img class="product-photo" src="screens/${name}.webp" alt="${alt}">`;
 const art = name=>`<img src="screens/${name}.webp" alt="">`;
-const supplies = [['scissors-cutout','Scissors',8,3],['paper-cutout','Paper',32,2],['pencil-cutout','Pencil',1,1]];
-const tokens = amount=>`${amount} ${amount===1?'token':'tokens'}`;
-function limit() {
-  const [,,stock,unit]=supplies[state.supply];
-  return Math.min(stock,Math.floor(state.budget/unit));
-}
-const teamName = n=>`Team ${String(n).padStart(2,'0')}`;
-function pages(field,page,count) {
-  if (count<=4) return '';
-  const max=Math.ceil(count/4)-1;
-  return `<div class="page-turn">
-    <button data-page="${field}" data-value="${page-1}" aria-label="Previous page" ${page===0?'disabled':''}>←</button>
-    <span aria-live="polite">${page*4+1}–${Math.min(count,page*4+4)} of ${count}</span>
-    <button data-page="${field}" data-value="${page+1}" aria-label="Next page" ${page===max?'disabled':''}>→</button></div>`;
-}
-function snow() {
-  const {budget,team,qty,price,open,supply,count,teamPage} = state;
-  const [icon,item,stock,unit]=supplies[supply];
-  const cost = qty*unit;
-  const balance = budget-cost;
-  const score = balance+price;
-  const ids=Array.from({length:count},(_,i)=>i+1);
-  const name=teamName(team);
-  // Other teams have stable sample results. Equal balances share a rank.
-  const teams=ids.map(n=>({id:n,total:n===team?score:budget+([1,2,-2][n-1]??(n*7%13)-4)}))
-    .sort((a,b)=>b.total-a.total);
-  teams.forEach((entry,i)=>entry.rank=i && teams[i-1].total===entry.total?teams[i-1].rank:i+1);
-  const mine=teams.findIndex(entry=>entry.id===team);
-  const rankPage=state.rankPage??Math.floor(mine/4);
-  const order = supply===1?`${qty} ${qty===1?'sheet':'sheets'} of paper`:`${item} × ${qty}`;
-  const ledger = row('Starting balance',tokens(budget))+row(`${item} × ${qty}`,`−${tokens(cost)}`);
-  const inventory = `<div class="stock">${supplies.map(([image,label,left,unitPrice],i)=>
-    choice('supply',i,`${art(image)}${label}<span>${left} left</span><b>${tokens(unitPrice)}</b>`)).join('')}</div>`;
-  const roster = `<div class="team-picker">
-    ${count>4?`<label>Jump to team<select data-team>${ids.map(n=>`<option value="${n}" ${team===n?'selected':''}>${teamName(n)}</option>`).join('')}</select></label>`:''}
-    <div class="roster">${ids.slice(teamPage*4,teamPage*4+4).map(n=>choice('team',n,`${teamName(n)}<span>${budget} tokens</span>`)).join('')}</div>
-    ${pages('teamPage',teamPage,count)}</div>`;
-  const clock = `<div class="clock"><span data-status>${clockStatus()}</span><b role="timer" aria-label="Minutes and seconds remaining">${clockText()}</b></div>${art('snowman')}`;
-  const ticket = `<div class="ticket-id">Order 01<strong>${name}</strong>${order}</div>`;
-  return [
-    ['Round setup','Open shop',`<div class="room">Room code<strong>0123</strong>Share this code with the teams.</div><b>Number of teams</b>${choices('count',[3,12,48,100])}<b>Starting tokens per team</b>${choices('budget',[6,8,10])}`+
-      card(row('Craft time','3 minutes')+row('Sale values','1, 3 or 5 tokens')),'Choose a room size and a shared starting budget. Try 100 teams to see how the shop handles a busy counter.'],
-    ['Shop',`View ${name}`,`<b>Supplies</b>${inventory}<b>Teams · ${count}</b>${roster}`,'Browse four teams at a time or jump straight to a team number. The selected number stays on the button while you browse.'],
-    [name,`Buy for ${tokens(cost)}`,row('Wallet',tokens(budget))+`<b>Buy supplies</b>${inventory}<div class="line">${item} ${quantity(limit())}</div>`+
-      card(row(`${qty} × ${tokens(unit)}`,tokens(cost))+row('Balance after',tokens(balance)))+
-      `<div class="hint">${qty===limit()?qty===stock?'All available stock selected.':'You’ve reached your wallet limit.':'Collect your supplies at the shop after paying.'}</div>`,'The quantity stops at the wallet or stock limit. Teams can check what they’ll have left before buying.'],
-    ['Pickup receipt','Show host',`<div class="paid">✓ Paid</div>${ticket}`+card(ledger+row('Balance',tokens(balance)))+'<div class="hint">Show this receipt at the booth to collect your supplies.</div>','The team shows the paid receipt to collect supplies at the booth.'],
-    ['Booth check','Confirm pickup',`<div class="stock-check">${art(icon)}${ticket}</div>`+card(row('Paid',tokens(cost))+row('Stock after pickup',stock-qty))+'<div class="hint">Match the team and order number before handing over supplies.</div><button class="receipt-link" data-go="3">Check player receipt</button>','The host confirms the physical handoff separately from payment.'],
-    ['Snowflake','View player clock','Round 1 · Host'+clock+
-      `<button class="choice" data-clock>${timer?'Pause timer':!state.started?'Start timer':remaining?'Resume timer':'Restart timer'}</button><div class="hint">This timer controls all ${count} teams. The shop stays open while paused.</div>`,'Only the host can pause the shared countdown. A second host can continue serving teams at the booth.'],
-    ['Snowflake','Submit for review',`Shop round · ${name}${art('booth')}<b>Sell your snowflake</b>${photo('paper-flake','Folded paper snowflake on display')}<div class="hint">Bring this snowflake to the booth. The host awards 1, 3 or 5 tokens.</div>`,'The storefront opens for selling. Teams submit a photo of the work they bring to the host.'],
-    ['Review sale',`Award ${tokens(price)} to ${name}`,photo('paper-flake','Submitted snowflake')+`<b>${name} · Award tokens</b>${choices('price',[1,3,5])}`+
-      card(row('Current balance',tokens(balance))+row('Award',`+${tokens(price)}`)+row('After transfer',tokens(score)))+
-      '<div class="hint">Check the finished snowflake before sending tokens.</div>','The host checks the work and chooses a value. Only the approval button transfers tokens.'],
-    [open?'Round active':'Close round?',open?'Review closing':'End round',`<div class="closing">Round 1<strong>${open?'Shop open':count+' teams'}</strong>${open?'Scores are saved. Teams can keep trading.':'Ending the round closes the shop and locks every score.'}</div>`+
-      card(row('Open trades','0')+row(name,tokens(score)))+
-      (open?'':'<button class="choice" data-open>Keep round open</button>'),'Review open trades before closing the round. A separate confirmation protects everyone’s score.'],
-    ['Leaderboard','Play again',`<div class="standing">${row(`${name} · #${teams[mine].rank} of ${count}`,tokens(score))}
-      ${count>4?`<div class="rank-links"><button data-page="rankPage" data-value="0">Top teams</button><button data-page="rankPage" data-value="${Math.floor(mine/4)}">My position</button></div>`:''}
-      ${teams.slice(rankPage*4,rankPage*4+4).map(({id,total,rank})=>`<div class="rank ${id===team?'mine':''}">${row(`<b>#${rank}</b>${teamName(id)}`,tokens(total))}</div>`).join('')}
-      ${pages('rankPage',rankPage,count)}</div>`+
-      `<b>${name} · Transactions</b>`+card(ledger+row('Snowflake sale',`+${tokens(price)}`)+row('Final balance',tokens(score))),'The selected team’s transaction log explains its place in the final standings.'],
-    ['Join a team',`Join ${name}`,`<b>Room 0123 · Select your team</b>${roster}`+
-      card(row('Your team',name)+row('Wallet',`${budget} tokens`)+row('Time limit','3 minutes')),'The room number connects the team to the host. Checking the team before buying helps prevent charges to another wallet.'],
-    ['Snowflake','Open selling round',`Round 1 · ${name}${clock}<strong>Fold your snowflake</strong><div class="hint">Follow the host’s timer. Take your finished piece to the shop to sell it.</div>`+
-      '<button class="choice" data-go="5">View host controls</button>','Players see the shared countdown. The large clock is readable while both hands are busy folding paper.'],
-  ];
-}
 
 const chapters = [
   [['English 1','Programming','Computer Network','Business System','Maths','Ethics'],
@@ -219,31 +151,8 @@ function kelapa() {
 }
 
 const [brand,build] = {snow:['❄ Snowflake',snow],quest:['✦ AU Quest',quest],tow:['↗ TOWAY',tow],kelapa:['KELAPA',kelapa]}[key];
-const initial = ()=>({qty:1,supply:1,budget:10,count:12,team:1,teamPage:0,price:5,open:false,chapter:0,term:1,history:'Completed',item:'glasses',equipped:'',owned:[],gems:200,pickup:'main',rating:0,retry:false,product:0,delivery:'standard',saved:[],query:''});
+const initial = ()=>key==='snow'?snowState():({qty:1,chapter:0,term:1,history:'Completed',item:'glasses',equipped:'',owned:[],gems:200,pickup:'main',rating:0,retry:false,product:0,delivery:'standard',saved:[],query:''});
 let state = initial();
-let remaining = 180;
-let timer;
-const clockStatus = ()=>timer?'Time remaining':!state.started?'Ready to start':remaining?'Paused':'Time’s up';
-const clockText = ()=>[Math.floor(remaining/60),remaining%60].map(n=>String(n).padStart(2,'0')).join(':');
-function stopClock() {
-  clearInterval(timer);
-  timer = null;
-}
-function startClock() {
-  if (timer) return;
-  state.started=true;
-  if (!remaining) remaining=180;
-  const end = Date.now()+remaining*1000;
-  timer = setInterval(()=>{
-    remaining = Math.max(0,Math.ceil((end-Date.now())/1000));
-    board.querySelectorAll('[role=timer]').forEach(clock=>clock.textContent=clockText());
-    if (!remaining) {
-      stopClock();
-      board.querySelectorAll('[data-status]').forEach(label=>label.textContent=clockStatus());
-      board.querySelector('[data-clock]').textContent='Restart timer';
-    }
-  },1000);
-}
 const grid = document.createElement('div');
 grid.className = 'flow-groups';
 if (paths.length>1) {
@@ -265,10 +174,10 @@ paths.forEach(([role,goal,description,steps],i)=>{
 });
 // The primary buttons follow one transaction across roles. The boards show each role separately.
 const sequence = {
-  snow:[0,1,10,2,3,4,5,11,6,7,8,9],
+  snow:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],
   tow:[0,1,2,8,3,4,9,5,10,11,6,7]
 }[key] || paths[0][3].map(([,id])=>id);
-const phones = build().map((_,i)=>{
+const phones = build(state).map((_,i)=>{
   const {role,step,label,group}=positions[i];
   const article = document.createElement('article');
   article.id = `screen-${i+1}`;
@@ -279,7 +188,7 @@ const phones = build().map((_,i)=>{
     <button class="app-next"></button></div></div>
     <div class="screen-caption"><small>${role} / ${String(step).padStart(2,'0')}</small><h4>${label}</h4><p></p></div>`;
   const next = positions[sequence[sequence.indexOf(i)+1]];
-  if (next && next.role!==role) {
+  if (key!=='snow' && next && next.role!==role) {
     const following = positions[i].following;
     article.querySelector('.screen-caption').insertAdjacentHTML('beforeend',
       `<strong>Handoff to ${next.role.toLowerCase()}: ${next.label.toLowerCase()}</strong>
@@ -314,15 +223,6 @@ function filterCollection() {
   const selected=visible.find(tile=>tile.querySelector('[aria-pressed=true][data-field]')) || visible[0];
   action.dataset.product=selected?.querySelector('[data-field]').dataset.value || '0';
 }
-grid.addEventListener('change',event=>{
-  if (!event.target.matches('[data-team]')) return;
-  const phone=event.target.closest('article');
-  state.team=Number(event.target.value);
-  state.teamPage=Math.floor((state.team-1)/4);
-  state.rankPage=null;
-  render();
-  phone.querySelector('[data-team]').focus({preventScroll:true});
-});
 grid.addEventListener('input',event=>{
   if (event.target.matches('.sheet textarea')) {
     state.feedback=event.target.value;
@@ -334,7 +234,7 @@ grid.addEventListener('input',event=>{
   filterCollection();
 });
 function render() {
-  build().forEach(([title,action,content,note],i)=>{
+  build(state).forEach(([title,action,content,note],i)=>{
     const phone = phones[i];
     phone.setAttribute('aria-label',title);
     const {step,count,role}=positions[i];
@@ -345,6 +245,7 @@ function render() {
     phone.querySelector('p').textContent=note;
   });
   if (key==='kelapa') filterCollection();
+  if (key==='snow') snowFields(grid,state,render);
   if (key==='tow') {
     for (const i of [1,2]) phones[i].querySelector('.app').classList.toggle('east',state.pickup==='east');
     grid.querySelector('.sheet textarea').value=state.feedback || '';
@@ -357,6 +258,7 @@ function visit(index) {
   render();
   phones.forEach((phone,i)=>phone.querySelector('.device').classList.toggle('current-phone',i===index));
   const active = phones[index];
+  if (key==='snow') active.querySelector('.app').scrollTop=0;
   active.querySelector('.app-next').focus({preventScroll:true});
   active.querySelector('.device').scrollIntoView({block:'center'});
 }
@@ -376,18 +278,8 @@ function advance(i) {
     return visit(4);
   }
   if (i===sequence.at(-1)) {
-    stopClock();
     state=initial();
-    remaining=180;
     return visit(0);
-  }
-  if (key==='snow') {
-    if (i===4) startClock();
-    if (i===11 || (i===8 && !state.open)) stopClock();
-    if (i===8 && state.open) {
-      state.open=false;
-      return visit(i);
-    }
   }
   visit(sequence[sequence.indexOf(i)+1]);
 }
@@ -397,6 +289,7 @@ grid.addEventListener('click',event=>{
   const phone = button.closest('article');
   const i = phones.indexOf(phone);
   const data = button.dataset;
+  if(key==='snow') return snowAction({button,i,state,grid,visit,render});
   if ('activity' in data) {
     state.chapter=Number(data.activity);
     state.term=1;
@@ -427,22 +320,14 @@ grid.addEventListener('click',event=>{
   }
   if (data.field) {
     state[data.field]=typeof state[data.field]==='number'?Number(data.value):data.value;
-    if (data.field==='count') {
-      if (state.team>state.count) state.team=1;
-      state.teamPage=Math.floor((state.team-1)/4);
-    }
-    if (['supply','budget'].includes(data.field)) state.qty=Math.min(state.qty,limit());
     if (data.field==='product') state.qty=1;
   }
   if (data.change) state.qty+=Number(data.change);
-  if (key==='snow' && (data.change || data.field)) state.rankPage=null;
   if (data.rate) {
     state.rating=Number(data.rate);
     state.history='Completed';
   }
   if ('retry' in data) state.retry=true;
-  if ('open' in data) state.open=true;
-  if ('clock' in data) timer?stopClock():startClock();
   render();
   const target = phone.querySelectorAll('button')[index];
   (target && !target.disabled?target:phone.querySelector('.app-next')).focus({preventScroll:true});
