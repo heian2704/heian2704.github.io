@@ -13,7 +13,8 @@ const quantity = max => `<div class="stepper">
   <button data-change="1" aria-label="Increase quantity" ${state.qty===max?'disabled':''}>+</button></div>`;
 const photo = (name,alt) => `<img class="product-photo" src="screens/${name}.webp" alt="${alt}">`;
 const art = name=>`<img src="screens/${name}.webp" alt="">`;
-const supplies = [['scissors','Scissors',8,3],['paper','Paper',32,2],['pencil','Pencil',1,1]];
+const supplies = [['scissors-cutout','Scissors',8,3],['paper-cutout','Paper',32,2],['pencil-cutout','Pencil',1,1]];
+const tokens = amount=>`${amount} ${amount===1?'token':'tokens'}`;
 function limit() {
   const [,,stock,unit]=supplies[state.supply];
   return Math.min(stock,Math.floor(state.budget/unit));
@@ -42,38 +43,41 @@ function snow() {
   const mine=teams.findIndex(entry=>entry.id===team);
   const rankPage=state.rankPage??Math.floor(mine/4);
   const order = supply===1?`${qty} ${qty===1?'sheet':'sheets'} of paper`:`${item} × ${qty}`;
-  const ledger = row('Starting balance',`${budget} tokens`)+row(`${item} × ${qty}`,`−${cost} tokens`);
-  const inventory = `<div class="stock">${supplies.map(([image,label,left,tokens],i)=>
-    choice('supply',i,`${art(image)}${label}<span>${left} left</span><b>${tokens} ${tokens===1?'token':'tokens'}</b>`)).join('')}</div>`;
+  const ledger = row('Starting balance',tokens(budget))+row(`${item} × ${qty}`,`−${tokens(cost)}`);
+  const inventory = `<div class="stock">${supplies.map(([image,label,left,unitPrice],i)=>
+    choice('supply',i,`${art(image)}${label}<span>${left} left</span><b>${tokens(unitPrice)}</b>`)).join('')}</div>`;
   const roster = `<div class="team-picker">
     ${count>4?`<label>Jump to team<select data-team>${ids.map(n=>`<option value="${n}" ${team===n?'selected':''}>${teamName(n)}</option>`).join('')}</select></label>`:''}
-    <div class="roster">${ids.slice(teamPage*4,teamPage*4+4).map(n=>choice('team',n,`${teamName(n)}<span>● ${budget} tokens</span>`)).join('')}</div>
+    <div class="roster">${ids.slice(teamPage*4,teamPage*4+4).map(n=>choice('team',n,`${teamName(n)}<span>${budget} tokens</span>`)).join('')}</div>
     ${pages('teamPage',teamPage,count)}</div>`;
-  const clock = `<div class="clock"><b role="timer">${clockText()}</b><span>Min</span><span>Sec</span></div>${art('snowman')}`;
+  const clock = `<div class="clock"><span data-status>${clockStatus()}</span><b role="timer" aria-label="Minutes and seconds remaining">${clockText()}</b></div>${art('snowman')}`;
+  const ticket = `<div class="ticket-id">Order 01<strong>${name}</strong>${order}</div>`;
   return [
-    ['Round setup','Open shop',`<div class="room">Room code<strong>0 1 2 3</strong></div><b>Number of teams</b>${choices('count',[3,12,48,100])}<b>Tokens per team</b>${choices('budget',[6,8,10])}`+
-      card(row('Craft time','3 minutes')+row('Sale values','1 / 3 / 5')),'Choose a room size and a shared starting budget. Try 100 teams to see how the shop handles a busy counter.'],
-    ['Shop',`View ${name}`,`<b>Items</b>${inventory}<b>Teams · ${count}</b>${roster}`,'Browse four teams at a time or jump straight to a team number. The selected number stays on the button while you browse.'],
-    [name,`Buy ${item.toLowerCase()}`,row('Balance',`${budget} tokens`)+`<b>Buy supplies</b>${inventory}<div class="line">${item} ${quantity(limit())}</div>`+
-      card(row('Purchase',`${cost} tokens`)+row('Balance after',`${balance} tokens`)),'The quantity stops at the wallet or stock limit. Teams can check what they’ll have left before buying.'],
-    ['Pickup receipt','Show host',`<div class="paid">✓ Paid</div><strong>${name}</strong>Order 01 · ${order}`+card(ledger+row('Balance',`${balance} tokens`))+'Show this receipt at the shop.','The team shows the paid receipt to collect supplies at the booth.'],
-    ['Booth check','Confirm pickup',`<b>Order 01 · ${name}</b><div class="stock-check">${art(icon)}${order}</div>`+card(row('Paid',`${cost} tokens`)+row('Stock after pickup',stock-qty))+'Match the team number before handing over supplies.','The host confirms the physical handoff separately from payment.'],
+    ['Round setup','Open shop',`<div class="room">Room code<strong>0123</strong>Share this code with the teams.</div><b>Number of teams</b>${choices('count',[3,12,48,100])}<b>Starting tokens per team</b>${choices('budget',[6,8,10])}`+
+      card(row('Craft time','3 minutes')+row('Sale values','1, 3 or 5 tokens')),'Choose a room size and a shared starting budget. Try 100 teams to see how the shop handles a busy counter.'],
+    ['Shop',`View ${name}`,`<b>Supplies</b>${inventory}<b>Teams · ${count}</b>${roster}`,'Browse four teams at a time or jump straight to a team number. The selected number stays on the button while you browse.'],
+    [name,`Buy for ${tokens(cost)}`,row('Wallet',tokens(budget))+`<b>Buy supplies</b>${inventory}<div class="line">${item} ${quantity(limit())}</div>`+
+      card(row(`${qty} × ${tokens(unit)}`,tokens(cost))+row('Balance after',tokens(balance)))+
+      `<div class="hint">${qty===limit()?qty===stock?'All available stock selected.':'You’ve reached your wallet limit.':'Collect your supplies at the shop after paying.'}</div>`,'The quantity stops at the wallet or stock limit. Teams can check what they’ll have left before buying.'],
+    ['Pickup receipt','Show host',`<div class="paid">✓ Paid</div>${ticket}`+card(ledger+row('Balance',tokens(balance)))+'<div class="hint">Show this receipt at the booth to collect your supplies.</div>','The team shows the paid receipt to collect supplies at the booth.'],
+    ['Booth check','Confirm pickup',`<div class="stock-check">${art(icon)}${ticket}</div>`+card(row('Paid',tokens(cost))+row('Stock after pickup',stock-qty))+'<div class="hint">Match the team and order number before handing over supplies.</div><button class="receipt-link" data-go="3">Check player receipt</button>','The host confirms the physical handoff separately from payment.'],
     ['Snowflake','View player clock','Round 1 · Host'+clock+
-      `<button class="choice" data-clock>${timer?'Pause timer':!state.started?'Start timer':remaining?'Resume timer':'Restart timer'}</button>`,'Only the host can pause the shared countdown. A second host can continue serving teams at the booth.'],
-    ['Snowflake','Send snowflake',`Shop round · ${name}${art('booth')}<b>Sell your snowflake</b>${photo('paper-flake','Folded paper snowflake on display')}`,'The storefront opens for selling. Teams submit a photo of the work they bring to the host.'],
-    ['Review sale','Approve transfer',photo('paper-flake','Submitted snowflake')+`<b>${name} · Award tokens</b>${choices('price',[1,3,5])}`+
-      card(row(item,`−${cost} tokens`)+row('Current balance',`${balance} tokens`)+row('After transfer',`${score} tokens`)),'The host checks the work and chooses a value. Only the approval button transfers tokens.'],
-    [open?'Round active':'Close round?',open?'Review closing':'End round',`<b>Round 1 · ${open?'Shop open':count+' teams'}</b>`+
-      card(row('Open trades','0')+row(name,`${score} tokens`)+(open?'Scores are saved. The shop stays available.':`Closing the shop locks all ${count} scores.`))+
+      `<button class="choice" data-clock>${timer?'Pause timer':!state.started?'Start timer':remaining?'Resume timer':'Restart timer'}</button><div class="hint">This timer controls all ${count} teams. The shop stays open while paused.</div>`,'Only the host can pause the shared countdown. A second host can continue serving teams at the booth.'],
+    ['Snowflake','Submit for review',`Shop round · ${name}${art('booth')}<b>Sell your snowflake</b>${photo('paper-flake','Folded paper snowflake on display')}<div class="hint">Bring this snowflake to the booth. The host awards 1, 3 or 5 tokens.</div>`,'The storefront opens for selling. Teams submit a photo of the work they bring to the host.'],
+    ['Review sale',`Award ${tokens(price)} to ${name}`,photo('paper-flake','Submitted snowflake')+`<b>${name} · Award tokens</b>${choices('price',[1,3,5])}`+
+      card(row('Current balance',tokens(balance))+row('Award',`+${tokens(price)}`)+row('After transfer',tokens(score)))+
+      '<div class="hint">Check the finished snowflake before sending tokens.</div>','The host checks the work and chooses a value. Only the approval button transfers tokens.'],
+    [open?'Round active':'Close round?',open?'Review closing':'End round',`<div class="closing">Round 1<strong>${open?'Shop open':count+' teams'}</strong>${open?'Scores are saved. Teams can keep trading.':'Ending the round closes the shop and locks every score.'}</div>`+
+      card(row('Open trades','0')+row(name,tokens(score)))+
       (open?'':'<button class="choice" data-open>Keep round open</button>'),'Review open trades before closing the round. A separate confirmation protects everyone’s score.'],
-    ['Leaderboard','Play again',`<div class="standing">${row(`${name} · #${teams[mine].rank} of ${count}`,`${score} tokens`)}
+    ['Leaderboard','Play again',`<div class="standing">${row(`${name} · #${teams[mine].rank} of ${count}`,tokens(score))}
       ${count>4?`<div class="rank-links"><button data-page="rankPage" data-value="0">Top teams</button><button data-page="rankPage" data-value="${Math.floor(mine/4)}">My position</button></div>`:''}
-      ${teams.slice(rankPage*4,rankPage*4+4).map(({id,total,rank})=>`<div class="rank ${id===team?'mine':''}">${row(`#${rank}　${teamName(id)}`,`${total} tokens`)}</div>`).join('')}
+      ${teams.slice(rankPage*4,rankPage*4+4).map(({id,total,rank})=>`<div class="rank ${id===team?'mine':''}">${row(`<b>#${rank}</b>${teamName(id)}`,tokens(total))}</div>`).join('')}
       ${pages('rankPage',rankPage,count)}</div>`+
-      `<b>${name} · Transactions</b>`+card(ledger+row('Snowflake sale',`+${price} tokens`)+row('Final balance',`${score} tokens`)),'The selected team’s transaction log explains its place in the final standings.'],
-    ['Join a team','Enter supply shop',`<b>Room 0123 · Select your team</b>${roster}`+
+      `<b>${name} · Transactions</b>`+card(ledger+row('Snowflake sale',`+${tokens(price)}`)+row('Final balance',tokens(score))),'The selected team’s transaction log explains its place in the final standings.'],
+    ['Join a team',`Join ${name}`,`<b>Room 0123 · Select your team</b>${roster}`+
       card(row('Your team',name)+row('Wallet',`${budget} tokens`)+row('Time limit','3 minutes')),'The room number connects the team to the host. Checking the team before buying helps prevent charges to another wallet.'],
-    ['Snowflake','Open selling round',`Round 1 · ${name}${clock}<strong>It is time to <em>create</em> a snowflake.</strong>`+
+    ['Snowflake','Open selling round',`Round 1 · ${name}${clock}<strong>Fold your snowflake</strong><div class="hint">Follow the host’s timer. Take your finished piece to the shop to sell it.</div>`+
       '<button class="choice" data-go="5">View host controls</button>','Players see the shared countdown. The large clock is readable while both hands are busy folding paper.'],
   ];
 }
@@ -219,6 +223,7 @@ const initial = ()=>({qty:1,supply:1,budget:10,count:12,team:1,teamPage:0,price:
 let state = initial();
 let remaining = 180;
 let timer;
+const clockStatus = ()=>timer?'Time remaining':!state.started?'Ready to start':remaining?'Paused':'Time’s up';
 const clockText = ()=>[Math.floor(remaining/60),remaining%60].map(n=>String(n).padStart(2,'0')).join(':');
 function stopClock() {
   clearInterval(timer);
@@ -234,6 +239,7 @@ function startClock() {
     board.querySelectorAll('[role=timer]').forEach(clock=>clock.textContent=clockText());
     if (!remaining) {
       stopClock();
+      board.querySelectorAll('[data-status]').forEach(label=>label.textContent=clockStatus());
       board.querySelector('[data-clock]').textContent='Restart timer';
     }
   },1000);
@@ -377,7 +383,7 @@ function advance(i) {
   }
   if (key==='snow') {
     if (i===4) startClock();
-    if (i===11) stopClock();
+    if (i===11 || (i===8 && !state.open)) stopClock();
     if (i===8 && state.open) {
       state.open=false;
       return visit(i);
