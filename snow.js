@@ -13,7 +13,7 @@ export const snowState=()=>({
   count:12,budget:10,team:1,joined:true,stock:[8,32,5],price:5,orders:{},page:0,rankPage:0,
   seconds:[180,120],running:-1,confirm:false,round:1,rounds:4,notes:['',''],draft:['',''],
   code:'0123',player:'Pied Piper',blankcode:'',blankplayer:'',gallery:1,returnTo:14,role:'',error:'',duration:[180,120],
-  trail:[],zoom:false,confirmPayment:false,confirmRound:false
+  trail:[],zoom:false,confirmPayment:false,confirmRound:false,rankTarget:0
 });
 function account(s,id=s.team) {
   return s.orders[id]??={items:[0,0,0],spent:0,paid:0,submitted:false,collected:false};
@@ -53,15 +53,26 @@ function roster(s,mode) {
     }).join('')}</div>
     ${s.count>size?`<div class="paging">${btn(`page:${start-size}`,'←',`aria-label="Previous teams" ${start?'':'disabled'}`)}${start+1}–${Math.min(start+size,s.count)} of ${s.count}${btn(`page:${start+size}`,'→',`aria-label="Next teams" ${start+size>=s.count?'disabled':''}`)}</div>`:''}`;
 }
+const rankSize=12;
 function ranking(s,final) {
-  const list=standings(s),mine=list.find(t=>t.id===s.team);
-  const start=3+s.rankPage*8;
-  const tile=({id,rank,total})=>btn(`gallery:${id}`,`<span>#${rank}　${team(id)}</span><b>● ${total}</b>`,`class="${id===s.team?'mine':''}"`);
-  return `<div class="score">${line(`${team(s.team)} · #${mine.rank} of ${s.count}`,money(mine.total))}</div>
-    <div class="leaders">${list.slice(0,3).map(tile).join('')}</div>
-    <div class="others">${list.slice(start,start+8).map(tile).join('')}</div>
-    ${s.count>11?`<div class="paging">${btn('prevRank','←',`aria-label="Previous ranks" ${s.rankPage?'':'disabled'}`)}${btn('mine','My position')}${btn('nextRank','→',`aria-label="Next ranks" ${start+8>=s.count?'disabled':''}`)}</div>`:''}
-    <div class="phase">${final?'Round results':'Select a team to see its gallery'}</div>`;
+  const list=standings(s),mine=list.find(t=>t.id===s.team),order=account(s);
+  const tied=list.filter(t=>t.rank===mine.rank).length;
+  const first=list.filter(t=>t.rank===1);
+  const lead=first.length===s.count?'All teams tied':first.length>1?`${first.length} teams share first`:`${team(first[0].id)} leads`;
+  const pages=Math.ceil(s.count/rankSize),start=s.rankPage*rankSize;
+  const tile=({id,rank,total})=>btn(`gallery:${id}`,
+    `<span>#${rank}</span><span>${team(id)}</span><b>${total}</b>`,
+    `class="${id===s.team?'mine':''} ${id===s.rankTarget?'found':''}" aria-label="Open ${team(id)} gallery, rank ${rank}, ${money(total)}${id===s.team?', your team':''}"`);
+  return `<div class="rank-summary" role="status">
+      ${line(`Round ${s.round} / ${s.rounds}`,lead)}
+      ${line(`${team(s.team)} · ${tied>1?'Tied ':''}#${mine.rank}`,money(mine.total))}
+      <div>${s.budget} start − ${order.spent} spent + ${order.paid} earned</div>
+    </div>
+    <div class="rank-tools">${btn('mine','My team')}<select data-find-rank aria-label="Find team in standings"><option value="">Find team</option>${Array.from({length:s.count},(_,i)=>`<option value="${i+1}" ${s.rankTarget===i+1?'selected':''}>${team(i+1)}</option>`).join('')}</select></div>
+    <div class="rank-hint">Rank · Team · Tokens</div>
+    <div class="rank-list">${list.slice(start,start+rankSize).map(tile).join('')}</div>
+    ${pages>1?`<div class="paging">${btn('prevRank','←',`aria-label="Previous ranks" ${start?'':'disabled'}`)}<span role="status">Page ${s.rankPage+1} of ${pages}</span>${btn('nextRank','→',`aria-label="Next ranks" ${s.rankPage+1===pages?'disabled':''}`)}</div>`:''}
+    <div class="phase">${final?'Equal balances share a rank':'Tap a team to open its gallery'}</div>`;
 }
 export function snow(s) {
   const order=account(s),wallet=s.budget-order.spent+order.paid;
@@ -94,9 +105,9 @@ export function snow(s) {
     ['Snowflake','View shop round',clock(s,0,false),'A large countdown and the snowman tell players when to fold. The host’s message appears below.'],
     ['Snowflake','Open shop',clock(s,1,false),'Players see the same shop timer as the host. A different illustration signals the new task.'],
     ['Team shop',order.paid?'View leaderboard':order.submitted?'Review as host':'Send snowflake',summary+'<b>Buy supplies · tokens</b>'+inventory(false)+'<b>Sell your snowflake</b>'+flake+'<b>Notifications</b>'+banner,'A purchase deducts tokens and creates a pickup notice. Send the sample photo to the host for review.'],
-    ['Leaderboard','View my gallery',ranking(s,false),'The top three stay visible. Tap any team to open its gallery. Equal balances share a rank.'],
+    ['Leaderboard','View my gallery',ranking(s,false),'Teams rank by remaining tokens. Find a team without switching wallets, or tap its score to open the gallery.'],
     [team(s.gallery),'View results',`<b>Gallery</b><div class="gallery-strip">${s.zoom?btn('shrink',flake+'Close photo'): [0,1,2].map(n=>btn(`photo:${n}`,flake,`aria-label="Enlarge sample ${n+1}"`)).join('')}</div>`,'Open a submission for a closer look. This walkthrough uses the same sample photo for each entry.'],
-    ['Final results',s.confirmRound?'Confirm reset':s.round<s.rounds?'Start next round':'Restart game',s.confirmRound?`<div class="round-check"><b>Reset team balances?</b>Starting ${s.round<s.rounds?'the next round':'a new game'} clears this round’s purchases and awards for all ${s.count} teams.${btn('cancelReset','Keep results')}</div>`:ranking(s,true),'Check the standings again after payment, then begin another round or return to the menu.']
+    ['Round results',s.confirmRound?'Confirm reset':s.round<s.rounds?'Start next round':'Restart game',s.confirmRound?`<div class="round-check"><b>Reset team balances?</b>Starting ${s.round<s.rounds?'the next round':'a new game'} clears this round’s purchases and awards for all ${s.count} teams.${btn('cancelReset','Keep results')}</div>`:ranking(s,true),'Review the current standings before starting another round. Equal balances share a rank.']
   ];
 }
 
@@ -124,6 +135,7 @@ function chooseTeam(s,n) {
   s.joined=true;
   s.page=n-1;
   s.rankPage=0;
+  s.rankTarget=0;
   s.gallery=n;
 }
 // Direct links and clicks on the board can start midway through either role.
@@ -151,6 +163,14 @@ export function snowFields(grid,s,render) {
       (dest||close?btn('home',homeIcon,'aria-label="Main menu"'):'');
   });
   phones[1].querySelector('.app-next').disabled=!s.role;
+  grid.querySelectorAll('[data-find-rank]').forEach(select=>{
+    select.onchange=()=>{
+      const phone=select.closest('article');
+      locateRank(s,Number(select.value));
+      render();
+      phone.querySelector('[data-find-rank]').focus({preventScroll:true});
+    };
+  });
   grid.querySelectorAll('[data-room]').forEach(input=>{
     input.value=s[input.dataset.room]||'';
     input.oninput=()=>{
@@ -180,6 +200,10 @@ export function snowFields(grid,s,render) {
     };
   });
   grid.querySelector('#screen-11 .app-next').disabled=!s.joined;
+}
+function locateRank(s,id) {
+  s.rankTarget=id;
+  s.rankPage=id?Math.floor(standings(s).findIndex(t=>t.id===id)/rankSize):0;
 }
 export function snowAction({button,i,state:s,grid,visit:show,render}) {
   const [action,value]=button.dataset.snow?.split(':')||['next'];
@@ -244,6 +268,7 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
       case 7:
         if(!order.paid && !s.confirmPayment){s.confirmPayment=true;break}
         if(!order.paid)order.paid=s.price;
+        locateRank(s,s.team);
         return visit(14);
       case 8:case 9:{
         const code=i===8?s.code:s.blankcode,player=i===8?s.player:s.blankplayer;
@@ -266,7 +291,7 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
         run(s,-1,grid);
         if(s.round===s.rounds){Object.assign(s,snowState());return show(0)}
         s.round++;s.seconds=[...s.duration];s.confirm=false;s.notes=['',''];s.orders={};
-        s.trail=[3];s.confirmRound=false;
+        s.trail=[3];s.confirmRound=false;locateRank(s,0);
         return show(3);
       default:return visit(i+1);
     }
@@ -295,20 +320,21 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
         s.stock[n]--;
         order.items[n]++;
         order.spent+=price;
+        locateRank(s,s.team);
         order.collected=false;
       }
       break;
     }
     case 'collect':order.collected=true;break;
-    case 'prevRank':s.rankPage--;break;
-    case 'nextRank':s.rankPage++;break;
-    case 'mine':s.rankPage=Math.max(0,Math.floor((standings(s).findIndex(t=>t.id===s.team)-3)/8));break;
+    case 'prevRank':s.rankTarget=0;s.rankPage--;break;
+    case 'nextRank':s.rankTarget=0;s.rankPage++;break;
+    case 'mine':locateRank(s,s.team);break;
     case 'gallery':s.gallery=n;s.returnTo=i;s.zoom=false;return visit(15);
     case 'photo':s.zoom=true;break;
     case 'shrink':s.zoom=false;break;
   }
   render();
   const phone=grid.querySelector('#'+id);
-  const focus=phone.querySelector(`[data-snow="${button.dataset.snow}"]:not(:disabled)`)||phone.querySelector('.app-next');
+  const focus=phone.querySelector(`[data-snow="${button.dataset.snow}"]:not(:disabled)`)||phone.querySelector('.paging button:enabled')||phone.querySelector('.app-next');
   focus.focus({preventScroll:true});
 }

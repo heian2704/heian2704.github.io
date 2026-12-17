@@ -14,7 +14,7 @@ const studies = {
     details:[
       ['Pickup','Paid doesn’t mean collected.','The team needs proof of payment while the host needs a quantity. A purchase adds a notification to the player’s shop. The host checks that order when handing over the supplies.','Try the shop',13,'Player shop with prices, balance and supplies'],
       ['Transfer','Inspect before paying.','A photo invites a closer look. Using it to trigger payment risks an accidental transfer. The host chooses 1, 3 or 5 tokens, checks the resulting balance and approves separately.','Change the award',7,'Award options with the balance before and after transfer'],
-      ['Results','Keep the team’s rank in view.','I kept the first three places prominent and put the remaining teams in two columns. Players can jump to their position or open a team’s gallery to see the work behind a score.','Check the rankings',14,'Team standings and the selected team’s rank and balance']
+      ['Results','Keep the team’s rank in view.','I pinned the team’s balance and showed how purchases and awards change it. Equal balances share a rank. Players can find another team without switching wallets.','Check the rankings',14,'Team standings and the selected team’s rank and balance']
     ]
   },
   quest: {
