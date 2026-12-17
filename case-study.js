@@ -7,13 +7,13 @@ const studies = {
     challenge:'Two hosts can share one room. While one handles a queue, the other needs to run the clock without interrupting a sale. A team should be able to check a payment without asking either host to reopen a spreadsheet.',
     paths:[
       ['Host','Run the round without losing track of a trade.','Create a room or join as a second host. Set the rules, check teams, control both timers and review the work before paying.',[['Create room',0],['Pick role',1],['Settings',2],['Team list',3],['Craft timer',4],['Shop timer',5],['Shop',6],['Transfer',7]]],
-      ['Player','Keep the team focused on the craft.','Enter the room, join a team and follow the host’s clock. Buy supplies, submit a snowflake and open a team’s gallery from the leaderboard.',[['Join room',8],['Enter code',9],['Join team',10],['Craft',11],['Sell',12],['Trade',13],['Rankings',14],['Gallery',15],['Results',16]]]
+      ['Player','Keep the team focused on the craft.','Enter the room, join a team and follow the host’s clock. Buy supplies, submit photos for review and check awards in the gallery.',[['Join room',8],['Enter code',9],['Join team',10],['Craft',11],['Sell',12],['Team shop',13],['Upload photos',17],['Rankings',14],['Gallery',15],['Results',16]]]
     ],
     title:'The cost of one sheet of paper',
     example:'A team starts with 10 tokens, spends 2 on paper and earns 5 for its snowflake. The number that matters is 13, but the interface needs to explain how the team got there.',
     details:[
       ['Pickup','Paid doesn’t mean collected.','The team needs proof of payment while the host needs a quantity. A purchase adds a notification to the player’s shop. The host checks that order when handing over the supplies.','Try the shop',13,'Player shop with prices, balance and supplies'],
-      ['Transfer','Inspect before paying.','I grouped photo reviews and pickups by team so a host can work through requests in order. Tapping a photo enlarges it. Paying takes a separate check of the team, award and new balance.','Open team transfer',7,'Photo review, award options and a separate pickup notice'],
+      ['Transfer','Inspect before paying.','A team can submit several snowflakes. I kept the selected photo visible through confirmation and marked paid entries with a check. History pairs each award with its photo and the balance after payment.','Open team transfer',7,'A selected snowflake, thumbnail strip and award options'],
       ['Results','Keep the team’s rank in view.','I pinned the team’s balance and showed how purchases and awards change it. Equal balances share a rank. Players can find another team without switching wallets.','Check the rankings',14,'Team standings and the selected team’s rank and balance']
     ]
   },

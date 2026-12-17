@@ -174,7 +174,7 @@ paths.forEach(([role,goal,description,steps],i)=>{
 });
 // The primary buttons follow one transaction across roles. The boards show each role separately.
 const sequence = {
-  snow:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16],
+  snow:paths.flatMap(([, , ,steps])=>steps.map(([,id])=>id)),
   tow:[0,1,2,8,3,4,9,5,10,11,6,7]
 }[key] || paths[0][3].map(([,id])=>id);
 const phones = build(state).map((_,i)=>{
@@ -203,6 +203,7 @@ const phones = build(state).map((_,i)=>{
   group.append(article);
   return article;
 });
+if(key==='snow')phones[13].after(phones[17]);
 function filterCollection() {
   const search = grid.querySelector('.shop-search');
   search.value=state.query;
