@@ -22,11 +22,11 @@ const studies = {
     focus:'Direct access to every term',
     scope:'I organized courses by year and term so students could review related subjects together. I used experience points to recognize achievement and kept avatar rewards optional. Students could always go straight to their academic record.',
     challenge:'A student who just received a disappointing grade might want to understand it and leave. Forcing them through a reward animation or a shop would put the game in the way of their academic goal.',
-    paths:[['Student','Find a result first. Explore rewards by choice.','Choose the year and term, then compare grades with progress. A student can stop there, revisit the record from their profile or spend gems on a look.',[['Pick a year',0],['Read grades',1],['Check XP',2],['Preview items',3],['See the result',4]]]],
+    paths:[['Student','Find a result first. Explore rewards by choice.','Choose the year and term, then compare grades with progress. A student can stop there, revisit the record from their profile or spend gems on a look.',[['Pick a year',0],['Compare terms',1],['Check XP',2],['Try on accessories',3],['Review and equip',4]]]],
     title:'Comparing results across terms',
     example:'In the sample record, a student earned an A− in English 1 and an A in English 2. Seeing both grades gives the student a reason to reflect: what changed in the way I studied, and could it help in another course?',
     details:[
-      ['Navigation','A year is easier to recall than a chapter.','I paired each chapter with its year and stacked both terms on one screen. A result worth 45 XP is shown as A. The six unfinished courses show progress instead.','Switch years',1,'Two terms of course grades and XP with purple progress bars'],
+      ['Navigation','A year is easier to recall than a chapter.','I paired each chapter with a year. Both terms use the same grade and XP columns, so students can scan the results vertically. Progress bars mark courses still in progress.','Switch years',1,'Two terms of course grades with aligned grade and XP columns'],
       ['Progress','Leave a way out of the game.','I put the profile before the wardrobe. A student can check their level, see what they own and return to the same term without opening the store or spending anything.','Inspect the profile',2,'XP, gems and inventory with a direct return to grades'],
       ['Rewards','Preview is different from purchase.','Glasses cost 100 gems and the hat costs 150 in this example. The preview shows the balance that would remain. Once owned, an item can be equipped again without a second charge.','Try the wardrobe',3,'Glasses and hat choices with the projected gem balance']
     ]

@@ -93,12 +93,13 @@ function record(chapter,term) {
   return `<div class="grade-list"><div class="course"><b>Course</b><span>Grade</span><span>${pending?'Progress':'XP'}</span></div>${courses}</div>`;
 }
 const accessories = {glasses:['Glasses',100],hat:['Sun hat',150]};
+const chevron = `<svg class="q-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>`;
 function quest() {
   const {chapter,term,item,equipped,gems,owned} = state;
   const avatar = look => `<div class="student ${look}">${art('student-cutout')}</div>`;
   const stage = look=>`<div class="fitting">${avatar(look)}</div>`;
   const wallet = value=>`<span class="wallet"><svg width="18" height="16" viewBox="0 0 24 20" aria-hidden="true"><path fill="#8334d0" d="M5 1h14l5 7-12 12L0 8Z"/><path fill="#cda3ff" d="M5 1h14l-4 7H0Z"/><path fill="#a56be6" d="m12 1 5 7H7Z"/><path fill="#541496" d="m7 8 5 12 5-12Z"/></svg>${value} gems</span>`;
-  const back = (i,label)=>`<button class="chapter-back" aria-label="${label}" data-go="${i}">←</button>`;
+  const back = (i,label)=>`<button class="chapter-back" aria-label="${label}" data-go="${i}">${chevron}</button>`;
   const tabs = (field,labels) => `<div class="term-tabs">${labels.map((label,i)=>`<button data-field="${field}" data-value="${i}" aria-pressed="${state[field]===i}">${label}</button>`).join('')}</div>`;
   const [label,cost] = accessories[item];
   const price = owned.includes(item)?0:cost;
@@ -106,10 +107,9 @@ function quest() {
   const courses = period=>chapters[chapter][period].map((name,i)=>{
     const pending = chapter===1 && period===1;
     const first = !chapter && !period && !i;
-    const pct = pending?60:first?90:100;
-    return `<div class="subject"><span>${name}</span>${pending?'<b>60%</b>':`<b>${first?'A−':'A'}</b>`}
-      <div>${pending?'Ongoing':first?'40 XP':'45 XP'}</div>
-      <progress aria-label="${name}" max="100" value="${pct}"></progress></div>`;
+    return pending
+      ? `<div class="subject ongoing"><span>${name}</span><progress aria-label="${name}" max="100" value="60"></progress><b>60%</b></div>`
+      : `<div class="subject"><span>${name}</span><b>${first?'A−':'A'}</b><div>${first?40:45}</div></div>`;
   }).join('');
   const gear = id=>art(id==='hat'?'sunhat-cutout':'frames-cutout');
   const saved = equipped===item;
@@ -117,27 +117,29 @@ function quest() {
   const after = saved || !affordable ? gems : gems-price;
   const outfit = equipped?gear(equipped):`<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#5094ce" d="M11 4q5 7 10 0l10 6-4 7-4-2v14H9V15l-4 2-4-7Z"/></svg>`;
   return [
-    ['AU Quest','View all grades',`<div class="identity">${avatar(equipped)}<div>Hein Thant<br><b>270 XP · Elite</b></div></div>
-      <div class="years">${['Freshman','Sophomore'].map((year,i)=>choice('chapter',i,`${art(year.toLowerCase())}<b>Chapter ${i+1}</b>${year} · ${2022+i}<progress max="100" value="${i?80:100}"></progress>`)).join('')}</div>
-      <b>Notifications</b><div class="notification">Chapter 1 completed</div><div class="notification">Chapter 2 is available</div><button class="skip" data-go="2">View profile</button>`,'Each chapter pairs a year with two terms, so students can find a course without opening their rewards.'],
-    [`Chapter ${chapter+1} · ${chapter?'Hard':'Normal'}`,'View profile',tabs('chapter',['Ch. 1 · 2022','Ch. 2 · 2023'])+
-      [term,1-term].map(period=>`<div class="subjects"><div class="term-heading"><b>Term ${period+1} / ${2022+chapter}</b>${chapter && period?'<span>In progress</span>':'<span>Grade</span><span>XP</span>'}</div>${courses(period)}</div>`).join('')+
-      '<button class="chapter-back" aria-label="Back to chapters" data-go="0">←</button>','Both terms appear together. Grades sit beside earned XP. A course still in progress shows completion instead of a predicted result.'],
+    ['AU Quest',`View ${2022+chapter} grades`,`
+      <button class="identity" data-go="2" aria-label="View Hein Thant’s profile">${avatar(equipped)}<span><b>Hein Thant</b>Level 2 · 270 XP</span>${chevron}</button>
+      <div class="q-group"><b>My chapters</b>
+      <div class="years">${['Freshman','Sophomore'].map((year,i)=>choice('chapter',i,`<div class="chapter-art">${art(year.toLowerCase()+'-cutout')}</div><b>Chapter ${i+1}</b><span>${year} · ${2022+i}</span><progress aria-label="Chapter ${i+1} progress" max="100" value="${i?80:100}"></progress><span>${i?'80% complete':'Completed'}</span>`)).join('')}</div></div>
+      <div class="q-group"><b>Recent activity</b>
+      <button class="notification" data-activity="1"><i aria-hidden="true">✦</i><span><b>Chapter 2 unlocked</b>Explore your 2023 courses</span>${chevron}</button>
+      <button class="notification" data-activity="0"><i aria-hidden="true">✓</i><span><b>Chapter 1 completed</b>Review your 2022 grades</span>${chevron}</button></div>`,'Students can pick a year, jump straight to a recent result or open their profile. Each chapter shows how much of the year is complete.'],
+    [`Chapter ${chapter+1} · ${chapter?'Hard':'Normal'}`,'View profile',back(0,'Back to chapters')+tabs('chapter',['2022 · Year 1','2023 · Year 2'])+
+      [term,1-term].map(period=>`<div class="subjects"><div class="term-heading"><b>Term ${period+1} · ${2022+chapter}</b>${chapter && period?'<span>In progress</span>':'<span>Grade</span><span>XP</span>'}</div>${courses(period)}</div>`).join(''),'Both terms share the same columns. Only unfinished courses use progress bars, so a percentage can’t be mistaken for a final grade.'],
     ['Profile','Edit avatar',back(1,'Return to grades')+stage(equipped)+`
       <div class="student-name">Hein Thant<span>Chapter 2 · Elite</span></div>
-      <div class="level">${row('Level 2','270 / 540 XP')}<progress aria-label="Level progress" max="540" value="270"></progress></div>
+      <div class="level">${row('Level 2','270 / 540 XP')}<progress aria-label="Level progress" max="540" value="270"></progress><span>270 XP to level 3</span></div>
       <div class="outfit"><div>${outfit}</div><span>Wearing<b>${look}</b></span>${wallet(gems)}</div>
       <button class="skip" data-go="1">View grades</button>`,'The profile separates academic progress from the gems available for accessories. Students can return directly to their grades.'],
-    ['Edit avatar',!affordable?'Return to profile':saved?'View saved look':`Equip ${label.toLowerCase()}`,back(2,'Back to profile')+stage(item)+`
-      <div class="closet-heading"><b>Accessories</b>${wallet(gems)}</div>
-      <div class="wardrobe">${Object.entries(accessories).map(([id,[name,value]])=>choice('item',id,`${gear(id)}${name}<span>${id===equipped?'Equipped':owned.includes(id)?'Owned':value+' gems'}</span>`)).join('')}</div>
-      <div class="checkout-line" role="status">${!affordable?`You need ${price-gems} more gems`:row(price?'After purchase':'No extra cost',`${after} gems`)}</div>`,'Try an accessory on the character before spending gems. The balance below the items shows what will remain.'],
-    [saved?'Look saved':'My look',saved?'View profile':affordable?`Equip ${label.toLowerCase()}`:'Edit avatar',back(3,'Back to wardrobe')+`
-      <div class="look-status">${saved?'✓ Equipped':affordable?'Preview only':'Current outfit'}</div>
+    ['Edit avatar',!affordable?'Return to profile':saved?'View saved look':'Review look',back(2,'Back to profile')+stage(item)+`
+      <div class="q-group"><div class="closet-heading"><b>Accessories</b>${wallet(gems)}</div>
+      <div class="wardrobe">${Object.entries(accessories).map(([id,[name,value]])=>choice('item',id,`${gear(id)}${name}<span>${id===equipped?'Equipped':owned.includes(id)?'Owned':value+' gems'}</span>`)).join('')}</div></div>
+      <div class="checkout-line" role="status">${!affordable?`You need ${price-gems} more gems`:row(price?'Balance after purchase':'Current balance',`${after} gems`)}</div>`,'Students can try either item without spending gems. The preview shows how much they would have left before they decide.'],
+    [saved?'Look saved':affordable?'Review look':'My look',saved?'View profile':affordable?`Equip for ${price} gems`:'Edit avatar',back(3,'Back to wardrobe')+`
       ${stage(affordable?item:equipped)}
-      <div class="student-name">${affordable?label:look}<span>${saved?'Saved to your profile':affordable?`Equip for ${price} gems`:'Your balance is unchanged'}</span></div>
-      <div class="look-summary">${row(saved || !affordable?'Balance':'After purchase',wallet(after))}${row('Academic progress','270 XP')}</div>
-      <div class="student-nav"><button data-go="0">Home</button><button data-reset>Restart quest</button></div>`,'Equipping an accessory updates the profile and home screen. The student keeps all 270 XP.'],
+      <div class="student-name" role="status">${affordable?label:look}<span>${saved?'✓ Equipped on your profile':affordable?'Preview · No gems spent':'Your balance is unchanged'}</span></div>
+      <div class="look-summary">${saved || !affordable?row('Academic progress','270 XP'):row('Your balance',`${gems} gems`)+row(label,`−${price} gems`)}${row(saved || !affordable?'Gem balance':'Remaining balance',wallet(after))}</div>
+      <div class="student-nav">${saved || !affordable?'<button data-go="0">Home</button><button data-reset>Restart quest</button>':'<button data-go="3">Change accessory</button>'}</div>`,'One confirmation spends gems and saves the look. The new accessory appears on the profile and home screen, while academic XP stays the same.'],
   ];
 }
 
@@ -357,10 +359,15 @@ function advance(i) {
     state.history='Completed';
     state.submitted=state.feedback;
   }
-  if (key==='quest' && i===4) {
+  if (key==='quest' && i>=3) {
+    const price=state.owned.includes(state.item)?0:accessories[state.item][1];
+    if (i===3) return visit(price>state.gems?2:4);
     if (state.equipped===state.item) return visit(2);
-    if (state.gems<accessories[state.item][1]) return visit(3);
-    return advance(3);
+    if (price>state.gems) return visit(3);
+    state.gems-=price;
+    if (price) state.owned.push(state.item);
+    state.equipped=state.item;
+    return visit(4);
   }
   if (i===sequence.at(-1)) {
     stopClock();
@@ -376,15 +383,6 @@ function advance(i) {
       return visit(i);
     }
   }
-  if (key==='quest' && i===3) {
-    const price = accessories[state.item][1];
-    if (!state.owned.includes(state.item)) {
-      if (state.gems<price) return visit(2);
-      state.gems-=price;
-      state.owned.push(state.item);
-    }
-    state.equipped=state.item;
-  }
   visit(sequence[sequence.indexOf(i)+1]);
 }
 grid.addEventListener('click',event=>{
@@ -393,6 +391,11 @@ grid.addEventListener('click',event=>{
   const phone = button.closest('article');
   const i = phones.indexOf(phone);
   const data = button.dataset;
+  if ('activity' in data) {
+    state.chapter=Number(data.activity);
+    state.term=1;
+    return visit(1);
+  }
   if ('reset' in data) {
     state=initial();
     return visit(0);
