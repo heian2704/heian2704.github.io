@@ -126,12 +126,13 @@ export function snow(s) {
   return [
     ['Snowflake','Create a room',logo+link(1,'Join a room'),'The host creates a room. Players and a second host can join with a code.'],
     ['Choose a role',s.role?`Join as ${s.role.toLowerCase()}`:'Select a role',logo+roleTabs(s.role),'Choosing a role determines which controls appear after joining.'],
-    ['Settings','Confirm settings',`<div class="setup">
-      <div class="setup-heading"><b>Round setup</b><span>Room 0123</span></div>
-      ${field('Rounds','rounds',s.rounds,1,9)}
+    ['Settings','Confirm',`<div class="setup">
+      <div class="setup-heading"><b>Playground</b><span>Room code: 0123</span></div>
+      ${field('Playground Round','rounds',s.rounds,1,9)}
+      <b>Duration</b>
       ${field('Craft (min)','craft',s.duration[0]/60,1,60)}${field('Shop (min)','shop',s.duration[1]/60,1,60)}
-      <b>Teams</b>${field('Team count','count',s.count,2,100)}${field('Starting tokens','budget',s.budget,1,100)}
-      <b>Shop stock</b>${supplies.map(([name],i)=>field(name,'stock'+i,s.stock[i],0,999)).join('')}</div>`,'Use − or + for small changes, or tap a number to type it. Confirm to apply the settings or go back to discard them.'],
+      <b>Team</b>${field('Team Number','count',s.count,2,100)}${field('Team Token','budget',s.budget,1,100)}
+      <b>Shop</b>${['Scissor','Paper','Pen'].map((name,i)=>field(name,'stock'+i,s.stock[i],0,999)).join('')}</div>`,'Use − or + for small changes, or tap a number to type it. Confirm to apply the settings or go back to discard them.'],
     ['Room 0123',s.running===1?'Return to shop timer':s.running===0?'Return to craft timer':'Start playground',roster(s,'host')+link(2,'Edit settings'),'A team code and balance sit together. The number selector lets the host find any of 100 teams.'],
     ['Snowflake',s.confirm?'Confirm shop round':'Switch to shop ›',clock(s,0,true),'The host can pause the clock, adjust time and send instructions. A second tap confirms the switch to trading.'],
     ['Snowflake','Open shop',clock(s,1,true),'The shop illustration replaces the snowman when trading starts. The host can still adjust time and send a message.'],
