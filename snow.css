@@ -39,11 +39,20 @@
 .room-fields{gap:4cqw}
 .room-fields input{height:14cqw}
 .room-fields span,.minute,.phase{font-size:var(--caption);color:var(--muted);text-align:center}
-.setup{display:grid;gap:1cqw}
-.setup>b{color:var(--primary);font-size:4.8cqw;margin:2cqw 0 1cqw;border-top:1px solid #dae4eb;padding-top:2cqw}
-.setting{display:grid;align-items:center;grid-template-columns:1fr 22cqw 8cqw;gap:2cqw}
-.setting input{padding:1cqw;text-align:center;min-height:10cqw;background:#f7fafb}
-.setting span{font-size:3.7cqw}
+.snow .app:has(.setup) .app-content{min-height:0;overflow:auto;scroll-padding:2cqw}
+.setup{display:grid;--tap:max(44px,14cqw)}
+.setup-heading,.setup>b{display:flex;align-items:center;justify-content:space-between;color:var(--primary);font-size:4.8cqw;min-height:9cqw}
+.setup-heading span{font-size:var(--caption);color:var(--muted)}
+.setup>b{margin-top:2cqw;border-top:1px solid var(--divider);padding-top:2cqw}
+.setting{display:grid;align-items:center;grid-template-columns:1fr var(--tap) 17cqw var(--tap);min-height:max(46px,15cqw)}
+.setting label{font-weight:600}
+.setting input,.snow .setting button{padding:0;height:var(--tap);text-align:center;border:none;background:transparent;font-size:max(16px,5cqw);border-radius:var(--radius)}
+.setting input{appearance:textfield;font-weight:750;font-variant-numeric:tabular-nums}
+.setting input::-webkit-inner-spin-button,.setting input::-webkit-outer-spin-button{appearance:none;margin:0}
+.setting input:focus{background:var(--soft)}
+.setting input:invalid{box-shadow:inset 0 0 0 2px #a12c22}
+.snow .setting button{position:relative;font:500 6.5cqw/1 Arial,sans-serif;touch-action:manipulation;background:radial-gradient(circle,var(--soft) 55%,transparent 57%)}
+.snow .setting button:enabled:active{background:radial-gradient(circle,var(--tint) 55%,transparent 57%)}
 .teams,.inventory{display:grid;gap:2.5cqw}
 .snow .teams button{background:white;border:1px solid var(--divider);color:var(--text);text-align:left;padding:3cqw;display:grid;gap:1cqw}
 .teams button span{display:flex;justify-content:space-between;align-items:center;overflow-wrap:anywhere;gap:1cqw}

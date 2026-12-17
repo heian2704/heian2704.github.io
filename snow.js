@@ -49,7 +49,12 @@ function standings(s) {
   const position=waiting?'Awaiting first trade':`${tied?'Tied ':''}#${mine.rank} of ${s.count}`;
   return {list,mine,position,waiting};
 }
-const field=(label,id,value,min,max,unit='')=>`<label class="setting">${label}<input type="number" inputmode="numeric" data-setting="${id}" value="${value}" min="${min}" max="${max}" required><span>${unit}</span></label>`;
+const field=(label,id,value,min,max)=>`<div class="setting">
+  <label for="setup-${id}">${label}</label>
+  <button data-step="-1" aria-label="Decrease ${label}" ${value<=min?'disabled':''}>−</button>
+  <input id="setup-${id}" type="number" inputmode="numeric" data-setting="${id}" value="${value}" min="${min}" max="${max}" required>
+  <button data-step="1" aria-label="Increase ${label}" ${value>=max?'disabled':''}>+</button>
+</div>`;
 const roleTabs=role=>`<div class="roles">${['Host','Player'].map(r=>btn(`role:${r}`,r,`aria-pressed="${role===r}"`)).join('')}</div>`;
 function clock(s,k,host) {
   const active=s.running===k;
@@ -121,10 +126,12 @@ export function snow(s) {
   return [
     ['Snowflake','Create a room',logo+link(1,'Join a room'),'The host creates a room. Players and a second host can join with a code.'],
     ['Choose a role',s.role?`Join as ${s.role.toLowerCase()}`:'Select a role',logo+roleTabs(s.role),'Choosing a role determines which controls appear after joining.'],
-    ['Settings','Confirm settings',`<div class="setup">${line('Room code','0123')}<b>Playground</b>${field('Rounds','rounds',s.rounds,1,9)}
-      <b>Duration</b>${field('Craft','craft',s.duration[0]/60,1,60,'min')}${field('Shop','shop',s.duration[1]/60,1,60,'min')}
-      <b>Teams</b>${field('Teams','count',s.count,2,100)}${field('Starting tokens','budget',s.budget,1,100)}
-      <b>Shop stock</b>${supplies.map(([name],i)=>field(name,'stock'+i,s.stock[i],0,999)).join('')}</div>`,'Set the number of rounds, minutes, teams, tokens and available supplies before play starts.'],
+    ['Settings','Confirm settings',`<div class="setup">
+      <div class="setup-heading"><b>Round setup</b><span>Room 0123</span></div>
+      ${field('Rounds','rounds',s.rounds,1,9)}
+      ${field('Craft (min)','craft',s.duration[0]/60,1,60)}${field('Shop (min)','shop',s.duration[1]/60,1,60)}
+      <b>Teams</b>${field('Team count','count',s.count,2,100)}${field('Starting tokens','budget',s.budget,1,100)}
+      <b>Shop stock</b>${supplies.map(([name],i)=>field(name,'stock'+i,s.stock[i],0,999)).join('')}</div>`,'Use − or + for small changes, or tap a number to type it. Confirm to apply the settings or go back to discard them.'],
     ['Room 0123',s.running===1?'Return to shop timer':s.running===0?'Return to craft timer':'Start playground',roster(s,'host')+link(2,'Edit settings'),'A team code and balance sit together. The number selector lets the host find any of 100 teams.'],
     ['Snowflake',s.confirm?'Confirm shop round':'Switch to shop ›',clock(s,0,true),'The host can pause the clock, adjust time and send instructions. A second tap confirms the switch to trading.'],
     ['Snowflake','Open shop',clock(s,1,true),'The shop illustration replaces the snowman when trading starts. The host can still adjust time and send a message.'],
@@ -234,6 +241,14 @@ export function snowFields(grid,s,render) {
     input.oninput=()=>{s.draft[k]=input.value};
     input.onkeydown=e=>{if(e.key==='Enter') input.nextElementSibling.click()};
   });
+  grid.querySelectorAll('.setting input').forEach(input=>{
+    input.onfocus=()=>input.select();
+    input.oninput=()=>{
+      input.setCustomValidity('');
+      input.previousElementSibling.disabled=input.valueAsNumber<=Number(input.min);
+      input.nextElementSibling.disabled=input.valueAsNumber>=Number(input.max);
+    };
+  });
   grid.querySelectorAll('.inventory [data-setting]').forEach(input=>{
     input.onchange=()=>{
       if(!input.reportValidity())return;
@@ -277,6 +292,13 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
     if(s.trail.at(-1)!==i || s.trail.length<2)s.trail=[dest,i];
     return visit(dest);
   }
+  if(button.dataset.step){
+    const input=button.parentElement.querySelector('input');
+    const value=Number.isFinite(input.valueAsNumber)?input.valueAsNumber:Number(input.defaultValue);
+    input.value=Math.max(Number(input.min),Math.min(Number(input.max),Math.round(value)+Number(button.dataset.step)));
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    return;
+  }
   const invalid=button.closest('.app').querySelector('input:invalid');
   if(invalid) return invalid.reportValidity();
   if(action==='next'){
@@ -289,7 +311,6 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
           const budget=grid.querySelector('[data-setting=budget]');
           budget.setCustomValidity('Start a new round before changing the budget after a trade.');
           budget.reportValidity();
-          budget.oninput=()=>budget.setCustomValidity('');
           return;
         }
         if(values.budget!==s.budget && s.round===1)s.orders=sampleOrders(values.budget);
