@@ -26,7 +26,7 @@ const studies = {
     title:'Comparing results across terms',
     example:'In the sample record, a student earned an A− in English 1 and an A in English 2. Seeing both grades gives the student a reason to reflect: what changed in the way I studied, and could it help in another course?',
     details:[
-      ['Navigation','A year is easier to recall than a chapter.','I paired each chapter with its year and put both terms one tap away. Each course has its own row. A result worth 45 XP is shown as A; the six unfinished courses show progress instead.','Switch terms',1,'Year and term selectors above course names, grades and XP'],
+      ['Navigation','A year is easier to recall than a chapter.','I paired each chapter with its year and stacked both terms on one screen. A result worth 45 XP is shown as A. The six unfinished courses show progress instead.','Switch years',1,'Two terms of course grades and XP with purple progress bars'],
       ['Progress','Leave a way out of the game.','I put the profile before the wardrobe. A student can check their level, see what they own and return to the same term without opening the store or spending anything.','Inspect the profile',2,'XP, gems and inventory with a direct return to grades'],
       ['Rewards','Preview is different from purchase.','Glasses cost 100 gems and the hat costs 150 in this example. The preview shows the balance that would remain. Once owned, an item can be equipped again without a second charge.','Try the wardrobe',3,'Glasses and hat choices with the projected gem balance']
     ]

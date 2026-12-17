@@ -12,51 +12,48 @@ const quantity = max => `<div class="stepper">
   <b>${state.qty}</b>
   <button data-change="1" aria-label="Increase quantity" ${state.qty===max?'disabled':''}>+</button></div>`;
 const photo = (name,alt) => `<img class="product-photo" src="screens/${name}.webp" alt="${alt}">`;
-const scene = `<div class="mountains" aria-hidden="true">
-  <svg viewBox="0 0 320 150" preserveAspectRatio="none">
-    <path fill="#9bd5f7" d="M0 110 76 39 168 124 252 30 320 98V150H0Z"/>
-    <path fill="white" d="M49 64 76 39 108 69 85 59 79 68 70 57ZM217 67 252 30 293 71 254 56 244 65 239 57Z"/>
-    <path fill="#538ecc" d="M0 80 100 132 171 104 230 132 320 76V150H0Z"/>
-    <path fill="#174269" d="M0 96 13 115 6 115 22 136H0ZM270 142 284 120 278 120 288 104 284 104 295 84 306 104 302 104 313 120 307 120 320 142Z"/>
-    <path fill="#eff9ff" d="M0 124Q68 111 160 136T320 124V150H0Z"/>
-  </svg></div>`;
-const mountain = (label,value) => `<div class="landscape">${scene}<small>${label}</small><strong>${value}</strong></div>`;
+const art = name=>`<img src="screens/${name}.webp" alt="">`;
+const supplies = [['scissors','Scissors',8,3],['paper','Paper',32,2],['pencil','Pencil',1,1]];
+function limit() {
+  const [,,stock,unit]=supplies[state.supply];
+  return Math.min(stock,Math.floor(state.budget/unit));
+}
 function snow() {
-  const {budget,team,qty,price,open} = state;
-  const cost = qty*2;
+  const {budget,team,qty,price,open,supply} = state;
+  const [icon,item,stock,unit]=supplies[supply];
+  const cost = qty*unit;
   const balance = budget-cost;
   const score = balance+price;
   const teams = [1,2,3].map(n=>[`Team 0${n}`,n===team?score:budget+[1,2,-2][n-1]]).sort((a,b)=>b[1]-a[1]);
   const name = `Team 0${team}`;
-  const paper = `${qty} ${qty===1?'sheet':'sheets'} of paper`;
-  const ledger = row('Starting balance',`${budget} tokens`)+row(`Paper × ${qty}`,`−${cost} tokens`);
+  const order = supply===1?`${qty} ${qty===1?'sheet':'sheets'} of paper`:`${item} × ${qty}`;
+  const ledger = row('Starting balance',`${budget} tokens`)+row(`${item} × ${qty}`,`−${cost} tokens`);
+  const inventory = `<div class="stock">${supplies.map(([image,label,left,tokens],i)=>
+    choice('supply',i,`${art(image)}${label}<span>${left} left</span><b>${tokens} ${tokens===1?'token':'tokens'}</b>`)).join('')}</div>`;
+  const roster = `<div class="roster">${[1,2,3].map(n=>choice('team',n,`Team 0${n}<span>● ${budget} tokens</span>`)).join('')}</div>`;
+  const clock = `<div class="clock"><b role="timer">${clockText()}</b><span>Min</span><span>Sec</span></div>${art('snowman')}`;
   return [
-    ['Round setup','Open shop',mountain('Host · Room 0123','3 teams')+`<b>Tokens per team</b>${choices('budget',[6,8,10])}`+
-      card(row('Craft time','3 minutes')+row('Paper','2 tokens')+row('Sale values','1 / 3 / 5')),'Give every team the same starting budget and show the price rules up front.'],
-    ['Host shop','View team entry',mountain('Room 0123 · Stock','32 sheets')+
-      [1,2,3].map(n=>choice('team',n,`Team 0${n} · ${budget} tokens`)).join(''),'Select the team at the counter. Its number follows the transaction through to the leaderboard.'],
-    ['Supply shop','Buy paper',mountain(`${name} · Round 1`,`${budget} tokens`)+
-      card(`<div class="line"><div><b>Craft paper</b><div>2 tokens / sheet</div></div><i class="paper-stack"></i></div><div class="line">Sheets ${quantity(budget/2)}</div>`)+
-      card(row('Purchase',`${cost} tokens`)+row('Balance after',`${balance} tokens`)),'The quantity stops at the wallet limit. Teams can check what they’ll have left before buying.'],
-    ['Pickup receipt','Show host',mountain('Ready for pickup',name)+card(`<small>Order 01 · Paid</small><strong>${paper}</strong>${ledger}${row('Balance',`${balance} tokens`)}`),'The team shows the paid receipt to collect real paper at the booth.'],
-    ['Booth check','Confirm pickup',mountain('Shop host · Order 01',name)+card(`<strong>${paper}</strong>${row('Paid',`${cost} tokens`)}${row('Stock after pickup',`${32-qty} sheets`)}Match the team and hand over the paper.`),'The host confirms the physical handoff separately from payment.'],
-    ['Round controls','View player clock',mountain('Timekeeper · Round 1',`<span role="timer">${clockText()}</span>`)+
-      card(row('Teams','3')+row('Room','0123')+`The same clock is visible to every team. Pause it if play is interrupted.`)+
+    ['Round setup','Open shop',`<div class="room">Room code<strong>0 1 2 3</strong></div><b>Tokens per team</b>${choices('budget',[6,8,10])}`+
+      card(row('Teams','3')+row('Craft time','3 minutes')+row('Sale values','1 / 3 / 5')),'Give every team the same starting budget and show the price rules up front.'],
+    ['Shop','View team entry',`<b>Items</b>${inventory}<b>Team list</b>${roster}`,'Select the team at the counter. Its number follows the transaction through to the leaderboard.'],
+    [name,`Buy ${item.toLowerCase()}`,row('Balance',`${budget} tokens`)+`<b>Buy supplies</b>${inventory}<div class="line">${item} ${quantity(limit())}</div>`+
+      card(row('Purchase',`${cost} tokens`)+row('Balance after',`${balance} tokens`)),'The quantity stops at the wallet or stock limit. Teams can check what they’ll have left before buying.'],
+    ['Pickup receipt','Show host',`<div class="paid">✓ Paid</div><strong>${name}</strong>Order 01 · ${order}`+card(ledger+row('Balance',`${balance} tokens`))+'Show this receipt at the shop.','The team shows the paid receipt to collect supplies at the booth.'],
+    ['Booth check','Confirm pickup',`<b>Order 01 · ${name}</b><div class="stock-check">${art(icon)}${order}</div>`+card(row('Paid',`${cost} tokens`)+row('Stock after pickup',stock-qty))+'Match the team number before handing over supplies.','The host confirms the physical handoff separately from payment.'],
+    ['Snowflake','View player clock','Round 1 · Host'+clock+
       `<button class="choice" data-clock>${timer?'Pause timer':!state.started?'Start timer':remaining?'Resume timer':'Restart timer'}</button>`,'Only the host can pause the shared countdown. A second host can continue serving teams at the booth.'],
-    ['Shop reopened','Send snowflake',mountain(`${name} · Time to sell`,'Shop open')+card(`${photo('paper-flake','Folded paper snowflake on display')}<b>One finished snowflake</b>Check the photo before sending.`),'The storefront opens for selling. Teams submit a photo of the work they bring to the host.'],
+    ['Snowflake','Send snowflake',`Shop round · ${name}${art('booth')}<b>Sell your snowflake</b>${photo('paper-flake','Folded paper snowflake on display')}`,'The storefront opens for selling. Teams submit a photo of the work they bring to the host.'],
     ['Review sale','Approve transfer',photo('paper-flake','Submitted snowflake')+`<b>${name} · Award tokens</b>${choices('price',[1,3,5])}`+
-      card(row('Paper purchase',`−${cost} tokens`)+row('Current balance',`${balance} tokens`)+row('After transfer',`${score} tokens`)),'The host checks the work and chooses a value. Only the approval button transfers tokens.'],
-    [open?'Round active':'Close round?',open?'Review closing':'End round',mountain('Timekeeper · Round 1',open?'Shop open':'3 teams')+
+      card(row(item,`−${cost} tokens`)+row('Current balance',`${balance} tokens`)+row('After transfer',`${score} tokens`)),'The host checks the work and chooses a value. Only the approval button transfers tokens.'],
+    [open?'Round active':'Close round?',open?'Review closing':'End round',`<b>Round 1 · ${open?'Shop open':'3 teams'}</b>`+
       card(row('Open trades','0')+row(name,`${score} tokens`)+(open?'Scores are saved. The shop stays available.':'Closing the shop locks all three scores.'))+
       (open?'':'<button class="choice" data-open>Keep round open</button>'),'Review open trades before closing the round. A separate confirmation protects everyone’s score.'],
-    ['Round result','Play again',mountain(`${name} · Final balance`,`${score} tokens`)+
-      card(teams.map(([label,total],i)=>`<div class="rank ${label===name?'mine':''}">${row(`${i+1}　${label}`,`${total} tokens`)}</div>`).join(''))+
-      card(ledger+row('Snowflake sale',`+${price} tokens`)),'The selected team’s transaction log explains its place in the final standings.'],
-    ['Join a team','Enter supply shop',mountain('Room 0123',name)+`<b>Choose your team</b>${choices('team',[1,2,3])}`+
-      card(row('Wallet',`${budget} tokens`)+row('Time limit','3 minutes')),'The room number connects the team to the host. Checking the team before buying helps prevent charges to another wallet.'],
-    ['Craft round','Open selling round',mountain(`${name} · Craft time`,`<span role="timer">${clockText()}</span>`)+
-      card(`<b>Fold a snowflake</b><div class="flake" aria-hidden="true">❄</div>${row('Collected',paper)}${row('Wallet',`${balance} tokens`)}`)+
-      '<button class="choice" data-go="5">View host controls</button>','Players see time and supplies together. The large clock is readable while both hands are busy folding paper.']
+    ['Leaderboard','Play again','Final standings'+teams.map(([label,total],i)=>`<div class="rank ${label===name?'mine':''}">${row(`${i+1}　${label}`,`${total} tokens`)}</div>`).join('')+
+      `<b>${name} · Transactions</b>`+card(ledger+row('Snowflake sale',`+${price} tokens`)+row('Final balance',`${score} tokens`)),'The selected team’s transaction log explains its place in the final standings.'],
+    ['Join a team','Enter supply shop',`<b>Room 0123 · Select your team</b>${roster}`+
+      card(row('Your team',name)+row('Wallet',`${budget} tokens`)+row('Time limit','3 minutes')),'The room number connects the team to the host. Checking the team before buying helps prevent charges to another wallet.'],
+    ['Snowflake','Open selling round',`Round 1 · ${name}${clock}<strong>It is time to <em>create</em> a snowflake.</strong>`+
+      '<button class="choice" data-go="5">View host controls</button>','Players see the shared countdown. The large clock is readable while both hands are busy folding paper.'],
   ];
 }
 
@@ -77,53 +74,63 @@ function record(chapter,term) {
 const accessories = {glasses:['Glasses',100],hat:['Sun hat',150]};
 function quest() {
   const {chapter,term,item,equipped,gems,owned} = state;
-  const avatar = look => `<div class="quest-sky"><span class="pixel-face ${look}"><i></i></span><b>LV. 02</b></div>`;
-  const stats = `<div class="slab stats">${row('✦ 270 XP',`◆ ${gems} gems`)}<progress max="540" value="270" aria-label="Level progress"></progress>270 / 540 XP to level 3</div>`;
+  const avatar = look => `<div class="student ${look}">${art('student')}</div>`;
+  const stats = `${row('Chapter 2 · Elite',`${gems} gems`)}<div class="xp">270 / 540 XP</div>`;
   const tabs = (field,labels) => `<div class="term-tabs">${labels.map((label,i)=>`<button data-field="${field}" data-value="${i}" aria-pressed="${state[field]===i}">${label}</button>`).join('')}</div>`;
   const [label,cost] = accessories[item];
   const price = owned.includes(item)?0:cost;
   const look = equipped ? accessories[equipped][0] : 'Classic look';
+  const courses = period=>chapters[chapter][period].map((name,i)=>{
+    const pending = chapter===1 && period===1;
+    const first = !chapter && !period && !i;
+    const pct = pending?60:first?90:100;
+    return `<div>${row(name,pending?'60%':first?'A− · 40 XP':'A · 45 XP')}<progress aria-label="${name}" max="100" value="${pct}"></progress></div>`;
+  }).join('');
+  const gear = id=>art(id==='hat'?'sunhat':'frames');
+  const nav = `<div class="student-nav"><button data-go="0">Home</button><button data-go="2">Profile</button></div>`;
   return [
-    ['My progress','View all grades',avatar(equipped)+stats+`<div class="items">${choice('chapter',0,'Chapter 1 · 2022')}${choice('chapter',1,'Chapter 2 · 2023')}</div>`,'Each chapter pairs a year with two terms, so students can find a course without opening their rewards.'],
-    ['My grades','View profile',tabs('chapter',['Ch. 1 · 2022','Ch. 2 · 2023'])+tabs('term',['Term 1','Term 2'])+record(chapter,term)+
-      '<button class="skip" data-go="0">Back to chapters</button>','Grades sit beside earned XP. A course still in progress shows completion instead of a predicted result.'],
-    ['My profile','Edit avatar',avatar(equipped)+stats+card(`<small>Equipped</small><strong>${look}</strong>${row('Inventory',`${owned.length} / 2 items`)}<button class="skip" data-go="1">Return to my grades</button>`),'The academic record is always accessible. Students can leave the profile without spending gems.'],
-    ['Wardrobe',price>gems?'Return to profile':`Equip ${label.toLowerCase()}`,avatar(item)+stats+
-      `<div class="items">${Object.entries(accessories).map(([id,[name,value]])=>choice('item',id,`${name} · ${owned.includes(id)?'Owned':value+' gems'}`)).join('')}</div>
+    ['AU Quest','View all grades',`<div class="identity">${avatar(equipped)}<div>Hein Thant<br><b>270 XP · Elite</b></div></div>
+      <div class="years">${['Freshman','Sophomore'].map((year,i)=>choice('chapter',i,`${art(year.toLowerCase())}<b>Chapter ${i+1}</b>${year} · ${2022+i}<progress max="100" value="${i?80:100}"></progress>`)).join('')}</div>
+      <b>Notifications</b><div class="notification">Chapter 1 completed</div><div class="notification">Chapter 2 is available</div><button class="skip" data-go="2">View profile</button>`,'Each chapter pairs a year with two terms, so students can find a course without opening their rewards.'],
+    [`Chapter ${chapter+1} · ${chapter?'Hard':'Normal'}`,'View profile',tabs('chapter',['Ch. 1 · 2022','Ch. 2 · 2023'])+
+      [term,1-term].map(period=>`<div class="subjects"><b>Term ${period+1} / ${2022+chapter}</b>${courses(period)}</div>`).join('')+
+      '<button class="skip" data-go="0">Back to chapters</button>','Both terms appear together. Grades sit beside earned XP. A course still in progress shows completion instead of a predicted result.'],
+    ['Profile','Edit avatar',avatar(equipped)+stats+row('Items',look)+`<div class="inventory">${owned.map(gear).join('')}${'<i></i>'.repeat(4-owned.length)}</div><button class="skip" data-go="1">Return to my grades</button>`,'The academic record is always accessible. Students can leave the profile without spending gems.'],
+    ['Edit avatar',price>gems?'Return to profile':`Equip ${label.toLowerCase()}`,row('Preview',`${gems} gems`)+avatar(item)+
+      `<div class="wardrobe">${Object.entries(accessories).map(([id,[name,value]])=>choice('item',id,`${gear(id)}${name}<span>${owned.includes(id)?'Owned':value+' gems'}</span>`)).join('')}</div>
       <b>${price>gems?'Not enough gems':`${gems-price} gems after equipping`}</b>`,'Preview accessories before committing. Owned items can be equipped again at no extra cost.'],
-    ['My look','Restart quest',avatar(equipped)+stats+card(`<small>${equipped?'Equipped':'No gems spent'}</small><strong>${look}</strong><button class="skip" data-go="2">View profile</button>`),'The saved look appears on the profile and home screen. The 270 XP stays unchanged.']
+    ['My look','Restart quest',avatar(equipped)+row('Hein Thant',look)+stats+nav,'The saved look appears on the profile and home screen. The 270 XP stays unchanged.'],
   ];
 }
 
 function tow() {
-  const {pickup,retry,rating} = state;
+  const {pickup,retry,rating,history='Completed'} = state;
   const gate = pickup==='east'?'East gate':'Main entrance';
   const driver = retry?'Nok':'Mai';
   const truck = retry?'TW 508':'TW 234';
-  const map = `<div class="street ${pickup==='east'?'east':''}" role="img" aria-label="Pickup at ${gate}"><i></i></div>`;
-  const route = card(row('Pickup',gate)+row('Drop-off','Silom Garage')+row('Tow fee','฿500'));
-  const status = (title,message)=>`<div class="dispatch"><small>Service #234</small><strong>${title}</strong>${message}</div>`;
+  const car = photo('mustang','Red Mustang Shelby GT');
+  const route = `<div class="route"><b>${gate} · Sukhumvit Rd.</b><b>Silom Garage · Bangkok</b></div>`;
+  const job = row('Service #234','฿500');
+  const details = `<div class="report">${art('location')}${car}<b>Mustang Shelby GT</b>${route}${row('License plate','M-12345')}${row('Issue','Engine failure')}${job}</div>`;
+  const truckRow = `<div class="driver"><b>${driver}</b>${truck}<span>8 min</span></div>`;
   return [
-    ['My vehicle','Save vehicle',card(photo('mustang','Red Mustang Shelby GT')+'<strong>Mustang Shelby GT</strong>'+row('Plate','M-12345')+row('Color','Red')+row('Gearbox','Automatic')),'A photo and plate help the customer check the car before a truck is dispatched.'],
-    ['Request a tow','Request tow',map+'<b>Pickup on Sukhumvit Rd.</b>'+choice('pickup','main','Main entrance')+choice('pickup','east','East gate')+
-      card(row('To','Silom Garage')+row('Engine failure','฿500')),'A named entrance gives the driver a more precise meeting point than the street address alone.'],
-    ['Finding a truck','View dispatch',status(retry?'Reassigning':'Searching…','Request received. No need to send another.')+route+
+    ['Car info','Save vehicle','<strong>Mustang Shelby GT</strong>'+car+'<b>Specifications</b><div class="specs">GT500 <span>760 hp</span><span>Automatic</span></div><b>Car features</b>'+row('Color','Red')+row('License plate','M-12345'),'A photo and plate help the customer check the car before a truck is dispatched.'],
+    ['Request a tow','Request tow',route+`<div class="gate">${choice('pickup','main','Main entrance')}${choice('pickup','east','East gate')}</div><div class="issue">Engine failure. Tow my car to Silom Garage.${job}</div>`,'A named entrance gives the driver a more precise meeting point than the street address alone.'],
+    ['Finding a truck','View dispatch',route+`<div class="sheet"><strong>${retry?'Reassigning':'Searching…'}</strong>${job}Request received. No need to send another.</div>`+
       (retry?'<b>First operator unavailable.</b>':'<button class="choice" data-retry>Simulate unavailable driver</button>'),'The customer gets a reference number immediately, even while the request is waiting for a driver.'],
-    ['Dispatch queue','Offer job',status(retry?'Reassign':'New request','Engine failure · Sukhumvit Rd.')+route+card(row('Available truck',truck)+row('Driver',driver)),'A declined job goes back to dispatch with the pickup, fee and reference number intact.'],
-    ['Incoming job','Accept job',map+card(`<small>Operator · ${driver} · #234</small><b>Mustang · M-12345</b>Engine failure · Sukhumvit Rd.`)+route+
-      (retry?'<b>Reassigned offer</b>':'<button class="choice" data-decline>Decline job</button>'),'The operator checks the vehicle, problem and route before accepting the offer.'],
-    ['Truck tracking','Simulate arrival',map+card(`<small>Truck · ${truck}</small><strong>Arriving in 8 min</strong>${driver} · Service #234`)+route,'The customer sees the assigned driver, plate and arrival estimate together with the pickup point.'],
-    ['Trip feedback',rating?'Submit rating':'Skip rating',status('Trip complete',`${driver} · Delivered to Silom Garage`)+route+
-      `<b>Rate the trip</b><div class="trip-stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} stars" data-rate="${i}" aria-pressed="${rating===i}">${i<=rating?'★':'☆'}</button>`).join('')}</div>`,'A rating belongs to a specific service. The customer can also skip it and open the record.'],
-    ['Service history','New request',status('Completed',`${driver} · ${truck}`)+route+card(row('Vehicle','M-12345')+row('Rating',rating?`${rating} / 5`:'Not rated')),'The completed trip keeps its service ID, route, driver and fee for future questions.'],
-    ['Service desk','Find available truck',status('Review job','Engine failure · Sukhumvit Rd.')+
-      card(row('Vehicle','Mustang')+row('Plate','M-12345'))+route,'Dispatch can check the vehicle and entrance on the existing ticket instead of calling the customer for the same details.'],
-    ['Assignment','View customer ETA',status('Accepted',`${driver} · ${truck}`)+
-      card(row('Pickup',gate)+row('Arrival','8 minutes')+row('Job',retry?'Reassigned':'First offer'))+
+    ['Dispatch queue','Offer job',job+`<strong>${retry?'Reassign':'New request'}</strong>`+route+row('Issue','Engine failure')+'<b>Available operator</b>'+truckRow,'A declined job goes back to dispatch with the pickup, fee and reference number intact.'],
+    ['Details of report','Accept job',details+(retry?'<b>Reassigned offer</b>':'<button class="choice" data-decline>Decline job</button>'),'The operator checks the vehicle, problem and route before accepting the offer.'],
+    ['Truck tracking','Simulate arrival',`<div class="sheet"><strong>Truck tracking</strong>${job}${truckRow}${route}</div>`,'The customer sees the assigned driver, plate and arrival estimate together with the pickup point.'],
+    ['Trip feedback',rating?'Submit rating':'Skip rating',`<div class="sheet"><b>Completed · ${driver}</b>${job}<strong>How was your service?</strong>
+      <div class="trip-stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} stars" data-rate="${i}" aria-pressed="${rating===i}">${i<=rating?'★':'☆'}</button>`).join('')}</div>
+      <textarea aria-label="Trip feedback" maxlength="90" placeholder="Optional feedback"></textarea></div>`,'A rating belongs to a specific service. The customer can also skip it and open the record.'],
+    ['History','New request',`<div class="history">${['Upcoming','Completed','Cancelled'].map(status=>choice('history',status,status)).join('')}</div>`+
+      (history==='Completed'?route+job+row('Operator',`${driver} · ${truck}`)+row('Vehicle','M-12345')+row('Rating',rating?`${rating} / 5`:'Not rated')+'<div class="trip-note"></div>':`No ${history.toLowerCase()} services.`),'The completed trip keeps its service ID, route, driver and fee for future questions.'],
+    ['Service desk','Find available truck',details,'Dispatch can check the vehicle and entrance on the existing ticket instead of calling the customer for the same details.'],
+    ['Assignment','View customer ETA',job+'<strong>Accepted</strong>'+truckRow+route+row('Job',retry?'Reassigned':'First offer')+
       (retry?'<b>Original request retained.</b>':'<button class="choice" data-decline>Truck unavailable · Reassign</button>'),'The dispatcher can see which truck accepted. If it becomes unavailable, the replacement receives the same job number.'],
-    ['At pickup','Confirm vehicle',map+card(`<small>${driver} · Service #234</small><strong>${gate}</strong>`+row('Vehicle','Mustang')+row('Check plate','M-12345'))+`Check the vehicle and plate before towing.`,'The operator checks the entrance and plate together. A map pin alone cannot identify the right car.'],
-    ['At destination','Complete service',status('Silom Garage',`${driver} · ${truck}`)+route+
-      card(row('Vehicle','M-12345')+row('Service','#234')),'Confirming the destination closes this job and opens the customer’s feedback screen.']
+    ['At pickup','Confirm vehicle',`<div class="sheet"><b>${driver} · Service #234</b><strong>${gate}</strong>${car}${row('Mustang','M-12345')}Check the plate before towing.</div>`,'The operator checks the entrance and plate together. A map pin alone cannot identify the right car.'],
+    ['At destination','Complete service',art('location')+`<strong>Silom Garage</strong>`+job+row('Driver',`${driver} · ${truck}`)+row('Vehicle','M-12345'),'Confirming the destination closes this job and opens the customer’s feedback screen.'],
   ];
 }
 
@@ -168,7 +175,7 @@ function kelapa() {
 }
 
 const [brand,build] = {snow:['❄ Snowflake',snow],quest:['✦ AU Quest',quest],tow:['↗ TOWAY',tow],kelapa:['KELAPA',kelapa]}[key];
-const initial = ()=>({qty:1,budget:10,team:1,price:5,open:false,chapter:0,term:1,item:'glasses',equipped:'',owned:[],gems:200,pickup:'main',rating:0,retry:false,product:0,delivery:'standard',saved:[],query:''});
+const initial = ()=>({qty:1,supply:1,budget:10,team:1,price:5,open:false,chapter:0,term:1,history:'Completed',item:'glasses',equipped:'',owned:[],gems:200,pickup:'main',rating:0,retry:false,product:0,delivery:'standard',saved:[],query:''});
 let state = initial();
 let remaining = 180;
 let timer;
@@ -262,6 +269,11 @@ function filterCollection() {
   action.dataset.product=selected?.querySelector('[data-field]').dataset.value || '0';
 }
 grid.addEventListener('input',event=>{
+  if (event.target.matches('.sheet textarea')) {
+    state.feedback=event.target.value;
+    phones[6].querySelector('.app-next').textContent=state.feedback.trim()?'Submit feedback':state.rating?'Submit rating':'Skip rating';
+    return;
+  }
   if (!event.target.matches('.shop-search')) return;
   state.query=event.target.value;
   filterCollection();
@@ -274,10 +286,17 @@ function render() {
     phone.querySelector('.app-bar span').textContent=`${role} · ${step}/${count}`;
     phone.querySelector('.app-title').textContent=title;
     phone.querySelector('.app-content').innerHTML=content;
-    phone.querySelector('.app-next').textContent=key==='kelapa'?action:action+' →';
+    phone.querySelector('.app-next').textContent=action;
     phone.querySelector('p').textContent=note;
   });
   if (key==='kelapa') filterCollection();
+  if (key==='tow') {
+    for (const i of [1,2]) phones[i].querySelector('.app').classList.toggle('east',state.pickup==='east');
+    grid.querySelector('.sheet textarea').value=state.feedback || '';
+    if (state.feedback?.trim()) phones[6].querySelector('.app-next').textContent='Submit feedback';
+    const note=grid.querySelector('.trip-note');
+    if (note) note.textContent=state.submitted || '';
+  }
 }
 function visit(index) {
   render();
@@ -287,6 +306,10 @@ function visit(index) {
   active.querySelector('.device').scrollIntoView({block:'center'});
 }
 function advance(i) {
+  if (key==='tow' && i===6) {
+    state.history='Completed';
+    state.submitted=state.feedback;
+  }
   if (i===sequence.at(-1)) {
     stopClock();
     state=initial();
@@ -338,11 +361,14 @@ grid.addEventListener('click',event=>{
   }
   if (data.field) {
     state[data.field]=typeof state[data.field]==='number'?Number(data.value):data.value;
-    if (data.field==='budget') state.qty=Math.min(state.qty,state.budget/2);
+    if (['supply','budget'].includes(data.field)) state.qty=Math.min(state.qty,limit());
     if (data.field==='product') state.qty=1;
   }
   if (data.change) state.qty+=Number(data.change);
-  if (data.rate) state.rating=Number(data.rate);
+  if (data.rate) {
+    state.rating=Number(data.rate);
+    state.history='Completed';
+  }
   if ('retry' in data) state.retry=true;
   if ('open' in data) state.open=true;
   if ('clock' in data) timer?stopClock():startClock();
