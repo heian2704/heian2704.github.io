@@ -94,9 +94,23 @@
 .clock{display:grid;grid-template-columns:1fr 1fr;width:48cqw;margin:7cqw auto 0;text-align:center;font-size:5cqw}
 .clock b{grid-column:span 2;font-size:12cqw;letter-spacing:.07em;line-height:1.1}
 .snow .app-content em{color:#08724f;font-style:normal}
-.snow #screen-10 .app{background:linear-gradient(var(--tint) 0 48%,white 48%)}
+.snow #screen-10 .app{background:linear-gradient(var(--tint) 0 52%,white 52%)}
 .rank{padding:4cqw;background:white;border-radius:3cqw;box-shadow:0 1cqw 2cqw #17365b17}
 .rank.mine{outline:2px solid var(--primary);color:var(--primary)}
+.snow :is(#screen-2,#screen-10,#screen-11) .app-content{gap:3cqw}
+.team-picker,.standing{display:grid;gap:2.5cqw}
+.team-picker label,.rank-links,.page-turn,.term-heading{display:flex;align-items:center;justify-content:space-between}
+.team-picker select{font:700 4.4cqw Manrope,sans-serif;color:var(--primary);background:#eff9fe;border:1px solid #8db9d2;border-radius:2cqw;padding:2cqw;min-height:14cqw}
+.team-picker .roster .choice{gap:1cqw;padding:2cqw}
+.team-picker .roster{gap:2cqw}
+.page-turn button,.rank-links button{min-height:13cqw;background:none;color:var(--primary);font-size:4cqw;text-decoration:underline}
+.page-turn button{width:16cqw;font-size:6cqw;background:#eff9fe;border-radius:3cqw;text-decoration:none}
+.page-turn button:disabled{opacity:.45;cursor:default}
+.page-turn span{font-size:4cqw;font-weight:700}
+.standing .rank{padding:2.3cqw 3cqw;border-radius:2cqw}
+.standing>.line{font-weight:800}
+.snow #screen-10 .slab{gap:1.6cqw;padding:2cqw 0}
+.snow #screen-10 .line+.line{padding-top:1.6cqw}
 .quest .app-title,.years b{color:var(--primary);font:800 7cqw/1.2 'Arial Narrow',Georgia,serif}
 .quest .app .app-next{background:#7127ad;color:white}
 .quest .app-content{font-size:4.1cqw}
@@ -118,12 +132,23 @@
 .quest .app .skip,.student-nav button,.term-tabs button{background:white;color:var(--primary);flex:1;text-decoration:underline}
 .term-tabs button{text-decoration:none;border-radius:2cqw;background:#f5effb}
 .term-tabs button[aria-pressed=true]{background:var(--primary);color:white}
-.quest .grades-open,.quest .grades-open .app-content{gap:2.4cqw}
-.subjects{display:grid;gap:1.75cqw;font-size:4.25cqw}
-.subjects>b{font-size:5cqw;color:var(--primary)}
-.subjects progress{height:1.8cqw;margin-top:.6cqw}
-.grades-open .skip,.grades-open .term-tabs button{min-height:12cqw}
-.subjects .line b{white-space:nowrap;color:var(--primary)}
+.quest .grades-open,.quest .grades-open .app-content{gap:4cqw}
+.grades-open .chapter-back{position:absolute;top:5.4cqw;left:3cqw;width:12cqw;min-height:12cqw;background:none;color:var(--primary);font-size:6cqw}
+.grades-open .term-tabs{background:#f3eff9;padding:1cqw;border-radius:3cqw;gap:1cqw}
+.grades-open .term-tabs button{min-height:11cqw;background:none;color:#5b4e6b}
+.grades-open .term-tabs button[aria-pressed=true]{background:white;color:#54148b;box-shadow:0 .4cqw 1.5cqw #36155c25}
+.subjects{display:grid;gap:3.4cqw;font-size:4.3cqw}
+.term-heading{color:var(--primary);font-size:4.9cqw;display:grid;grid-template-columns:1fr 11cqw 16cqw;column-gap:2cqw}
+.term-heading span:nth-child(2){text-align:center}
+.term-heading span:last-child{grid-column-end:-1;text-align:right}
+.term-heading span:only-of-type{grid-column:2/-1}
+.term-heading span{font-size:3.55cqw;font-weight:700;color:#62586d}
+.subject{display:grid;grid-template-columns:1fr 11cqw 16cqw;align-items:center;gap:.8cqw 2cqw}
+.subject>b{color:var(--primary);font-size:3.8cqw;line-height:5.6cqw;text-align:center;background:#f3ebff;border-radius:1.6cqw}
+.subject>div{font-size:3.65cqw;color:#52465e;text-align:right;font-weight:650}
+.subject progress{grid-column:1/-1;height:.7cqw;margin:0;background:#eeeaf3;border-radius:1cqw;overflow:hidden}
+.subject progress::-webkit-progress-value{background:#aa76dd}
+.subject progress::-moz-progress-bar{background:#aa76dd}
 .xp{background:linear-gradient(90deg,#8134cf 50%,#d9b6ff 50%);padding:1.5cqw 4cqw;color:white;font-weight:bold;border-radius:5cqw}
 .inventory{grid-template-columns:repeat(4,1fr)}
 .inventory>*{background:#eee;width:100%;aspect-ratio:1;object-fit:contain}

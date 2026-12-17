@@ -14,7 +14,7 @@ const studies = {
     details:[
       ['Pickup','Paid doesn’t mean collected.','The team needs proof of payment while the host needs a quantity. I separated the wallet deduction from the physical pickup and put the same team number on both sides.','Try the receipt',3,'Pickup ticket with one sheet, the two-token debit and remaining balance'],
       ['Transfer','Inspect before paying.','A photo invites a closer look. Using it to trigger payment risks an accidental transfer. The host chooses 1, 3 or 5 tokens, checks the resulting balance and approves separately.','Change the award',7,'Award options with the balance before and after transfer'],
-      ['Results','Make the score auditable.','A large podium gave the winners space but pushed other teams out of view. Compact rows leave room for the purchase and sale that explain the selected team’s score.','Check the ledger',9,'Team standings and the arithmetic behind a thirteen-token score']
+      ['Results','Keep the team’s rank in view.','A podium only helps the first three teams. I pinned the selected team’s rank above the list so players can check the leaders without losing their place. The ledger below explains their score.','Check the ledger',9,'Team standings and the selected team’s rank and balance']
     ]
   },
   quest: {
