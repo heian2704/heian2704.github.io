@@ -78,7 +78,7 @@
 .snow .room,.paid{text-align:center;padding:9cqw 0;background:#eaf9fd}
 .room strong{display:block;margin-top:2cqw}
 .paid{color:#106347;background:#e6faf1;font-size:7cqw;font-weight:800}
-.stock,.roster,.years,.wardrobe,.inventory,.history{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.stock,.roster,.years,.wardrobe,.history{display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
 .stock,.history{grid-template-columns:repeat(3,1fr);gap:2cqw}
 .snow .app .stock .choice,.stock-check{background:#a5daf0;font-size:4cqw;display:grid;justify-items:center;align-content:center;padding:4cqw 1cqw;gap:1cqw;border:0}
 .stock img,.stock-check img{height:21cqw;object-fit:contain}
@@ -119,8 +119,8 @@
 .student img{width:100%;display:block}
 .identity .student{width:23cqw;height:25cqw;overflow:hidden;border-radius:5cqw;background:#eee}
 .identity img{mix-blend-mode:multiply}
-.student.glasses:after,.student.hat:after{content:"";position:absolute;left:40%;top:10.5%;width:24%;height:6%;background:url(screens/frames.webp) center / 100% 100%;mix-blend-mode:multiply;transform:rotate(-12deg)}
-.student.hat:after{width:48%;height:16%;left:24%;top:-4%;background-image:url(screens/sunhat.webp);transform:rotate(-5deg)}
+.student.glasses:after,.student.hat:after{content:"";position:absolute;left:43%;top:11.6%;width:23%;height:4.3%;background:url(screens/glasses-front.svg) center / 100% 100%;transform:rotate(-12deg)}
+.student.hat:after{width:57%;height:20%;left:25%;top:-7%;background-image:url(screens/sunhat-cutout.webp);transform:rotate(8deg)}
 .years img,.wardrobe img{display:block;margin:auto;width:100%;height:32cqw;object-fit:contain}
 .quest .app .years button{background:#dadada;font-size:3.7cqw;border-radius:1cqw}
 .years b{display:block;font-size:5.7cqw;margin:2cqw 0}
@@ -133,7 +133,7 @@
 .term-tabs button{text-decoration:none;border-radius:2cqw;background:#f5effb}
 .term-tabs button[aria-pressed=true]{background:var(--primary);color:white}
 .quest .grades-open,.quest .grades-open .app-content{gap:4cqw}
-.grades-open .chapter-back{position:absolute;top:5.4cqw;left:3cqw;width:12cqw;min-height:12cqw;background:none;color:var(--primary);font-size:6cqw}
+.quest .chapter-back{position:absolute;top:5.4cqw;left:3cqw;width:12cqw;min-height:12cqw;background:none;color:var(--primary);font-size:6cqw}
 .grades-open .term-tabs{background:#f3eff9;padding:1cqw;border-radius:3cqw;gap:1cqw}
 .grades-open .term-tabs button{min-height:11cqw;background:none;color:#5b4e6b}
 .grades-open .term-tabs button[aria-pressed=true]{background:white;color:#54148b;box-shadow:0 .4cqw 1.5cqw #36155c25}
@@ -149,11 +149,38 @@
 .subject progress{grid-column:1/-1;height:.7cqw;margin:0;background:#eeeaf3;border-radius:1cqw;overflow:hidden}
 .subject progress::-webkit-progress-value{background:#aa76dd}
 .subject progress::-moz-progress-bar{background:#aa76dd}
-.xp{background:linear-gradient(90deg,#8134cf 50%,#d9b6ff 50%);padding:1.5cqw 4cqw;color:white;font-weight:bold;border-radius:5cqw}
-.inventory{grid-template-columns:repeat(4,1fr)}
-.inventory>*{background:#eee;width:100%;aspect-ratio:1;object-fit:contain}
-.wardrobe img{height:17cqw;mix-blend-mode:multiply}
-.wardrobe span{display:block;font-weight:500}
+.quest :is(#screen-3,#screen-4,#screen-5) .app-content{gap:4cqw}
+.fitting{position:relative;display:grid;place-items:center;height:90cqw;isolation:isolate;background:radial-gradient(ellipse 24cqw 3cqw at 50% 95%,#56228232,transparent)}
+.fitting:before{content:"";position:absolute;width:72cqw;aspect-ratio:1;z-index:-1;background:linear-gradient(#eee1ff,#fbf8ff);border-radius:50%}
+.fitting:after{content:"✦";position:absolute;top:12%;left:18%;font-size:7cqw;color:#ac77ed;text-shadow:52cqw 18cqw #bd90f6,3cqw 42cqw #d1affc,46cqw -5cqw #ffbe38}
+.fitting .student{width:47cqw}
+.student-name{font-size:6.6cqw;font-weight:800;text-align:center;letter-spacing:-.04em;line-height:1.2}
+.student-name span,.wardrobe span{display:block;font-size:4cqw;color:#675879;font-weight:600;margin-top:1.2cqw;letter-spacing:0}
+.level,.checkout-line,.look-summary{font-weight:700;color:#4f2376}
+.level progress{height:3.4cqw;border-radius:4cqw;overflow:hidden}
+.level progress::-webkit-progress-bar{background:#ede3fc}
+.level progress::-webkit-progress-value{border-radius:4cqw;background:linear-gradient(90deg,#7421bc,#a66be9)}
+.wallet,.closet-heading,.outfit{display:flex;align-items:center;gap:2cqw}
+.wallet{background:#f1e8ff;color:#581c92;font-size:4cqw;padding:1.8cqw 3cqw;border-radius:9cqw;font-weight:800}
+.outfit,.look-summary{border-block:1px solid #e7dfef;padding:3cqw 0}
+.outfit>div{width:15cqw;height:15cqw;display:grid;place-items:center;background:#f6f4fa;border-radius:3cqw}
+.outfit img{width:90%}
+.outfit b{display:block}
+.outfit .wallet{margin-left:auto}
+.closet-heading{justify-content:space-between;font-size:5cqw}
+.quest .wardrobe .choice{position:relative;background:#faf8fc;border-color:#e1daea;font-size:4.5cqw}
+.quest .wardrobe .choice[aria-pressed=true]{background:#f6efff;color:#521389;box-shadow:inset 0 0 0 2px #8731d5}
+.flow-board.quest .wardrobe .choice[aria-pressed=true]:after{content:"✓";display:grid;place-items:center;position:absolute;top:2cqw;right:2cqw;border-radius:50%;background:#7421bc;color:white;width:6cqw;height:6cqw;font-size:3.8cqw}
+.wardrobe img{height:18cqw;margin:2cqw auto}
+.checkout-line{padding:2cqw 0}
+.look-status{align-self:center;color:#5c219d;background:#eee4ff;padding:1.4cqw 4cqw;border-radius:10cqw;font-weight:800}
+.look-summary{display:grid;gap:2cqw}
+.quest #screen-5 .fitting{background:none;overflow:hidden;border-radius:50%;height:84cqw;width:84cqw;align-self:center}
+.quest #screen-5 .fitting:before{width:100%;background:radial-gradient(circle,#dec7fe,transparent 70%),repeating-conic-gradient(#f8f2ff 0 12deg,#f0e6ff 12deg 24deg)}
+.quest #screen-5 .student{width:111cqw;position:absolute;top:11cqw;left:-18cqw}
+.quest #screen-5 .student.hat{top:20cqw}
+.quest #screen-5 .fitting:after{left:12%;top:34%;text-shadow:58cqw 6cqw #ae75e3,9cqw -17cqw #ffb72e}
+.quest #screen-5 .app-content{gap:3cqw}
 .tow .app-content{font-size:4.3cqw}
 .tow .app strong{font-size:6.6cqw;letter-spacing:-.025em}
 .tow .app .product-photo{height:42cqw}
