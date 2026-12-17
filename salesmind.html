@@ -30,8 +30,8 @@
       </dl>
     </div>
     <figure class="sm-cover">
-      <a href="home.webp"><img src="home.webp" width="2160" height="1104" alt="Desktop homepage showing the AI agent’s reply beside the strategy call button"></a>
-      <a href="screens/sm-home-mobile.webp"><img src="screens/sm-home-mobile.webp" width="780" height="1660" alt="SalesMind homepage on mobile"></a>
+      <a href="screens/site-home.webp"><img src="screens/site-home.webp" width="2160" height="1410" alt="SalesMind desktop homepage showing a prospect asking for a call"></a>
+      <a href="screens/site-home-mobile.webp"><img src="screens/site-home-mobile.webp" width="780" height="1688" alt="SalesMind mobile homepage with the booking button above the message"></a>
     </figure>
     <div class="study-links" role="navigation" aria-label="SalesMind chapters">
       <a href="#templates">Templates</a><a href="#design-system">Storybook</a><a href="#full-flow">Booking</a><a href="#booking">Experiments</a><a href="#tracking">Tracking Control</a><a href="#multica">Reporting</a><a href="#onboarding">Onboarding</a><a href="#discovery">Search</a>
@@ -40,36 +40,55 @@
       <h2>Showing what the agent actually does</h2>
       <div>
         <p>“AI sales agent” leaves a lot open to interpretation. Does it draft a reply for someone to approve, or can it carry on the conversation and arrange a meeting?</p>
-        <p>I used the first screen to answer that question. A prospect replies, the agent responds, and the conversation moves toward a call. I worked on the timing of the exchange and placed the booking button alongside it so visitors could act without waiting for the animation to finish.</p>
+        <p>I worked on the animated inbox beside the headline. Here, a prospect asks for a 30-minute call. On a phone, I put the booking button above the conversation so visitors can act without waiting for the whole exchange.</p>
         <p>My role grew from designing individual sections in Figma to building shared components and checking how the released pages performed in PostHog.</p>
       </div>
     </section>
     <section id="templates" class="sm-templates" aria-label="Website templates">
-      <h2>Page templates</h2>
+      <div class="template-heading"><h2>Inside the website</h2><small>SalesMind.ai / 17 Dec 2026</small></div>
       <div class="template-index" role="group" aria-label="Choose a page template"></div>
       <div class="template-pages" aria-live="polite">
+        <figure class="capture" data-page="Product">
+          <a href="screens/site-agent.webp"><img src="screens/site-agent.webp" alt="AI Sales Agent page on desktop with four product capabilities" loading="lazy"></a>
+          <a href="screens/site-agent-mobile.webp"><img src="screens/site-agent-mobile.webp" alt="Mobile product page with stacked calls to action" loading="lazy"></a>
+          <figcaption><strong>Two ways into the product</strong><p>Some buyers want a conversation. Others want to see how the agent works first. On mobile the two actions stack, with the quieter “See it work” option just below the booking button.</p><a class="text-link" href="https://sales-mind.ai/en/platform/ai-sales-agent">View product page ↗</a></figcaption>
+        </figure>
+        <figure class="capture" data-page="Services">
+          <a href="screens/site-services.webp"><img src="screens/site-services.webp" alt="Sales outsourcing overview and three service models" loading="lazy"></a>
+          <a href="screens/site-services-mobile.webp"><img src="screens/site-services-mobile.webp" alt="Mobile service overview with options above the illustration" loading="lazy"></a>
+          <figcaption><strong>Who runs the outreach?</strong><p>That question separates the three services. The short labels let buyers see their options before scrolling. The illustration moves below those choices when the screen narrows.</p><a class="text-link" href="https://sales-mind.ai/en/services">View services ↗</a></figcaption>
+        </figure>
         <figure class="capture" data-page="Directory">
-          <a href="screens/sm-integrations.webp"><img src="screens/sm-integrations.webp" alt="Integrations directory with the supported services listed beside the headline" loading="lazy"></a>
+          <a href="screens/site-directory.webp"><img src="screens/site-directory.webp" alt="Integrations directory with the supported services listed beside the headline" loading="lazy"></a>
+          <a href="screens/site-directory-mobile.webp"><img src="screens/site-directory-mobile.webp" alt="Mobile directory naming supported CRMs in the introduction" loading="lazy"></a>
           <figcaption><strong>Finding a familiar tool</strong><p>A buyer looking for HubSpot can scan the services beside the headline. The directory gives them a way to check compatibility before they commit to a call.</p><a class="text-link" href="https://sales-mind.ai/en/platform/integrations">View directory ↗</a></figcaption>
         </figure>
         <figure class="capture" data-page="HubSpot">
-          <a href="screens/sm-hubspot.webp"><img src="screens/sm-hubspot.webp" alt="HubSpot integration page showing CRM sync, availability and links to both products" loading="lazy"></a>
+          <a href="screens/site-hubspot.webp"><img src="screens/site-hubspot.webp" alt="HubSpot integration showing CRM sync, availability and links to both products" loading="lazy"></a>
+          <a href="screens/site-hubspot-mobile.webp"><img src="screens/site-hubspot-mobile.webp" alt="Mobile HubSpot integration with availability above the buttons" loading="lazy"></a>
           <figcaption><strong>Landing directly from search</strong><p>Someone arriving from Google might never see the directory. I rewrote the search titles to name the integration and its purpose. Here, “HubSpot LinkedIn Integration” and “CRM Sync” also appear in the page heading.</p><a class="text-link" href="https://sales-mind.ai/en/platform/integrations/hubspot">View HubSpot page ↗</a></figcaption>
         </figure>
         <figure class="capture" data-page="Pricing">
-          <a href="pricing.webp"><img src="pricing.webp" alt="Pricing comparison for Done With You, Done For You and White Label" loading="lazy"></a>
-          <figcaption><strong>Comparing service models</strong><p>The first decision is who runs the outreach. I kept the plans side by side on desktop and used the same position for each call to action so buyers can compare what’s included.</p><a class="text-link" href="#pricing">How I tested pricing ↓</a></figcaption>
+          <a href="screens/site-pricing.webp"><img src="screens/site-pricing.webp" alt="Pricing comparison for Done With You, Done For You and White Label" loading="lazy"></a>
+          <a href="screens/site-pricing-mobile.webp"><img src="screens/site-pricing-mobile.webp" alt="Mobile pricing with Done For You shown first" loading="lazy"></a>
+          <figcaption><strong>Which plan comes first?</strong><p>On desktop, Done For You sits in the middle of three plans. On mobile, it appears first. That change in reading order is one reason I check each pricing variant on a phone.</p><a class="text-link" href="https://sales-mind.ai/en/pricing">View pricing ↗</a></figcaption>
         </figure>
         <figure class="capture" data-page="Article">
-          <a href="screens/sm-article.webp"><img src="screens/sm-article.webp" alt="Article opening with category, date, summary and reading time" loading="lazy"></a>
+          <a href="screens/site-article.webp"><img src="screens/site-article.webp" alt="Article opening with category, date, summary and reading time" loading="lazy"></a>
+          <a href="screens/site-article-mobile.webp"><img src="screens/site-article-mobile.webp" alt="Long headline, summary and author in one mobile column" loading="lazy"></a>
           <figcaption><strong>Giving a long headline room</strong><p>I reused the section heading for the category, date, title and summary. On desktop I placed sharing controls and a contents rail beside the article. On mobile the text gets the full column.</p><a class="text-link" href="https://sales-mind.ai/en/blog/post/ai-sales-funnel">Read the article ↗</a></figcaption>
         </figure>
         <figure class="capture" data-page="FAQ">
-          <a href="screens/sm-faq.webp"><img src="screens/sm-faq.webp" alt="FAQ page with search, topic filters and expandable questions" loading="lazy"></a>
+          <a href="screens/site-faq.webp"><img src="screens/site-faq.webp" alt="FAQ page with search, topic filters and expandable questions" loading="lazy"></a>
+          <a href="screens/site-faq-mobile.webp"><img src="screens/site-faq-mobile.webp" alt="Mobile FAQ with wrapped category filters above questions" loading="lazy"></a>
           <figcaption><strong>Answering a specific buying question</strong><p>Search helps a buyer who already knows what to ask. Topic filters help someone browsing. My work on the meeting guarantee focused on making the answer precise enough to stand on its own in search results.</p><a class="text-link" href="https://sales-mind.ai/en/faq">View FAQ ↗</a></figcaption>
         </figure>
       </div>
     </section>
+    <dialog id="screen-viewer" aria-label="Screenshot viewer">
+      <div><a target="_blank" rel="noopener">Original ↗</a><button data-zoom>Zoom in</button><button data-close autofocus>Close ×</button></div>
+      <div class="screen-viewport" tabindex="0"><img alt=""></div>
+    </dialog>
     <section id="design-system" class="system-study">
       <small>Design system / Figma to production</small>
       <h2>One button, thirteen languages</h2>

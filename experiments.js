@@ -16,6 +16,31 @@ function showPage(index) {
 }
 showPage(0);
 
+const viewer = document.querySelector('#screen-viewer');
+const preview = viewer.querySelector('img');
+const zoom = viewer.querySelector('[data-zoom]');
+const viewport = viewer.querySelector('.screen-viewport');
+function setZoom(enlarge) {
+  viewport.classList.toggle('enlarged', enlarge);
+  viewport.scrollTo(0,0);
+  zoom.textContent = enlarge ? 'Fit to screen' : 'Zoom in';
+}
+zoom.onclick = () => setZoom(!viewport.classList.contains('enlarged'));
+preview.onclick = zoom.onclick;
+viewer.querySelector('[data-close]').onclick = () => viewer.close();
+document.querySelectorAll('.sm-cover a, .capture > a').forEach(link=>{
+  link.addEventListener('click',event=>{
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const source = link.querySelector('img');
+    preview.src = link.href;
+    preview.alt = source.alt;
+    viewer.querySelector('a').href = link.href;
+    viewer.showModal();
+    setZoom(false);
+  });
+});
+
 const setup = document.querySelector('.setup-grid');
 const val = id => get(id).value;
 let alternate = false;
