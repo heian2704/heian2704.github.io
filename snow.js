@@ -9,8 +9,23 @@ const money=n=>`${n} token${n===1?'':'s'}`;
 const pad=n=>String(n).padStart(2,'0');
 const time=t=>`${pad(Math.floor(t/60))}:${pad(t%60)}`;
 const text=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+// Trades already completed in the sample room. Stock is the remaining inventory.
+function sampleOrders(budget) {
+  const orders={};
+  for(const [id,scissors,paper,pencil,paid] of [
+    [2,0,0,1,5],[3,0,1,0,0],[4,0,1,0,5],[5,1,0,0,0],
+    [6,0,0,1,3],[7,1,1,0,0],[8,0,1,0,3],[9,0,0,1,0],
+    [10,1,0,1,0],[11,1,1,1,0],[12,1,2,0,0]
+  ]){
+    const items=[scissors,paper,pencil];
+    const spent=items.reduce((sum,n,i)=>sum+n*supplies[i][2],0);
+    if(spent<=budget)orders[id]={items,spent,paid,submitted:paid>0,collected:true};
+  }
+  return orders;
+}
 export const snowState=()=>({
-  count:12,budget:10,team:1,joined:true,stock:[8,32,5],price:5,orders:{},page:0,rankPage:0,
+  count:12,budget:10,team:1,joined:true,stock:[8,32,5],price:5,orders:sampleOrders(10),page:0,rankPage:0,
+  traded:false,
   seconds:[180,120],running:-1,confirm:false,round:1,rounds:4,notes:['',''],draft:['',''],
   code:'0123',player:'Pied Piper',blankcode:'',blankplayer:'',gallery:1,returnTo:14,role:'',error:'',duration:[180,120],
   trail:[],zoom:false,confirmPayment:false,confirmRound:false,rankTarget:0
@@ -18,14 +33,21 @@ export const snowState=()=>({
 function account(s,id=s.team) {
   return s.orders[id]??={items:[0,0,0],spent:0,paid:0,submitted:false,collected:false};
 }
+function balance(s,id) {
+  const order=s.orders[id];
+  return s.budget-(order?.spent||0)+(order?.paid||0);
+}
 function standings(s) {
   const list=Array.from({length:s.count},(_,i)=>{
-    const id=i+1,order=s.orders[id];
-    const total=s.budget-(order?.spent||0)+(order?.paid||0);
+    const id=i+1,total=balance(s,id);
     return {id,total};
   }).sort((a,b)=>b.total-a.total);
   list.forEach((entry,i)=>entry.rank=i && list[i-1].total===entry.total?list[i-1].rank:i+1);
-  return list;
+  const waiting=list.every(({id})=>!s.orders[id]?.spent&&!s.orders[id]?.paid);
+  const mine=list.find(t=>t.id===s.team);
+  const tied=list.some(t=>t.id!==s.team&&t.rank===mine.rank);
+  const position=waiting?'Awaiting first trade':`${tied?'Tied ':''}#${mine.rank} of ${s.count}`;
+  return {list,mine,position,waiting};
 }
 const field=(label,id,value,min,max,unit='')=>`<label class="setting">${label}<input type="number" inputmode="numeric" data-setting="${id}" value="${value}" min="${min}" max="${max}" required><span>${unit}</span></label>`;
 const roleTabs=role=>`<div class="roles">${['Host','Player'].map(r=>btn(`role:${r}`,r,`aria-pressed="${role===r}"`)).join('')}</div>`;
@@ -47,23 +69,21 @@ function roster(s,mode) {
   const ids=Array.from({length:s.count},(_,i)=>i+1);
   return `<div class="line"><b>Team list</b><select data-jump aria-label="Find team">${ids.map(n=>`<option value="${n}" ${n===s.team?'selected':''}>${team(n)}</option>`).join('')}</select></div>
     <div class="teams ${mode}">${ids.slice(start,start+size).map(id=>{
-      const order=s.orders[id],selected=id===s.team && (mode!=='join'||s.joined);
+      const selected=id===s.team && (mode!=='join'||s.joined);
       const title=mode==='join'?(selected?'Leave':'Join'):mode==='shop'?'':`Code ${pad(id)}`;
-      return btn(`${mode}:${id}`,`<span>${team(id)}<b>${title}</b></span><span>${mode==='shop'?'●':mode==='join'&&selected?text(s.player||'Player'):'● Wallet'}<b>${money(s.budget-(order?.spent||0)+(order?.paid||0))}</b></span>`,`aria-pressed="${selected}"`);
+      return btn(`${mode}:${id}`,`<span>${team(id)}<b>${title}</b></span><span>${mode==='shop'?'':mode==='join'&&selected?text(s.player||'Player'):'Wallet'}<b>${money(balance(s,id))}</b></span>`,`aria-pressed="${selected}"`);
     }).join('')}</div>
     ${s.count>size?`<div class="paging">${btn(`page:${start-size}`,'←',`aria-label="Previous teams" ${start?'':'disabled'}`)}${start+1}–${Math.min(start+size,s.count)} of ${s.count}${btn(`page:${start+size}`,'→',`aria-label="Next teams" ${start+size>=s.count?'disabled':''}`)}</div>`:''}`;
 }
 const rankSize=6;
 function ranking(s) {
-  const list=standings(s),mine=list.find(t=>t.id===s.team),order=account(s);
-  const tied=list.filter(t=>t.rank===mine.rank).length;
-  const allTied=tied===s.count;
+  const {list,mine,position,waiting}=standings(s),order=account(s);
   const pages=Math.ceil(s.count/rankSize),start=s.rankPage*rankSize;
   const tile=({id,rank,total})=>btn(`gallery:${id}`,
-    `<span>${allTied?'·':rank}</span><span>${team(id)}</span><b>${total}</b><span aria-hidden="true">›</span>`,
-    `class="${id===s.team?'mine':''} ${id===s.rankTarget?'found':''}" aria-label="Open ${team(id)} gallery, rank ${rank}, ${money(total)}${id===s.team?', your team':''}"`);
+    `<span>${waiting?'·':rank}</span><span>${team(id)}</span><b>${total}</b><span aria-hidden="true">›</span>`,
+    `class="${id===s.team?'mine':''} ${id===s.rankTarget?'found':''}" aria-label="Open ${team(id)} gallery, ${waiting?'unranked':'rank '+rank}, ${money(total)}${id===s.team?', your team':''}"`);
   return `<details class="rank-summary">
-      <summary><span>${team(s.team)}<small>${allTied?'All teams tied':`${tied>1?'Tied ':''}#${mine.rank} of ${s.count}`}</small></span><b>${money(mine.total)}</b></summary>
+      <summary><span>${team(s.team)}<small>${position}</small></span><b>${money(mine.total)}</b></summary>
       <div>${s.budget} start − ${order.spent} spent + ${order.paid} earned</div>
     </details>
     <div class="rank-tools">${btn('mine','My team')}<select data-find-rank aria-label="Find team in standings"><option value="">Find team</option>${Array.from({length:s.count},(_,i)=>`<option value="${i+1}" ${s.rankTarget===i+1&&i+1!==s.team?'selected':''}>${team(i+1)}</option>`).join('')}</select></div>
@@ -82,15 +102,13 @@ function gallery(s,flake) {
     <label class="gallery-picker">View team<select data-gallery>${Array.from({length:s.count},(_,i)=>`<option value="${i+1}" ${s.gallery===i+1?'selected':''}>${team(i+1)}</option>`).join('')}</select></label>`;
 }
 function results(s) {
-  const list=standings(s),mine=list.find(t=>t.id===s.team),order=account(s);
-  const tied=list.filter(t=>t.rank===mine.rank).length;
-  const rank=tied===s.count?'All teams tied':`${tied>1?'Tied ':''}#${mine.rank} of ${s.count}`;
-  return `<div class="round-hero">${image('room-logo')}<span>Round ${s.round} of ${s.rounds}</span><b>${money(mine.total)}</b><span>${team(s.team)} · ${rank}</span></div>
+  const {mine,position}=standings(s),order=account(s);
+  return `<div class="round-hero">${image('room-logo')}<span>Round ${s.round} of ${s.rounds}</span><b>${money(mine.total)}</b><span>${team(s.team)} · ${position}</span></div>
     <div class="round-ledger">${line('Starting balance',s.budget)}${line('Supplies',order.spent?'−'+order.spent:0)}${line('Snowflake award',order.paid?'+'+order.paid:0)}</div>
     ${link(14,'View leaderboard ›')}`;
 }
 export function snow(s) {
-  const order=account(s),wallet=s.budget-order.spent+order.paid;
+  const order=account(s),wallet=balance(s,s.team);
   const logo=`<div class="snow-logo">${image('room-logo')}<strong>Snowflake</strong></div>`;
   const room=`<div class="room-fields"><label>Room code<input data-room="code" inputmode="numeric" maxlength="4" placeholder="0123"></label>
     <label>Your name<input data-room="player" maxlength="18" placeholder="Enter your name"></label><span role="status">${s.error||'Sample code: 0123'}</span></div>`;
@@ -112,7 +130,7 @@ export function snow(s) {
     ['Snowflake','Open shop',clock(s,1,true),'The shop illustration replaces the snowman when trading starts. The host can still adjust time and send a message.'],
     ['Shop',`View ${team(s.team)}`,'<b>Items</b>'+inventory(true)+roster(s,'shop'),'The host checks stock against physical supplies and picks the team at the counter.'],
     ['Team transfer',order.paid?'View leaderboard':s.confirmPayment?`Pay ${team(s.team)} · ${money(s.price)}`:'Review transfer',summary+flake+
-      `<b>${order.paid?'Paid':s.confirmPayment?'Confirm transfer':'Transfer to '+team(s.team)}</b><div class="awards">${[1,3,5].map(n=>btn(`award:${n}`,n,`aria-pressed="${s.price===n}" ${order.paid?'disabled':''}`)).join('')}</div>
+      `<b>${order.paid?'Paid':s.confirmPayment?'Confirm transfer':'Transfer to '+team(s.team)}</b><div class="awards">${[1,3,5].map(n=>btn(`award:${n}`,n,`aria-pressed="${(order.paid||s.price)===n}" ${order.paid?'disabled':''}`)).join('')}</div>
       ${line(order.paid?'Balance':'After transfer',money(wallet+(order.paid?0:s.price)))}<b>Notifications</b>${banner}${s.confirmPayment?btn('cancelPay','Cancel transfer'):order.spent&&!order.collected?btn('collect','Confirm pickup'):''}`,'Check the team, award and new balance before confirming payment. Handing over supplies is a separate action.'],
     ['Join a room','Join a room',logo+roleTabs('Player')+room,'A player enters a room code and a name. The sample details can be edited.'],
     ['Enter room','Join a room',logo+roleTabs('Player')+room.replaceAll('data-room="','data-room="blank'),'A missing code or name is flagged before the player enters the lobby.'],
@@ -224,7 +242,7 @@ export function snowFields(grid,s,render) {
 }
 function locateRank(s,id) {
   s.rankTarget=id;
-  s.rankPage=id?Math.floor(standings(s).findIndex(t=>t.id===id)/rankSize):0;
+  s.rankPage=id?Math.floor(standings(s).list.findIndex(t=>t.id===id)/rankSize):0;
 }
 export function snowAction({button,i,state:s,grid,visit:show,render}) {
   const [action,value]=button.dataset.snow?.split(':')||['next'];
@@ -257,13 +275,14 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
       case 1:return visit(s.role==='Host'?3:9);
       case 2:{
         const values=Object.fromEntries([...button.closest('.app').querySelectorAll('[data-setting]')].map(input=>[input.dataset.setting,Number(input.value)]));
-        if(values.budget!==s.budget && Object.values(s.orders).some(o=>o.spent||o.paid)){
+        if(values.budget!==s.budget && s.traded){
           const budget=grid.querySelector('[data-setting=budget]');
           budget.setCustomValidity('Start a new round before changing the budget after a trade.');
           budget.reportValidity();
           budget.oninput=()=>budget.setCustomValidity('');
           return;
         }
+        if(values.budget!==s.budget && s.round===1)s.orders=sampleOrders(values.budget);
         s.budget=values.budget;
         s.count=values.count;
         s.rounds=values.rounds;
@@ -288,7 +307,7 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
         return visit(5);
       case 7:
         if(!order.paid && !s.confirmPayment){s.confirmPayment=true;break}
-        if(!order.paid)order.paid=s.price;
+        if(!order.paid){order.paid=s.price;s.traded=true}
         locateRank(s,s.team);
         return visit(14);
       case 8:case 9:{
@@ -312,7 +331,7 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
         if(!s.confirmRound){s.confirmRound=true;break}
         run(s,-1,grid);
         if(s.round===s.rounds){Object.assign(s,snowState());return show(0)}
-        s.round++;s.seconds=[...s.duration];s.confirm=false;s.notes=['',''];s.orders={};
+        s.round++;s.seconds=[...s.duration];s.confirm=false;s.notes=['',''];s.orders={};s.traded=false;
         s.trail=[3];s.confirmRound=false;locateRank(s,0);
         return show(3);
       default:return visit(i+1);
@@ -338,7 +357,8 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
     case 'buy':{
       s.confirmPayment=false;
       const price=supplies[n][2];
-      if(s.stock[n]>0 && s.budget-order.spent+order.paid>=price) {
+      if(s.stock[n]>0 && balance(s,s.team)>=price) {
+        s.traded=true;
         s.stock[n]--;
         order.items[n]++;
         order.spent+=price;
