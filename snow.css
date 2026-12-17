@@ -49,7 +49,6 @@
 .teams.shop,.others{grid-template-columns:repeat(2,minmax(0,1fr))}
 .snow .teams.shop button{gap:1cqw;padding:2cqw 3cqw}
 .snow :is(#screen-5,#screen-6,#screen-12,#screen-13) .app{background:linear-gradient(#afe3f3 0 35%,white 35%);gap:1cqw}
-.snow :is(#screen-5,#screen-6,#screen-12,#screen-13) .app-title{text-align:left;font-size:7.8cqw;font-weight:650}
 .snow .app:has(.dial) .app-content{gap:2cqw}
 .clock-head span{margin-right:auto}
 .snow .clock-head button{font-size:4cqw;background:transparent;padding:0 1cqw;min-height:11cqw;text-decoration:underline}
@@ -74,10 +73,23 @@
 .snow :is(#screen-15,#screen-17) .app{background:linear-gradient(#afe3f3 0 43%,white 43%);gap:3cqw}
 .snow :is(#screen-15,#screen-17) .app-content{gap:3cqw}
 .snow .leaders button,.snow .others button{display:flex;justify-content:space-between;align-items:center;min-height:14cqw;padding:2cqw 3cqw}
-.snow .leaders button:first-child:after{content:'★';color:#a66400}
 .snow .leaders b{margin-left:auto}
 .snow .others button{font-size:3.8cqw;padding:2cqw;gap:.6cqw}
 .snow .app .mine{outline:2px solid var(--primary)}
 .snow .app .gallery-strip button{padding:0;background:none;overflow:hidden}
 .gallery-strip img{width:100%;height:46cqw;object-fit:cover}
 .gallery-strip button:only-child img{height:110cqw;object-fit:contain}
+.snow-nav{position:absolute;inset:4cqw 3cqw auto;display:flex;justify-content:space-between;pointer-events:none}
+.snow .snow-nav button{display:flex;align-items:center;justify-content:center;gap:1cqw;min-width:44px;min-height:max(44px,15cqw);padding:0 1cqw;background:transparent;color:#104966;pointer-events:auto;font-weight:700;font-size:4.1cqw}
+.snow-nav button span{font:400 8cqw/.9 Arial,sans-serif;margin-top:-1cqw}
+.flow-board.snow .app:has(.snow-nav) .app-title{text-align:center;font-size:5.8cqw;line-height:1.25;letter-spacing:-.035em}
+.snow .app:has(.snow-nav) .app-content{margin-top:1cqw}
+.snow .app:has(.room-fields) .snow-logo img{width:43cqw}
+.snow .app:has(.room-fields) .snow-logo{margin-bottom:2cqw}
+.snow .app:has(.room-fields) .app-content{margin-top:10cqw}
+.snow .round-check{display:grid;gap:5cqw;padding:6cqw;background:white;border-radius:4cqw}
+.snow .round-check b{font-size:6cqw}
+.snow #screen-17 .app:has(.round-check) .app-next{background:#9e3022;color:white}
+.snow #screen-8 .app-content{gap:3cqw}
+.snow #screen-8 .app-content>img[alt^=Paper]{height:50cqw}
+.snow #screen-8 .app:has([data-snow=cancelPay]) .app-next{background:#11618a;color:white}

@@ -258,8 +258,10 @@ function visit(index) {
   render();
   phones.forEach((phone,i)=>phone.querySelector('.device').classList.toggle('current-phone',i===index));
   const active = phones[index];
-  if (key==='snow') active.querySelector('.app').scrollTop=0;
-  active.querySelector('.app-next').focus({preventScroll:true});
+  if (key==='snow') {
+    active.querySelector('.app').scrollTop=0;
+    active.focus({preventScroll:true});
+  } else active.querySelector('.app-next').focus({preventScroll:true});
   active.querySelector('.device').scrollIntoView({block:'center'});
 }
 function advance(i) {
