@@ -59,6 +59,10 @@ nav .button{padding:10px 19px}
 .featured{display:grid;grid-template-columns:59% 41%;border-block:1.5px solid;padding-block:32px}
 .visual{position:relative;overflow:hidden;display:grid;place-items:center;background:#eeeae4;isolation:isolate}
 .featured .visual{padding:9% 6%;background:#241f2b}
+.onboarding-feature{border-top:0}
+.onboarding-feature .visual{padding:0;background:#f4f5f7}
+.onboarding-feature img{width:100%;transition:transform .4s}
+.onboarding-feature:hover img{transform:scale(1.025)}
 .browser{width:100%;border-radius:6px;overflow:hidden;background:#37313d;box-shadow:0 16px 40px #10091880;transition:transform .4s}
 .browser div{color:#eae6f5;font:11px monospace;padding:10px 14px;text-align:center}
 .browser i{float:left;width:7px;height:7px;border-radius:100%;background:#aaa3bd;margin:3px 4px 0 0}

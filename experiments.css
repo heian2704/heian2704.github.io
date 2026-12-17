@@ -91,7 +91,7 @@ html:has(#screen-viewer[open]){overflow:hidden}
 .popup-preview{background:var(--sm-panel);color:white;border-radius:19px;box-shadow:0 16px 30px #16141824;overflow:hidden;width:100%}
 .product-brand{font-weight:800;font-size:20px;letter-spacing:-.035em}
 .product-brand i{border-radius:50%;width:12px;height:12px;background:var(--sm-pink)}
-.setup-grid :focus-visible{outline:2px solid white;outline-offset:3px}
+
 .tracking-demo{grid-template-columns:1fr 1fr;gap:5%;align-items:center;background:var(--accent);padding:clamp(24px,4vw,56px)}
 .tracking-copy{padding:0}
 .popup-preview{background:radial-gradient(at 100% 0,#593124,transparent 51%),radial-gradient(at 0 100%,#542817,transparent 48%),#0f0a16;border:1px solid #464047}
@@ -150,26 +150,3 @@ html:has(#screen-viewer[open]){overflow:hidden}
   .popup-body small{font-size:10px}
   .test-actions button{font-size:13px;padding:10px}
 }
-.setup{border-top:2px solid;background:var(--accent);padding:clamp(14px,3vw,32px);margin:40px 0}
-.setup h2{font-size:clamp(32px,4vw,48px);margin:16px 0}
-.setup>p{max-width:720px;font-size:17px}
-.setup-grid{counter-reset:step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.setup-grid h3{grid-column:1/-1;margin:26px 0 4px;border-top:1px solid;padding-top:22px;font-size:26px}
-.setup-grid article{counter-increment:step;display:flex;flex-direction:column;gap:14px;padding:20px;background:var(--sm-panel);color:white;border-radius:12px;overflow-wrap:anywhere}
-.setup-grid article:before{content:'SalesMind    /    ' counter(step,decimal-leading-zero) ' of 13';font:700 12px monospace;white-space:pre;color:#c6c3c8}
-.setup-grid article strong{color:white;letter-spacing:-.03em;font-size:21px;line-height:1.22}
-.setup-grid article p,.setup-grid label,.setup-line,.setup-grid a{font-size:14px;line-height:1.55;color:#e4deef}
-.setup-grid :is(select,textarea,button),.setup-line{display:block;background:#29262c;color:white;border:1px solid #79757d;border-radius:9px;font-weight:600;padding:11px;width:100%;font-size:14px;line-height:1.45}
-.setup-grid :is(select,textarea){margin-top:5px;font-family:inherit;scroll-margin-top:100px}
-.setup-grid textarea{resize:vertical}
-.setup-grid button{background:white;color:var(--sm-panel);font-weight:800;margin-top:auto}
-.setup-grid #launch{background:var(--sm-action);color:white;border-color:transparent}
-.setup-grid button:hover{box-shadow:0 0 0 2px var(--sm-pink)}
-.setup-grid a{text-decoration:underline}
-.setup-grid article:first-of-type,.setup-grid article:nth-of-type(5){grid-column:1/-1}
-@media(min-width:901px){
-  .setup-grid article:first-of-type,.setup-grid article:nth-of-type(5){display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center}
-  .setup-grid article:is(:first-of-type,:nth-of-type(5)):before{grid-column:1/-1}
-}
-@media(max-width:900px){.setup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.setup-grid{grid-template-columns:minmax(0,1fr)}}
