@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOWAY | Hein Thant</title>
+  <meta name="description" content="Follow a roadside assistance request in Thailand from vehicle details to the completed service record.">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="icon" href="mark.svg">
+  <script type="module" src="studio.js"></script>
+</head>
+<body>
+  <header><nav class="wrap">
+    <a class="brand" href="./"><img src="mark.svg" alt="">Hein Thant</a>
+    <a href="./#work">All work</a>
+    <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
+  </nav></header>
+  <main class="wrap case toway story">
+    <small>05 / 06 · UX research · Service design</small>
+    <h1>TOWAY<span>.</span></h1>
+    <p>I designed a roadside assistance service for Thailand. Customers enter their breakdown details once, even when dispatch needs to find a replacement truck.</p>
+    <div class="role"><b>Service prototype</b> UX designer &amp; researcher · 4 weeks · Thailand</div>
+    <div class="story-links"><a class="button" href="#full-flow">Follow the full request ↓</a><a href="#process">Design decisions ↓</a></div>
+    <img class="showcase" src="screens/tow-cover.webp" width="1800" height="1120" alt="The pickup, dispatcher and assigned driver views of one job">
+    <section class="project-story" id="story">
+      <small>Service design / Thailand</small>
+      <h2>The wait between a request and an assigned truck</h2>
+      <p>A towing service can acknowledge a call before it knows which truck is available. During that wait, the customer has little information to help them decide whether to stay on the line or contact another provider.</p>
+      <p>I spent four weeks designing a prototype for a 24-hour roadside assistance service. I used one breakdown to map the information each person needs, from the initial pickup request to the customer’s receipt.</p>
+      <h3>Designing for three different decisions</h3>
+      <p>The customer needs to know where to wait. The dispatcher needs to identify unassigned jobs. The tow operator needs the vehicle type, destination and fee before accepting. I gave each role a different view of the same service record.</p>
+      <a class="text-link" href="#lessons">How I handled ambiguous pickup locations ↓</a>
+    </section>
+    <section class="design-evidence" aria-label="Service blueprint">
+      <div><small>Service blueprint / Reassignment</small>
+        <h3>Dispatch takes over after a declined job</h3>
+        <p>I mapped what each person can see and who can act. A customer can correct a gate before sending a request. Only dispatch can offer it to another truck. That distinction determines who sees a button and who sees a status update.</p>
+        <p>In this example, the first operator declines. The second accepts. The entrance, destination and fee travel with request #234.</p>
+      </div>
+      <div><table class="points"><caption>Request #234 · Handoffs by role</caption>
+        <thead><tr><th>Stage</th><th>Customer</th><th>Dispatch</th><th>Operator</th></tr></thead>
+        <tbody><tr><th>Request</th><td>Send pickup</td><td>Offer job</td><td>Review fee</td></tr>
+        <tr><th>Decline</th><td>See search status</td><td>Reassign</td><td>Mai declines</td></tr>
+        <tr><th>Accept</th><td>See ETA</td><td>Track job</td><td>Nok accepts</td></tr>
+        <tr><th>Pickup</th><td>Check truck</td><td>Monitor</td><td>Check car</td></tr></tbody>
+      </table></div>
+    </section>
+    <section class="flow-board tow" id="full-flow" data-journey="tow">
+      <small>Interactive walkthrough · Sample trip</small>
+      <h2>Follow request #234.</h2>
+      <p>Each role has its own screens. Follow the buttons to see the handoffs, or start with the operator and decline the first job. Check what changes for dispatch and what the customer keeps.</p>
+    </section>
+    <section class="project-story" id="lessons">
+      <small>What I learned / Service design</small>
+      <h2>Two entrances can share a street address</h2>
+      <p>The sample pickup on Sukhumvit Road has a main entrance and an east gate. A customer and a truck could reach the correct address and still miss each other.</p>
+      <p>I paired the map pin with a named entrance. The selected gate appears on the dispatcher’s ticket and the operator’s pickup screen, including when a replacement takes the job.</p>
+      <p>I used the same check for each field in the request: who needs this information, at what point, and does it survive a reassignment? The vehicle plate, for example, becomes especially useful at pickup when several similar cars are parked together.</p>
+      <a class="text-link" href="#screen-2">Change the pickup and follow it through the job ↗</a>
+    </section>
+    <section class="verdict" id="process"><small>Proposed usability test</small><h2>Testing reassignment and vehicle identification</h2>
+      <p>I’d ask a participant to request help from an unfamiliar exit and simulate a declined job. Can they tell who is responsible for the next step? I’d also test a dropped connection with dispatch staff to see whether a retry creates a duplicate request.</p>
+      <p>For operators, I’d use two similar cars at the same entrance. I’d check whether the operator can identify the right vehicle and confirm the destination without calling dispatch.</p>
+      <a class="text-link" href="#screen-5">Try declining the first offer ↗</a>
+    </section>
+    <a class="next" href="kelapa.html"><small>Next project</small>Kelapa Studio →</a>
+  </main>
+  <footer><div class="wrap"><a class="email" href="mailto:heinthant2704@gmail.com">heinthant2704@gmail.com ↗</a></div></footer>
+</body>
+</html>

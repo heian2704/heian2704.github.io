@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snowflake Playground | Hein Thant</title>
+  <meta name="description" content="How I designed the host and player experience for a classroom trading game, from the supply shop to final standings.">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="snow.css">
+  <link rel="icon" href="mark.svg">
+  <script type="module" src="studio.js"></script>
+</head>
+<body>
+  <header><nav class="wrap">
+    <a class="brand" href="./"><img src="mark.svg" alt="">Hein Thant</a>
+    <a href="./#work">All work</a>
+    <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
+  </nav></header>
+  <main class="wrap case snowflake story">
+    <small>03 / 06 · Classroom game · iOS</small>
+    <h1>Snowflake Playground<span>.</span></h1>
+    <p>I designed and helped build an iOS app for a classroom trading game. Hosts manage the clock and record sales while teams buy supplies and fold paper snowflakes by hand.</p>
+    <div class="role"><b>Released on iOS</b> UX/UI &amp; iOS development · Team of 3 · 4 months</div>
+    <div class="story-links"><a class="button" href="#full-flow">Play the full round ↓</a><a href="#process">Design decisions ↓</a></div>
+    <img class="showcase" src="screens/snow-cover.webp" alt="Paper shop, craft timer and round results" width="1800" height="1120">
+    <section class="project-story" id="story">
+      <small>Classroom activity / Assumption University</small>
+      <h2>Keeping the game on paper</h2>
+      <p>In a design thinking exercise at my university, teams of five or six buy supplies with paper money. A student host pays $1, $3 or $5 for each finished snowflake, depending on its quality. The team with the highest profit wins.</p>
+      <p>The decisions I wanted to preserve were physical and social: whether to share scissors, how much paper to buy and how long to spend on a single piece. Recording those decisions in Excel took the host’s attention away from the teams at the counter.</p>
+      <h3>Dividing responsibility between the host and the app</h3>
+      <p>Over four months, I worked on UX, UI and iOS development in a team of three. I kept quality assessment with the host and assigned the repetitive work to the app. When the host selects a price, the app calculates the balance and adds the sale to the team’s history.</p>
+      <a class="text-link" href="#lessons">How the leaderboard changed ↓</a>
+    </section>
+    <section class="design-evidence" aria-label="Classroom scenario">
+      <div><small>Storyboard / Classroom simulation</small>
+        <h3>A missing $10 and a disputed score</h3>
+        <p>In our storyboard, one student loses the team’s money. Another loses track of the round. By the time the team argues about the balance, the host has no reliable record to check.</p>
+        <p>I turned those moments into three requirements: a team wallet, one clock visible on both devices and a transaction history that explains the score.</p>
+      </div>
+      <figure><img src="screens/snow-storyboard.webp" alt="Three illustrated scenes: lost team money, confusion about the round and a dispute between players." loading="lazy" width="2048" height="796"><figcaption>Problem scenario from the university project</figcaption></figure>
+    </section>
+    <section class="flow-board snow" id="full-flow" data-journey="snow">
+      <small>Interactive walkthrough · Sample round</small>
+      <h2>Play both sides of the counter.</h2>
+      <p>Room 0123 opens mid-game with sample trades and eight snowflakes for Team 01. As a player, <a class="text-link" href="#screen-18">upload photos</a> or try the samples. As the host, <a class="text-link" href="#screen-8">review a snowflake</a> and open History to check the payment.</p>
+    </section>
+    <section class="brief" id="process">
+      <div><small>Iteration / Round controls</small><h2>One tap could end the round for everyone.</h2>
+        <p>During development I changed the next-round control from a tap to a swipe to make it harder to trigger accidentally. The tradeoff is that a gesture can be hard to discover.</p>
+      </div>
+      <div class="decision-note">
+        <small>Timekeeper / Decision point</small>
+        <h3>Check before changing rounds</h3>
+        <p>Here, a second tap confirms the switch to the shop. The host can cancel and keep the craft clock running. The same action works with a keyboard.</p>
+        <a class="text-link" href="#screen-5">Try the host’s timer ↗</a>
+      </div>
+    </section>
+    <section class="project-story" id="lessons">
+      <small>What I learned / Designing for a room full of teams</small>
+      <h2>Finding a team without losing your place</h2>
+      <p>My first layout gave the leading teams most of the screen. That worked for announcing winners, but during a round the team in sixth place had to scroll just to check its position.</p>
+      <p>I aligned the scores in one column and kept the team’s own rank above the list. Players can look up another team, then jump back with My team. Tapping the balance reveals how purchases and awards affected it.</p>
+      <p>The booth taught me a related lesson about status labels. A payment can be complete while the team is still waiting for paper. I separated “Paid” from pickup confirmation so the host knows which part of the transaction still needs attention.</p>
+      <a class="text-link" href="https://apps.apple.com/th/app/snowflake-playground/id6742320071">View Snowflake Playground on the App Store ↗</a>
+    </section>
+    <section class="verdict"><small>Release and next test</small><h2>Resolving a disputed sale during play</h2>
+      <p>Our three-person team released the iOS app on the App Store. To evaluate these refinements, I’d give a new host three receipts, introduce a disputed order and time how long it takes to reconcile the trade without stopping the round.</p>
+    </section>
+    <a class="next" href="au-quest.html"><small>Next project</small>AU Quest →</a>
+  </main>
+  <footer><div class="wrap"><a class="email" href="mailto:heinthant2704@gmail.com">heinthant2704@gmail.com ↗</a></div></footer>
+</body>
+</html>

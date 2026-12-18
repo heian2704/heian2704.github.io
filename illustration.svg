@@ -1,0 +1,42 @@
+<svg viewBox="0 0 520 510" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ink illustration of Hein in profile wearing studio headphones">
+  <defs>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><path stroke="#18171c" stroke-width=".9" d="M0 0v4"/></pattern>
+    <pattern id="dot" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85" fill="#201b2c"/></pattern>
+    <linearGradient id="metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff9ef"/><stop offset=".55" stop-color="#d3caff"/><stop offset="1" stop-color="#8975ed"/></linearGradient>
+  </defs>
+  <g fill="#19181c" stroke="#19181c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#ffdfc1" d="M181 117q-24 41-25 77l-9 20 3 26-26 43q-6 11 5 14l20 5-3 16q0 4 11 8l-6 8 10 12 2 17q3 19 27 15l52-8 1 48 130-50-27-101 21-94-84-72z"/>
+    <path fill="#f4ac91" stroke="none" d="m181 150-24 41-6 25 28-6 39 2-24 12 19 9-41 15 21 10-18 20 49-14-27 27 39 7-6 37-34 30 62-19-10 39 96-64-7-141z"/>
+    <path fill="url(#dot)" stroke="none" d="m151 204 41-4 33 20-17 9 32 10-51 30 19-18-44-7 19-12-31-12zm109 68-16 63-52 33 82-23 36-55z"/>
+    <path d="m207 376 84-60-25 38-24 35v-18zm-53-162q35-23 59 6l-26-7-28 8z"/>
+    <path fill="#fffdf7" stroke-width="2" d="m157 237 31-6 10 5-26 6z"/>
+    <path d="m158 237 14-3q3 12-14 3zM154 236l19-7 26 5-23-1z"/>
+    <path fill="none" stroke-width="2" d="m166 247 14 1m1-23 18 2m-61 57-6 4 9 3m3 4q6-4 12 0m-8 22 17 2 13-5m-16 17 10-1m-10 14 9-1"/>
+    <path fill="#e48170" stroke-width="1.5" d="m148 318 28-2-18 11z"/>
+    <path d="M234 168q-28 35-63 32l24-21q-33 19-68-5l20-5q-28-2-30-35l10 8q-13-28 17-59l-5 23q17-38 55-42l-19-6q35-19 60-11l-18-16q34-2 55 15l-7-19q37 4 58 35l2-20 26 34q35 4 44 42l-14-11q43 41 21 98l15-16q-4 32-28 53l13-5q-22 22-29 44l15-8-26 47-2 21-12-14 1 17-33-35-42-65-23 16-9-42-22-30z"/>
+    <g stroke="#ffecda" fill="none" stroke-width="2">
+      <path d="M144 147q-3-46 69-71m-69 49q15-30 39-34m-25 56q4-20 32-32m-41 55q34 8 60-35m-38 51q31-9 43-38m-4 36 17-24m-10-79q34-13 49-5m88 52q25 19 23 52m-20-31q13 28 3 51m5 68-10 29"/>
+      <path stroke-width="1" d="M135 132q9-41 60-54m-31 97q29-7 42-37m-28-39q33-25 65-28m128 75q15 22 6 46m-5 30-13 30"/>
+    </g>
+    <path fill="url(#metal)" d="M181 83q50-55 105-44 89 16 64 185l-35-3q26-153-51-163-35-4-83 25z"/>
+    <path fill="#fff8eb" d="M262 37q95 21 61 189l-12-3q29-152-49-171l-28-1z"/>
+    <path fill="none" d="M316 81q28 36 15 118m-16-21 32 6m-32 5 32 6"/>
+    <g transform="rotate(13 298 249)">
+      <rect x="239" y="188" width="108" height="127" rx="47"/>
+      <rect x="247" y="191" width="90" height="120" rx="42" fill="#504953"/>
+      <rect x="256" y="186" width="102" height="127" rx="46" fill="url(#metal)"/>
+      <rect x="268" y="189" width="88" height="119" rx="42" fill="url(#metal)"/>
+      <path fill="url(#shade)" stroke="none" d="M280 284q54 2 74-55v36q-17 65-74 19z"/>
+      <circle cx="312" cy="247" r="25" fill="#ff572b"/>
+      <path fill="none" stroke="#fff9ef" stroke-width="4" d="M312 232v30m-15-15h30m-26-11 22 22m0-22-22 22"/>
+    </g>
+    <path d="M225 389q85-24 133-65l26 32-12 12q87 14 121 140H56q21-60 95-78l67-16z"/>
+    <path fill="url(#shade)" stroke="none" d="m148 302 25 4-11 8-15 1z"/>
+    <g fill="none" stroke="#fff0d8" stroke-width="2">
+      <path d="m236 397 68-25m-74 35 109-47m-111 56 144-57m-151 63-72 21-35 21m215-48q58-46 105 3m-115 9q48-38 89-20m-12-26q50 29 77 98"/>
+      <path stroke-width="1" d="m242 402 53-21m-57 28 110-49m1 49q62-34 99 41m-253-15-62 25-25 24m54-11-18 20m207-66 42-12m-67 26 23-10"/>
+    </g>
+    <path fill="none" stroke-width="5" d="M275 313c-3 60-84 56-87 103q-1 39 61 85"/>
+    <path fill="none" stroke="#f9daba" stroke-width="2" d="M194 426q5 33 62 78"/>
+  </g>
+</svg>
