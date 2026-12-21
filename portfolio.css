@@ -353,8 +353,6 @@ dt{margin-bottom:7px}
 .hero h2 em{position:relative;display:inline-block}
 .hero h2 svg{position:absolute;width:109%;top:91%;left:-3%;fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .hero p{margin-top:30px}
-.orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:currentColor}
-.orbit .spark,.orbit .sound{transform-box:fill-box;transform-origin:center}
 .stage #motion{min-height:40px;padding:8px 14px;background:var(--paper);border-color:var(--ink)}
 #motion:before{content:"Ⅱ";font-weight:800;margin-right:7px}
 .paused #motion:before{content:"▶"}
@@ -460,13 +458,9 @@ html:has(.reading){scroll-padding-top:74px}
 }
 
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes glint{0%,100%{transform:scale(1)}50%{transform:scale(.86) rotate(12deg)}}
-@keyframes wave{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-4px)}}
 @keyframes settle{from{opacity:.65;transform:translateY(15px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
   .hero h2 path{stroke-dasharray:1;animation:draw .8s .26s ease-out both}
-  .orbit .spark{animation:glint 4.5s ease-in-out infinite}
-  .orbit .sound{animation:wave 3s ease-in-out infinite}
   .in-view,.template-pages .capture:not([hidden]),.chapters[open] .chapter-list{animation:settle .45s cubic-bezier(.17,.7,.25,1)}
   .chapters[open] .chapter-list{animation-duration:.18s}
   dialog[open]{animation:arrive .2s ease-out}
