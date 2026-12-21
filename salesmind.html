@@ -67,28 +67,27 @@
     <section id="full-flow" class="system-study">
       <small>Booking flow / Before and after</small>
       <h2>From two booking screens to one</h2>
-      <p>In the original flow, visitors chose a date and time, then tapped “Next” to open the contact form. To compare another slot while filling out the form, they had to go back to the calendar.</p>
-      <div class="booking-order" role="group" aria-label="Booking screens before and after the redesign">
-        <div>
-          <h3>Before <span>Two screens</span></h3>
-          <ol aria-label="Earlier flow">
-            <li>Choose a date and time</li><li>Enter work email and confirm</li>
-          </ol>
-        </div>
-        <div>
-          <h3>Now <span>One screen</span></h3>
-          <ol aria-label="Current flow">
-            <li>Choose a date and time, enter work email and confirm</li>
-          </ol>
-        </div>
+      <p>Imagine choosing 10:30 AM, then remembering another meeting might run late. Is 11:00 still open? In the earlier flow, the details screen showed your chosen time, but the rest of the schedule was gone.</p>
+      <h3>Before: the form replaced the calendar</h3>
+      <p class="archive-note">I rendered both screens from the earlier booking component using sample availability. Open either image for a closer look.</p>
+      <div class="booking-order">
+        <figure class="capture">
+          <a href="screens/booking-earlier-times.webp"><img src="screens/booking-earlier-times.webp" width="2240" height="1200" loading="lazy" alt="Earlier time picker with Friday at 10:30 AM selected, 11:00 AM below it and a Select a time button."></a>
+          <figcaption><b>01 · Choose a time</b>Visitors could compare openings across several days. After picking 10:30, they tapped “Select a time” to continue.</figcaption>
+        </figure>
+        <figure class="capture">
+          <a href="screens/booking-earlier-details.webp"><img src="screens/booking-earlier-details.webp" width="2240" height="1200" loading="lazy" alt="Earlier details screen with the selected time and timezone, a Change button and an email field. No alternative times are visible."></a>
+          <figcaption><b>02 · Enter contact details</b>The summary kept 10:30 and the Bangkok timezone visible. To check 11:00, visitors had to tap “Change” and return to the time picker.</figcaption>
+        </figure>
       </div>
-      <h3>One fewer tap to book</h3>
-      <p>I placed the email field and timezone directly below the available times. That removed the “Next” tap and let visitors change a slot without leaving the form. In the example below, they can switch from 10:30 to 10:45 AM and check the updated summary before confirming.</p>
-      <p>I’d test whether this saves time by comparing the time from opening the calendar to a confirmed booking, alongside the share of visitors who finish.</p>
+      <h3>Now: compare times without leaving the form</h3>
+      <p>I placed the work email field and timezone below the calendar. On desktop, visitors can see 10:30 and 11:00 together, switch between them and check the updated summary beside the confirmation button.</p>
+      <p>That removes one tap for someone who keeps their first choice. For someone who changes their mind, it also removes the trip back to the time picker. The tradeoff is less room to compare different days side by side.</p>
       <figure class="capture desktop-booking">
         <a href="screens/sm-calendar.webp"><img src="screens/sm-calendar.webp" width="1672" height="1592" loading="lazy" alt="Live SalesMind booking dialog with Friday 18 December at 10:30 AM selected, an empty work email field and a disabled confirmation button"></a>
         <figcaption>Live website · 10:30 AM Bangkok time selected, email still blank. <a class="text-link" href="https://sales-mind.ai/en">Visit SalesMind AI ↗</a></figcaption>
       </figure>
+      <p>To find out whether the shorter flow saves time, I’d compare time to confirmation and booking completion across both versions. I’d also check how often visitors change slots and whether they finish after doing so.</p>
       <div class="mobile-booking">
         <div>
           <h3>Keeping the date visible on mobile</h3>

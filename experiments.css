@@ -106,20 +106,14 @@ html:has(#screen-viewer[open]){overflow:hidden}
 .component-examples img{width:100%;aspect-ratio:2;object-fit:contain;background:#17141a;margin-bottom:22px}
 .component-examples p,.mobile-booking p{font-size:17px;line-height:1.65;margin:14px 0}
 .component-examples .text-link{font-size:15px}
-.booking-order{margin:32px 0 40px;display:grid;gap:18px}
-.booking-order>div{border:1.5px solid;border-radius:6px;padding:clamp(16px,2.2vw,28px);background:white}
-.booking-order>div:last-child{box-shadow:4px 4px var(--ink);background:#f6f1e7}
-.booking-order h3{display:flex;align-items:center;gap:16px;margin:0 0 18px}
-.booking-order h3 span{font:650 12px/1.4 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
-.booking-order ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;counter-reset:step;padding:0;margin:0;gap:84px}
-.booking-order li{position:relative;display:flex;align-items:center;gap:9px;padding:12px;counter-increment:step;border:1px solid #c8c2b9;background:var(--paper);font-size:15px;font-weight:750;line-height:1.35;border-radius:4px}
-.booking-order li:before{content:counter(step);font:700 13px monospace;display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--ink);color:white}
-.booking-order li+li:after{content:'Next →';position:absolute;right:100%;width:84px;text-align:center;font-size:15px}
-.booking-order li:only-child{grid-column:1/-1;background:#ffbc99;border-color:var(--ink)}
-@media(max-width:700px){
-  .booking-order ol{grid-template-columns:1fr;gap:40px}
-  .booking-order li+li:after{content:'Next ↓';right:auto;bottom:100%;line-height:40px;left:0}
-}
+.sales-study #full-flow>h3{margin-top:38px}
+.sales-study #full-flow .archive-note{font-size:16px}
+.booking-order{margin:24px 0 42px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.booking-order .capture{margin:0}
+.booking-order img{border-radius:10px}
+.booking-order .capture figcaption{display:grid;gap:4px;font-size:16px;line-height:1.55}
+.booking-order figcaption b{font-size:18px}
+@media(max-width:760px){.booking-order{grid-template-columns:1fr}}
 .desktop-booking{max-width:760px;margin-inline:auto}
 .mobile-booking{grid-template-columns:1.5fr 1fr 1fr;align-items:center}
 .mobile-booking figure{margin:0}
