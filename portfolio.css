@@ -1,5 +1,6 @@
 @import url('journeys.css');
 @import url('edition.css');
+@import url('cover.css');
 @font-face{font-family:Manrope;src:url(manrope.ttf);font-weight:200 800;font-display:swap}
 :root{--paper:#fcfbf7;--ink:#18171a;--muted:#504e54;--orange:#fa5023;--rule:1px solid #d9d7d3;--accent:#ffddd0}
 *{box-sizing:border-box}
@@ -50,9 +51,7 @@ nav .button{padding:10px 19px}
 .hero h2{font:italic clamp(33px,3.3vw,50px)/1.12 Georgia,serif;letter-spacing:-.04em}
 .hero p{margin-top:23px;max-width:min(94%,29em);font-size:clamp(17px,1.37vw,20px);color:#343237}
 .art{position:relative;align-self:end;--dx:0;--dy:0;pointer-events:none}
-.art:before{content:"";position:absolute;border-radius:50%;border:1.5px solid var(--ink)}
 .art img{position:relative;width:108%;max-width:none;margin-left:-3%;transform:translate(calc(var(--dx)*18px),3px) rotate(calc(var(--dx)*3deg));transition:transform .4s ease-out;transform-origin:center bottom}
-.art:before{inset:10% 2% -5% 3%;background:radial-gradient(#22120844 .7px,transparent .9px) 0 0/4px 4px,#ff7446;transform:translate(calc(var(--dx)*-24px),calc(var(--dy)*-20px));transition:transform .4s}
 #motion{position:absolute;right:16px;bottom:14px;background:#fff9;border:1px solid #19181c42;border-radius:22px;font:650 12px Manrope,sans-serif;padding:6px 12px}
 .block{padding-block:clamp(55px,6vw,94px)}
 .section-title{justify-content:space-between;margin-bottom:38px;gap:12px}
@@ -351,8 +350,6 @@ dt{margin-bottom:7px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* Illustrated masthead */
-.hero h2 em{position:relative;display:inline-block}
-.hero h2 svg{position:absolute;width:109%;top:91%;left:-3%;fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .hero p{margin-top:30px}
 .stage #motion{min-height:40px;padding:8px 14px;background:var(--paper);border-color:var(--ink)}
 #motion:before{content:"Ⅱ";font-weight:800;margin-right:7px}
@@ -461,7 +458,6 @@ html:has(.reading){scroll-padding-top:74px}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes settle{from{opacity:.65;transform:translateY(15px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
-  .hero h2 path{stroke-dasharray:1;animation:draw .8s .26s ease-out both}
   .in-view,.template-pages .capture:not([hidden]),.chapters[open] .chapter-list{animation:settle .45s cubic-bezier(.17,.7,.25,1)}
   .chapters[open] .chapter-list{animation-duration:.18s}
   dialog[open]{animation:arrive .2s ease-out}

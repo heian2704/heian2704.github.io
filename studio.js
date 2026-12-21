@@ -11,6 +11,22 @@ if (stage) {
   window.addEventListener('hashchange', followBookmark);
   const work = document.querySelector('#work');
   const picker = work.querySelector('.view-switch');
+  const filters=work.querySelector('.filters');
+  const projects=[...work.querySelectorAll('[data-type]')];
+  function filterProjects(type){
+    filters.querySelectorAll('button').forEach(button=>{
+      button.setAttribute('aria-pressed',button.dataset.filter===type);
+    });
+    projects.forEach(project=>{
+      project.hidden=type!=='all'&&!project.dataset.type.split(' ').includes(type);
+    });
+    filters.querySelector('[role=status]').textContent=projects.filter(p=>!p.hidden).length+' projects';
+  }
+  filters.hidden=false;
+  filters.onclick=event=>{
+    const button=event.target.closest('button');
+    if(button)filterProjects(button.dataset.filter);
+  };
   function layout(name) {
     work.classList.toggle('compact',name==='index');
     picker.querySelectorAll('button').forEach(button=>{

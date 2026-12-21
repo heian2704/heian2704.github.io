@@ -30,7 +30,7 @@
   <path d="M286 381L350 374L348 377L284 383Z" fill="white"/>
   <path d="M157 274L146 348L149 411M275 287L237 411" fill="none" stroke="white" stroke-width=".8"/>
   <g transform="translate(282 317) rotate(11) scale(.43)">
-    <path fill="#ff602e" d="M0 0H38L48 10V48H10L0 38Z"/>
+    <path fill="#d6ff63" d="M0 0H38L48 10V48H10L0 38Z"/>
     <path transform="translate(4) skewX(-9)" d="M6 10H13V21H18V17H25V38H18V27H13V38H6ZM18 10H42V16H35V38H28V16H18Z"/>
   </g>
   <!-- Ears -->
