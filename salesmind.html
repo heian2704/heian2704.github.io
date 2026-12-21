@@ -18,35 +18,56 @@
     <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
   </nav></header>
   <main class="wrap block case sales-study">
+    <div class="case-front">
+      <div class="front-copy">
     <div class="sm-byline"><small>01 / 06 &nbsp; Website redesign</small><a href="https://sales-mind.ai/en">sales-mind.ai ↗</a></div>
     <div class="sm-masthead">
       <div>
         <h1>SalesMind AI<span>.</span></h1>
-        <p>I redesigned and shipped the booking flow for SalesMind’s sales automation platform. The harder question was what to ask buyers before a call. A shorter form might fill the calendar, but would more people show up?</p>
+        <p>I took the SalesMind website redesign from Figma to production. For buyers booking a demo, I moved the calendar ahead of the email form so they could check availability before sharing contact details.</p>
       </div>
       <dl>
         <dt>June to November 2026</dt><dd>UX/UI Design Intern</dd>
         <dt>From December 2026</dt><dd>Website and Application Designer and Developer · Full-time</dd>
       </dl>
     </div>
-    <div class="study-links" role="navigation" aria-label="SalesMind chapters">
-      <a href="#full-flow">Booking</a><a href="#booking">Experiments</a><a href="#tracking">Tracking Control</a><a href="#lessons">Next test</a><a href="#templates">Website</a><a href="#design-system">Storybook</a><a href="#multica">Reporting</a><a href="#discovery">Search</a>
-    </div>
+    <div class="story-links"><a class="button" href="#full-flow">See booking screens ↓</a><a href="#templates">All 7 templates ↓</a></div>
+      </div>
+      <div class="front-art">
     <figure class="sm-cover">
       <a href="screens/site-home.webp"><img src="screens/site-home.webp" width="2160" height="1410" alt="SalesMind desktop homepage showing a prospect asking for a call"></a>
       <a href="screens/site-home-mobile.webp"><img src="screens/site-home-mobile.webp" width="780" height="1688" alt="SalesMind mobile homepage with the booking button above the message"></a>
     </figure>
-    <section class="sm-intro" id="brief">
-      <h2>What makes a booking count?</h2>
+      </div>
+    </div>
+    <section class="decision" id="decision">
       <div>
-        <p>The old form asked for an email before showing available times. I wanted buyers to be able to rule out a scheduling conflict before giving us their details. For the sales team, the question went one step further: which bookings led to conversations?</p>
-        <p>I designed the mobile calendar, implemented form variants and connected PostHog events to confirmed bookings. I checked the changes on staging and in production. <a class="text-link" href="#evidence">What the tracking can tell us ↓</a></p>
+        <small>Key decision</small>
+        <h2>What should count as a booking?</h2>
+        <p>A buyer can submit a form and still lose the time slot. I connected the confirmation screen and the booking event to the calendar response. That gives the visitor and the sales team the same answer.</p>
+        <a class="text-link" href="#booking">Inspect the experiment criteria ↓</a>
+      </div>
+      <div class="trace">
+        <small>Production flow / Event logic</small>
+        <ol>
+          <li><span>Time selected</span><b>Choice shown</b></li>
+          <li><span>Form submitted</span><b>Awaiting calendar</b></li>
+          <li><span>Calendar accepts</span><b>Count one booking</b></li>
+        </ol>
+        <details><summary>Why look beyond confirmed bookings?</summary><p>A required phone number could discourage some buyers and improve attendance among those who remain. I’d compare attended meetings per assigned visitor. I verified the tracking, but I don’t have a winning variant to report.</p></details>
+      </div>
+    </section>
+    <section class="sm-intro" id="brief">
+      <h2>What I owned</h2>
+      <div>
+        <p>I designed the mobile calendar, implemented the form variants and checked the PostHog events on staging and in production. I could trace a booking back to a page variant. Deciding which version to keep would require attendance data too.</p>
+        <a class="text-link" href="#evidence">What the tracking can tell us ↓</a>
       </div>
     </section>
     <section id="full-flow" class="system-study">
       <small>Production screenshots / sales-mind.ai</small>
       <h2>Finding a time before sharing an email</h2>
-      <p>In an earlier version I put the email field first. The current design lets visitors check availability before giving us their details. Here, the visitor has selected 10:30 AM in Bangkok. They can still change the time before entering a work email.</p>
+      <p>My earlier form opened with an email field. Here, the visitor has selected 10:30 AM in Bangkok and can still change the time before entering a work email.</p>
       <figure class="capture desktop-booking">
         <a href="screens/sm-calendar.webp"><img src="screens/sm-calendar.webp" width="1672" height="1592" loading="lazy" alt="Live SalesMind booking dialog with Friday 18 December at 10:30 AM selected, an empty work email field and a disabled confirmation button"></a>
         <figcaption>Desktop · Selected time, before confirmation <a class="text-link" href="https://sales-mind.ai/en">Visit SalesMind AI ↗</a></figcaption>

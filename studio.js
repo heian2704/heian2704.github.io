@@ -45,6 +45,9 @@ if(study){
   menu.querySelector('small').textContent=study.querySelector('h1').textContent;
   document.body.id='page-start';
   const next=study.querySelector('.next');
+  next.id ||= 'next-case';
+  study.querySelector('[data-journey]')?.insertAdjacentHTML('afterbegin',
+    `<a class="skip-board" href="#${next.id}">Skip interactive screens ↓</a>`);
   const covers={
     'salesmind':'site-home','onboarding':'setup-light-3','snowflake':'work-snow',
     'au-quest':'work-quest','toway':'work-tow','kelapa':'work-kelapa'
@@ -64,7 +67,7 @@ if(study){
     if(event.relatedTarget&&!menu.contains(event.relatedTarget))menu.open=false;
   });
   const names={
-    'page-start':'Overview',brief:'The problem',story:journey?'Project context':'Homepage',
+    'page-start':'Overview',decision:'Key decision',brief:study.classList.contains('sales-study')?'My role':'The problem',story:journey?'Project context':'Homepage',
     'design-process':'Design decisions','user-flows':'User flows',lessons:journey?'Reflection':'Next test',
     process:study.classList.contains('toway')?'Next test':'Design details',
     evaluation:journey?'Evaluation':'Handoff & evaluation','full-flow':journey?'Interactive walkthrough':'Booking flow',
@@ -73,6 +76,12 @@ if(study){
     business:'Business',identity:'Identity',audience:'Audience',launch:'Launch'
   };
   Promise.resolve(journey).then(()=>{
+    if(journey){
+      names.grades='All four terms';
+      study.querySelectorAll('.role-section').forEach(group=>{
+        names[group.id]=group.getAttribute('aria-label');
+      });
+    }
     const sections=[document.body,...study.querySelectorAll('[id]')].filter(el=>Object.hasOwn(names,el.id));
     const links=sections.map(section=>{
       const link=document.createElement('a');
@@ -161,6 +170,6 @@ if ('IntersectionObserver' in window) {
     }
   });
   Promise.resolve(journey).then(()=>{
-    document.querySelectorAll('.featured,.gallery>a,.about figure,.showcase,.cover,.sm-cover,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.featured,.gallery>a,.about figure,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
   });
 }

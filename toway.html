@@ -16,19 +16,42 @@
     <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
   </nav></header>
   <main class="wrap case toway story">
-    <small>05 / 06 · UX research · Service design</small>
+    <div class="case-front">
+      <div class="front-copy">
+    <small>05 / 06 · Roadside assistance · Service design</small>
     <h1>TOWAY<span>.</span></h1>
-    <p>A tow operator declines a job. Does the stranded driver need to ask for help again? I designed a service concept for Thailand where dispatch finds another truck and the original request stays open.</p>
-    <div class="role"><b>Service prototype</b> UX designer &amp; researcher · 4 weeks · Thailand</div>
+    <p>I designed a mobile towing service concept for Thailand. I mapped one breakdown across the stranded customer, the dispatcher and two successive truck operators.</p>
+    <div class="role"><b>Service prototype</b> UX design · 4 weeks · Thailand</div>
     <div class="story-links"><a class="button" href="#full-flow">Follow the full request ↓</a><a href="#process">Next test ↓</a></div>
+      </div>
+      <div class="front-art">
     <img class="showcase" src="screens/tow-cover.webp" width="1800" height="1120" alt="The pickup, dispatcher and assigned driver views of one job">
+      </div>
+    </div>
+    <section class="decision" id="decision">
+      <div>
+        <small>Key decision</small>
+        <h2>Who owns a declined request?</h2>
+        <p>Asking the customer to rebook would give them something to do, but risks a duplicate job. I kept the ticket open and put dispatch in charge of finding a replacement.</p>
+        <a class="text-link" href="#screen-5">Decline the first offer ↓</a>
+      </div>
+      <div class="trace">
+        <small>Service prototype / Request #234</small>
+        <ol>
+          <li><span>Truck TW 234</span><b>Declines offer</b></li>
+          <li><span>Dispatch</span><b>Retains pickup + fee</b></li>
+          <li><span>Truck TW 508</span><b>Receives same job</b></li>
+        </ol>
+        <details><summary>What if the replacement never accepts?</summary><p>The concept covers one rejection. Before a pilot, I’d agree on a timeout with dispatch, show the customer when to expect an update and offer a way to call with the original ticket number. I wouldn’t show an arrival estimate without an assigned truck.</p></details>
+      </div>
+    </section>
     <section class="project-story" id="story">
       <small>Service design / Thailand</small>
       <h2>The wait between a request and an assigned truck</h2>
       <p>“Request received” and “truck on the way” are different promises. If the app blurs them, a customer could wait for a truck that nobody has accepted, or call again and create a second job.</p>
       <p>I mapped a single breakdown across three roles, including a declined offer. That scenario let me check which details would survive a handoff. It doesn’t establish how often duplicate requests happen in Thailand.</p>
       <h3>Designing for three different decisions</h3>
-      <p>I gave dispatch responsibility for reassignment. Asking the customer to resubmit would give them a visible action, but it would also put the work of finding a replacement on someone stranded at the roadside. My choice depends on dispatch noticing the declined job promptly.</p>
+      <p>The customer needs to know whether help is coming. Dispatch needs to spot an offer that’s come back. The operator needs the route, vehicle and fee before accepting. I kept the same request number on each view so someone calling dispatch can refer to a single job.</p>
       <a class="text-link" href="#lessons">How I handled ambiguous pickup locations ↓</a>
     </section>
     <section class="design-evidence" aria-label="Service blueprint">

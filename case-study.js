@@ -92,9 +92,3 @@ process.innerHTML=`
     <div><small>0${i+1} / ${tag}</small><h3>${title}</h3><p>${copy}</p><a class="text-link" href="${href(target)}">${action} ↗</a></div>
   </article>`).join('')}</div>`;
 document.querySelector('.design-evidence').after(process);
-const links = document.querySelector('.story-links,.study-links');
-const processLink = document.createElement('a');
-processLink.href='#design-process';
-processLink.textContent='Design process ↓';
-links.firstElementChild.after(processLink);
-processLink.insertAdjacentHTML('afterend','<a href="#user-flows">User flows ↓</a>');

@@ -16,12 +16,35 @@
     <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
   </nav></header>
   <main class="wrap case au-quest story">
+    <div class="case-front">
+      <div class="front-copy">
     <small>04 / 06 · Higher education · Student motivation</small>
     <h1>AU Quest<span>.</span></h1>
-    <p>Our team won the VMS D’Code Hackathon with a game built around university grades. I led the interface and reward design. My priority was to make the report useful even to students who never dress up their avatar.</p>
+    <p>I led interface and reward design for our winning two-day hackathon project. Students can read their grades by term and leave the game rewards untouched.</p>
     <div class="role"><b>VMS D’Code Hackathon winner</b> Lead UX/UI &amp; game systems design · September 2023</div>
     <div class="story-links"><a class="button" href="#full-flow">Explore the full flow ↓</a><a href="#grades">All four terms ↓</a><a href="#evaluation">Result &amp; next test ↓</a></div>
+      </div>
+      <div class="front-art">
     <img class="showcase" src="screens/quest-cover.webp" alt="AU Quest chapters, course progress and avatar wardrobe" width="1800" height="1120">
+      </div>
+    </div>
+    <section class="decision" id="decision">
+      <div>
+        <small>Key decision</small>
+        <h2>What gets lost in a score?</h2>
+        <p>Experience points make progress easy to compare, but they hide why a course earned no points. I kept a separate grade column so the game never has to stand in for the academic record.</p>
+        <a class="text-link" href="#process">Inspect the scoring rules ↓</a>
+      </div>
+      <div class="trace">
+        <small>Scoring rules / Illustrative cases</small>
+        <ol>
+          <li><span>A · Passed</span><b>45 XP</b></li>
+          <li><span>F · Failed</span><b>0 XP</b></li>
+          <li><span>W · Withdrawn</span><b>0 XP</b></li>
+        </ol>
+        <details><summary>Could rewards make a difficult term worse?</summary><p>That’s the risk I’d test first. I’d compare the report with and without rewards after a hypothetical disappointing term. Can students explain what happened and identify a next step? Opening the wardrobe tells me neither.</p></details>
+      </div>
+    </section>
     <section class="project-story" id="story">
       <small>VMS D’Code Hackathon / 2–3 September 2023</small>
       <h2>Organizing results around the academic year</h2>
@@ -40,8 +63,8 @@
       <figure><img src="screens/quest-strategy.webp" alt="Hackathon strategy slide combining motivation, fun and improvement into an AU gem." loading="lazy" width="1234" height="701"><figcaption>Strategy slide from our two-day hackathon</figcaption></figure>
     </section>
     <section class="brief" id="process">
-      <div><small>Game system / Scoring rules</small><h2>Failed and withdrawn courses both earn zero XP</h2>
-        <p>In my scoring model, A earns 45 XP and A− earns 40. But F and W both earn zero. A future connection to university records would need the actual grade, because XP alone can’t distinguish a withdrawal from a failed course.</p>
+      <div><small>Game system / Scoring rules</small><h2>Where the sample grades come from</h2>
+        <p>For the walkthrough, I worked backward from the available points. That works for 40 XP, which maps only to A−. A real integration would need the university’s grade for every course, especially when the score is zero.</p>
       </div>
       <div><table class="points"><caption>Grade to experience conversion</caption>
         <thead><tr><th>Grade</th><th>XP</th><th>Grade</th><th>XP</th></tr></thead>

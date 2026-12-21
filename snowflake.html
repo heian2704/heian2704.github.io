@@ -17,12 +17,35 @@
     <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
   </nav></header>
   <main class="wrap case snowflake story">
+    <div class="case-front">
+      <div class="front-copy">
     <small>03 / 06 · Classroom game · iOS</small>
     <h1>Snowflake Playground<span>.</span></h1>
-    <p>In a classroom trading game, the host had to judge each paper snowflake, update a spreadsheet and watch the clock. I designed the host and player flows and helped build the iOS app our team released.</p>
+    <p>I designed the host and player flows and helped build an iOS classroom game. Our team replaced paper money and spreadsheet bookkeeping while students kept making snowflakes by hand.</p>
     <div class="role"><b>Released on iOS</b> UX/UI &amp; iOS development · Team of 3 · 4 months</div>
     <div class="story-links"><a class="button" href="#full-flow">Play the full round ↓</a><a href="#evaluation">Result &amp; next test ↓</a></div>
+      </div>
+      <div class="front-art">
     <img class="showcase" src="screens/snow-cover.webp" alt="Paper shop, craft timer and round results" width="1800" height="1120">
+      </div>
+    </div>
+    <section class="decision" id="decision">
+      <div>
+        <small>Key decision</small>
+        <h2>When is a trade finished?</h2>
+        <p>Paying for paper and picking it up happen on opposite sides of a counter. In my later walkthrough, a receipt keeps the order visible until the host hands over the supplies.</p>
+        <a class="text-link" href="#screen-14">Buy supplies in the sample room ↓</a>
+      </div>
+      <div class="trace">
+        <small>Post-release exploration / Paper order</small>
+        <ol>
+          <li><span>Player buys paper</span><b>Wallet debited</b></li>
+          <li><span>Player shows receipt</span><b>Pickup pending</b></li>
+          <li><span>Host hands it over</span><b>Collected</b></li>
+        </ol>
+        <details><summary>What if two hosts see the same receipt?</summary><p>The walkthrough shares one browser session. For two devices, I’d give each order a unique ID and accept only the first pickup confirmation. The second host would need to see who collected it and when.</p></details>
+      </div>
+    </section>
     <section class="project-story" id="story">
       <small>Classroom activity / Assumption University</small>
       <h2>Keeping the game on paper</h2>
