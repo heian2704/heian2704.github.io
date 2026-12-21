@@ -22,20 +22,127 @@
     <div class="sm-masthead">
       <div>
         <h1>SalesMind AI<span>.</span></h1>
-        <p>I redesigned the website for a sales automation platform, from the first product demo on the homepage to the calendar where buyers book a call.</p>
+        <p>I redesigned and shipped the booking flow for SalesMind’s sales automation platform. The harder question was what to ask buyers before a call. A shorter form might fill the calendar, but would more people show up?</p>
       </div>
       <dl>
         <dt>June to November 2026</dt><dd>UX/UI Design Intern</dd>
         <dt>From December 2026</dt><dd>Website and Application Designer and Developer · Full-time</dd>
       </dl>
     </div>
+    <div class="study-links" role="navigation" aria-label="SalesMind chapters">
+      <a href="#full-flow">Booking</a><a href="#booking">Experiments</a><a href="#tracking">Tracking Control</a><a href="#lessons">Next test</a><a href="#templates">Website</a><a href="#design-system">Storybook</a><a href="#multica">Reporting</a><a href="#discovery">Search</a>
+    </div>
     <figure class="sm-cover">
       <a href="screens/site-home.webp"><img src="screens/site-home.webp" width="2160" height="1410" alt="SalesMind desktop homepage showing a prospect asking for a call"></a>
       <a href="screens/site-home-mobile.webp"><img src="screens/site-home-mobile.webp" width="780" height="1688" alt="SalesMind mobile homepage with the booking button above the message"></a>
     </figure>
-    <div class="study-links" role="navigation" aria-label="SalesMind chapters">
-      <a href="#templates">Templates</a><a href="#design-system">Storybook</a><a href="#full-flow">Booking</a><a href="#booking">Experiments</a><a href="#tracking">Tracking Control</a><a href="#multica">Reporting</a><a href="#discovery">Search</a><a href="onboarding.html">Onboarding ↗</a>
-    </div>
+    <section class="sm-intro" id="brief">
+      <h2>What makes a booking count?</h2>
+      <div>
+        <p>The old form asked for an email before showing available times. I wanted buyers to be able to rule out a scheduling conflict before giving us their details. For the sales team, the question went one step further: which bookings led to conversations?</p>
+        <p>I designed the mobile calendar, implemented form variants and connected PostHog events to confirmed bookings. I checked the changes on staging and in production. <a class="text-link" href="#evidence">What the tracking can tell us ↓</a></p>
+      </div>
+    </section>
+    <section id="full-flow" class="system-study">
+      <small>Production screenshots / sales-mind.ai</small>
+      <h2>Finding a time before sharing an email</h2>
+      <p>In an earlier version I put the email field first. The current design lets visitors check availability before giving us their details. Here, the visitor has selected 10:30 AM in Bangkok. They can still change the time before entering a work email.</p>
+      <figure class="capture desktop-booking">
+        <a href="screens/sm-calendar.webp"><img src="screens/sm-calendar.webp" width="1672" height="1592" loading="lazy" alt="Live SalesMind booking dialog with Friday 18 December at 10:30 AM selected, an empty work email field and a disabled confirmation button"></a>
+        <figcaption>Desktop · Selected time, before confirmation <a class="text-link" href="https://sales-mind.ai/en">Visit SalesMind AI ↗</a></figcaption>
+      </figure>
+      <div class="mobile-booking">
+        <div>
+          <h3>Keeping the date visible on mobile</h3>
+          <p>A full month takes up most of a phone screen. I changed the mobile layout to show one week above the time slots, so visitors can compare dates and times in the same view.</p>
+          <p>The tradeoff is a longer scroll on days with many openings. The summary repeats the selected time and timezone near the email field so visitors can verify both before they confirm.</p>
+        </div>
+        <figure class="capture">
+          <a href="screens/sm-mobile.webp"><img loading="lazy" src="screens/sm-mobile.webp" width="780" height="1688" alt="Mobile production calendar with one week of dates and three columns of times"></a>
+          <figcaption>Mobile · Availability</figcaption>
+        </figure>
+        <figure class="capture">
+          <a href="screens/sm-summary.webp"><img loading="lazy" src="screens/sm-summary.webp" width="780" height="1688" alt="Mobile work email field, Bangkok timezone and selected appointment summary"></a>
+          <figcaption>Mobile · Selection summary</figcaption>
+        </figure>
+      </div>
+    </section>
+    <h3>Feedback after submission</h3>
+    <p>In an earlier version, the interface showed one static message while a sequence of tasks ran. I split the feedback into two states, “Reserving” and “Confirming”, and tied the success message to the calendar’s response.</p>
+    <p>I prepared contact details earlier and moved analytics and CRM notes out of the customer’s wait. The booking still had to succeed before anyone saw “Confirmed”.</p>
+    <h2 id="booking">Testing form length and required fields</h2>
+    <p>I built two rounds of three-way tests in PostHog. First I varied how much a visitor saw and how much they had to type. Then I tested whether requiring a phone number was worth the risk of losing bookings.</p>
+    <section class="design-evidence" aria-label="Experiment measurement plan">
+      <div><small>Product analytics / Test design</small>
+        <h3>The tradeoff between bookings and attendance</h3>
+        <p>A form can generate more submissions and still lead to fewer conversations. For the second round, I treated attendance as the main outcome and checked how much the phone requirement affected bookings.</p>
+        <p>The test plan allowed a booking rate drop of at most 20% relative to email alone. That threshold was a decision rule, not an observed result.</p>
+      </div>
+      <div><table class="points"><caption>Booking experiments · Decision criteria</caption>
+        <thead><tr><th>Test</th><th>What changed</th><th>What to check</th></tr></thead>
+        <tbody><tr><th>Form 01</th><td>Visible and required fields</td><td>Starts and confirmed bookings</td></tr>
+        <tr><th>Form 02</th><td>Required phone number</td><td>Attendance and booking rate</td></tr>
+        <tr><th>Calendar</th><td>How times are grouped</td><td>Confirmed bookings by layout</td></tr></tbody>
+      </table></div>
+    </section>
+    <details class="field-notes">
+    <summary>Experiment notes: two form tests and four calendars</summary>
+    <h3>Round one: fewer fields or fewer requirements?</h3>
+    <p>I compared a required full form, work email alone and a full form with only email required. The third version let us distinguish the effort of typing from the impression of seeing a long form. I tracked confirmed meetings as well as form starts.</p>
+    <h3>Round two: would a phone number help attendance?</h3>
+    <p>Email alone became the control. I added a required email-and-phone version and kept the full form for comparison. The main question was whether booked visitors showed up. I also watched booking rate, because better attendance among a much smaller group could still mean fewer conversations.</p>
+    <h3>Earlier calendar experiments</h3>
+    <p>I implemented a single-day panel, a soonest-first list and a multi-day calendar alongside the original picker. The four-way test assigned visitors evenly and kept their layout consistent across visits. I pinned day labels while scrolling and grouped times in the visitor’s timezone so a late slot wouldn’t appear under the wrong date.</p>
+    </details>
+    <h2 id="tracking">Excluding staff activity from analytics</h2>
+    <p>When teammates opened the booking form to check a release, their clicks could look like customer interest. I connected the website to SalesMind’s internal <b>Tracking Control</b> browser extension so staff could see the same randomized designs as customers without adding test activity to the reports.</p>
+    <section class="tracking-demo" aria-label="Tracking Control demonstration">
+      <div class="popup-preview">
+        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="popup-body">
+          <div class="popup-heading"><div class="product-brand"><i></i> SalesMind</div><small>Tracking Control</small></div>
+          <div class="signal"><i></i><div><strong>Staff signal active</strong>Approved sites exclude this browser from analytics.</div></div>
+          <div><small>Identity</small><p>No SalesMind session detected yet. This browser is already marked as staff. Open the SalesMind app to associate your work email.</p></div>
+          <div><small>Recent detections</small><button id="clear-list">Clear</button><ul id="detections" aria-live="polite"><li>sales-mind.ai <span>Firefox · 2 min ago</span></li><li>sales-mind.ai <span>Firefox · 1 hr ago</span></li></ul></div>
+        </div>
+      </div>
+      <div class="tracking-copy">
+        <small>Extension preview · Sample activity</small>
+        <h3>Compare staff and visitor activity</h3>
+        <p>Simulate one form open in each browser. Both see the same design. Only the visitor adds an analytics event.</p>
+        <div class="test-actions"><button id="visit-staff">Open as staff</button><button id="visit-public">Open as visitor</button></div>
+        <div class="counters"><div>Form opens<b id="opens">0</b></div><div>Recorded<b id="recorded">0</b></div><div>Excluded<b id="excluded">0</b></div></div>
+        <p id="test-status" role="status">Try a staff visit first.</p>
+        <button id="reset-test">Reset demo ↺</button>
+      </div>
+    </section>
+    <details class="field-notes">
+    <summary>How the team checks staff exclusion</summary>
+    <ol class="usage">
+      <li><b>Enable the extension.</b> In the browser profile used for testing, open Tracking Control and look for the green “Staff signal active” indicator. A missing account email doesn’t mean tracking is on.</li>
+      <li><b>Visit an approved site.</b> Open the SalesMind website and check Recent detections for the domain. Signing in to the SalesMind app can add work identity, but a staff session isn’t required for the initial exclusion.</li>
+      <li><b>Test the real flow.</b> Check form validation, time selection and the confirmation state. Clearing recent detections only clears the list. It doesn’t turn off staff exclusion.</li>
+    </ol>
+    <p>On the website, I handled the staff signal in Chrome and Firefox and suppressed GA4, PostHog and Clarity tracking, including experiment exposure events. I verified that the variants still rendered and that staff test sessions emitted no analytics events. This affects reporting only: a real booking still reaches the calendar.</p>
+    </details>
+    <h2 id="pricing">Which pricing page led to a booking?</h2>
+    <p>I also used PostHog to compare three pricing designs. In a second round, I split traffic <b>50% / 50%</b> between two versions. I logged which one a visitor actually saw and attached that information to subsequent booking events.</p>
+    <p>I excluded staff traffic and fixed the order of identification and confirmation events so a single booking journey stayed connected. That meant the team could compare the share of visitors who completed a booking for each design.</p>
+    <p>One detail mattered more than I expected. An embedded calendar could appear simply because a page loaded. A visitor had to click to open the booking dialog. I recorded the trigger separately so the two actions wouldn’t count as the same sign of interest.</p>
+    <section class="sm-intro" id="evidence">
+      <h2>What I could verify</h2>
+      <div>
+        <p>I could trace a pricing variant to a confirmed booking and verify that staff checks stayed out of the counts. That gave the team a way to compare designs. I don’t have a verified winner or a conversion lift to report.</p>
+        <p>Before recommending a phone requirement, I’d compare attended meetings per visitor assigned to each version, using the same follow-up window. I’d also look at bookings per visitor and attendance per booking to see where the difference came from.</p>
+      </div>
+    </section>
+    <section class="sm-intro" id="lessons">
+      <h2>The screen I’d design next</h2>
+      <div>
+        <p>A visitor taps Confirm and loses their connection. The calendar might already have accepted the appointment. Offering a retry straight away could leave them with two meetings.</p>
+        <p>I’d check for an existing appointment first. If the booking went through, I’d show the time and timezone again. Otherwise, I’d keep the visitor’s selections and offer a retry. I’d test that on a slow mobile connection and track repeat submissions alongside confirmed bookings.</p>
+      </div>
+    </section>
     <section class="sm-intro" id="story">
       <h2>Showing what the agent actually does</h2>
       <div>
@@ -140,96 +247,6 @@
     <p>A desktop audit of 737 English pages found 405 below a perfect accessibility score. Fixing pages individually would have repeated the same work. I traced failures back to shared components, including a decorative reading indicator exposed to assistive technology and invalid markup around the pricing stars.</p>
     <p>The pricing issue affected two of the three layouts. The browser and React disagreed about the page structure, so the interface had to render again. Fixing the shared markup removed that difference between variants. I added regression checks so future changes would flag the same issue before release.</p>
     </details>
-    <section id="full-flow" class="system-study">
-      <small>Production screenshots / sales-mind.ai</small>
-      <h2>Finding a time before sharing an email</h2>
-      <p>In an earlier version I put the email field first. The current design lets visitors check availability before giving us their details. Here, the visitor has selected 10:30 AM in Bangkok. They can still change the time before entering a work email.</p>
-      <figure class="capture desktop-booking">
-        <a href="screens/sm-calendar.webp"><img src="screens/sm-calendar.webp" width="1672" height="1592" loading="lazy" alt="Live SalesMind booking dialog with Friday 18 December at 10:30 AM selected, an empty work email field and a disabled confirmation button"></a>
-        <figcaption>Desktop · Selected time, before confirmation <a class="text-link" href="https://sales-mind.ai/en">Visit SalesMind AI ↗</a></figcaption>
-      </figure>
-      <div class="mobile-booking">
-        <div>
-          <h3>Keeping the date visible on mobile</h3>
-          <p>A full month takes up most of a phone screen. I changed the mobile layout to show one week above the time slots, so visitors can compare dates and times in the same view.</p>
-          <p>The tradeoff is a longer scroll on days with many openings. The summary repeats the selected time and timezone near the email field so visitors can verify both before they confirm.</p>
-        </div>
-        <figure class="capture">
-          <a href="screens/sm-mobile.webp"><img loading="lazy" src="screens/sm-mobile.webp" width="780" height="1688" alt="Mobile production calendar with one week of dates and three columns of times"></a>
-          <figcaption>Mobile · Availability</figcaption>
-        </figure>
-        <figure class="capture">
-          <a href="screens/sm-summary.webp"><img loading="lazy" src="screens/sm-summary.webp" width="780" height="1688" alt="Mobile work email field, Bangkok timezone and selected appointment summary"></a>
-          <figcaption>Mobile · Selection summary</figcaption>
-        </figure>
-      </div>
-    </section>
-    <h3>Feedback after submission</h3>
-    <p>In an earlier version, the interface showed one static message while a sequence of tasks ran. I split the feedback into two states, “Reserving” and “Confirming”, and tied the success message to the calendar’s response.</p>
-    <p>I prepared contact details earlier and moved analytics and CRM notes out of the customer’s wait. The booking still had to succeed before anyone saw “Confirmed”.</p>
-    <h2 id="booking">Testing form length and required fields</h2>
-    <p>Asking for a phone number might help someone attend a meeting. It might also stop them from booking at all. I built two rounds of three-way form tests in PostHog to separate those questions.</p>
-    <section class="design-evidence" aria-label="Experiment measurement plan">
-      <div><small>Product analytics / Test design</small>
-        <h3>The tradeoff between bookings and attendance</h3>
-        <p>A form can generate more submissions and still lead to fewer conversations. For the second round, I treated attendance as the main outcome and checked how much the phone requirement affected bookings.</p>
-        <p>The test plan allowed a booking rate drop of at most 20% relative to email alone. That threshold was a decision rule, not an observed result.</p>
-      </div>
-      <div><table class="points"><caption>Booking experiments · Decision criteria</caption>
-        <thead><tr><th>Test</th><th>What changed</th><th>What to check</th></tr></thead>
-        <tbody><tr><th>Form 01</th><td>Visible and required fields</td><td>Starts and confirmed bookings</td></tr>
-        <tr><th>Form 02</th><td>Required phone number</td><td>Attendance and booking rate</td></tr>
-        <tr><th>Calendar</th><td>How times are grouped</td><td>Confirmed bookings by layout</td></tr></tbody>
-      </table></div>
-    </section>
-    <details class="field-notes">
-    <summary>Experiment notes: two form tests and four calendars</summary>
-    <h3>Round one: fewer fields or fewer requirements?</h3>
-    <p>I compared a required full form, work email alone and a full form with only email required. The third version let us distinguish the effort of typing from the impression of seeing a long form. I tracked confirmed meetings as well as form starts.</p>
-    <h3>Round two: would a phone number help attendance?</h3>
-    <p>Email alone became the control. I added a required email-and-phone version and kept the full form for comparison. The main question was whether booked visitors showed up. I also watched booking rate, because better attendance among a much smaller group could still mean fewer conversations.</p>
-    <h3>Earlier calendar experiments</h3>
-    <p>I implemented a single-day panel, a soonest-first list and a multi-day calendar alongside the original picker. The four-way test assigned visitors evenly and kept their layout consistent across visits. I pinned day labels while scrolling and grouped times in the visitor’s timezone so a late slot wouldn’t appear under the wrong date.</p>
-    </details>
-    <h2 id="tracking">Excluding staff activity from analytics</h2>
-    <p>When teammates opened the booking form to check a release, their clicks could look like customer interest. I connected the website to SalesMind’s internal <b>Tracking Control</b> browser extension so staff could see the same randomized designs as customers without adding test activity to the reports.</p>
-    <section class="tracking-demo" aria-label="Tracking Control demonstration">
-      <div class="popup-preview">
-        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="popup-body">
-          <div class="popup-heading"><div class="product-brand"><i></i> SalesMind</div><small>Tracking Control</small></div>
-          <div class="signal"><i></i><div><strong>Staff signal active</strong>Approved sites exclude this browser from analytics.</div></div>
-          <div><small>Identity</small><p>No SalesMind session detected yet. This browser is already marked as staff. Open the SalesMind app to associate your work email.</p></div>
-          <div><small>Recent detections</small><button id="clear-list">Clear</button><ul id="detections" aria-live="polite"><li>sales-mind.ai <span>Firefox · 2 min ago</span></li><li>sales-mind.ai <span>Firefox · 1 hr ago</span></li></ul></div>
-        </div>
-      </div>
-      <div class="tracking-copy">
-        <small>Extension preview · Sample activity</small>
-        <h3>Compare staff and visitor activity</h3>
-        <p>Simulate one form open in each browser. Both see the same design. Only the visitor adds an analytics event.</p>
-        <div class="test-actions"><button id="visit-staff">Open as staff</button><button id="visit-public">Open as visitor</button></div>
-        <div class="counters"><div>Form opens<b id="opens">0</b></div><div>Recorded<b id="recorded">0</b></div><div>Excluded<b id="excluded">0</b></div></div>
-        <p id="test-status" role="status">Try a staff visit first.</p>
-        <button id="reset-test">Reset demo ↺</button>
-      </div>
-    </section>
-    <details class="field-notes">
-    <summary>How the team checks staff exclusion</summary>
-    <ol class="usage">
-      <li><b>Enable the extension.</b> In the browser profile used for testing, open Tracking Control and look for the green “Staff signal active” indicator. A missing account email doesn’t mean tracking is on.</li>
-      <li><b>Visit an approved site.</b> Open the SalesMind website and check Recent detections for the domain. Signing in to the SalesMind app can add work identity, but a staff session isn’t required for the initial exclusion.</li>
-      <li><b>Test the real flow.</b> Check form validation, time selection and the confirmation state. Clearing recent detections only clears the list. It doesn’t turn off staff exclusion.</li>
-    </ol>
-    <p>On the website, I handled the staff signal in Chrome and Firefox and suppressed GA4, PostHog and Clarity tracking, including experiment exposure events. I verified that the variants still rendered and that staff test sessions emitted no analytics events. This affects reporting only: a real booking still reaches the calendar.</p>
-    </details>
-    <h2 id="pricing">Which pricing page led to a booking?</h2>
-    <p>I also used PostHog to compare three pricing designs. In a second round, I split traffic <b>50% / 50%</b> between two versions. I logged which one a visitor actually saw and attached that information to subsequent booking events.</p>
-    <p>I excluded staff traffic and fixed the order of identification and confirmation events so a single booking journey stayed connected. That meant the team could compare the share of visitors who completed a booking for each design.</p>
-    <p>One detail mattered more than I expected. An embedded calendar could appear simply because a page loaded. A visitor had to click to open the booking dialog. I recorded the trigger separately so the two actions wouldn’t count as the same sign of interest.</p>
-    <details class="field-notes">
-      <summary>Explore an example with fictional booking data</summary>
-      <div class="prototype" data-demo="funnel"></div>
-    </details>
     <h2 id="multica">Sales Label reporting with Multica Autopilot</h2>
     <p>At Sales Label, the team needed to know whether visitors were engaging with the website and where they stopped on the way to a booking. I used Multica Autopilot to schedule the PostHog dashboard refresh. Once the schedule was in place, I removed the duplicate GitHub workflow so only one job was responsible for the refresh.</p>
     <div class="process" aria-label="Sales Label reporting workflow">
@@ -302,13 +319,6 @@
       <p>I placed “What counts as a qualified meeting?” immediately after the question about the minimum guarantee. The answer defines who must attend, explains how a no-show is replaced or rescheduled and describes how the customer can dispute a meeting in the weekly review.</p>
       <p>I published the answer across <b>13 locales</b>. The visible FAQ and its <code>FAQPage</code> structured data read from the same content, so a later edit updates both. I checked translation keys across languages and corrected two damaged Portuguese phrases. The release passed the answer-engine audit, locale checks and 558 unit tests.</p>
       <p><b>What I’d check next:</b> If an assistant says a scheduled meeting counts even when nobody attends, the answer is wrong, even if it mentions SalesMind. I’d check the attendance rule, no-show policy and dispute process separately, then verify that the citation leads to the published terms.</p>
-    </section>
-    <section class="sm-intro" id="lessons">
-      <h2>The screen I’d design next</h2>
-      <div>
-        <p>A visitor taps Confirm and loses their connection. The calendar might already have accepted the appointment. Offering a retry straight away could leave them with two meetings.</p>
-        <p>I’d check for an existing appointment first. If the booking went through, I’d show the time and timezone again. Otherwise, I’d keep the visitor’s selections and offer a retry. I’d test that on a slow mobile connection and track repeat submissions alongside confirmed bookings.</p>
-      </div>
     </section>
     <div class="actions"><a class="button" href="https://sales-mind.ai/">Visit SalesMind AI ↗</a><a class="text-link" href="recommendation.html">Read the CEO’s recommendation →</a></div>
     <a class="next" id="onboarding" href="onboarding.html"><small>Next project</small>SalesMind onboarding →</a>

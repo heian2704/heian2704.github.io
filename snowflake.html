@@ -19,9 +19,9 @@
   <main class="wrap case snowflake story">
     <small>03 / 06 · Classroom game · iOS</small>
     <h1>Snowflake Playground<span>.</span></h1>
-    <p>I designed and helped build an iOS app for a classroom trading game. Hosts manage the clock and record sales while teams buy supplies and fold paper snowflakes by hand.</p>
+    <p>In a classroom trading game, the host had to judge each paper snowflake, update a spreadsheet and watch the clock. I designed the host and player flows and helped build the iOS app our team released.</p>
     <div class="role"><b>Released on iOS</b> UX/UI &amp; iOS development · Team of 3 · 4 months</div>
-    <div class="story-links"><a class="button" href="#full-flow">Play the full round ↓</a><a href="#process">Design decisions ↓</a></div>
+    <div class="story-links"><a class="button" href="#full-flow">Play the full round ↓</a><a href="#evaluation">Result &amp; next test ↓</a></div>
     <img class="showcase" src="screens/snow-cover.webp" alt="Paper shop, craft timer and round results" width="1800" height="1120">
     <section class="project-story" id="story">
       <small>Classroom activity / Assumption University</small>
@@ -29,7 +29,8 @@
       <p>In a design thinking exercise at my university, teams of five or six buy supplies with paper money. A student host pays $1, $3 or $5 for each finished snowflake, depending on its quality. The team with the highest profit wins.</p>
       <p>The decisions I wanted to preserve were physical and social: whether to share scissors, how much paper to buy and how long to spend on a single piece. Recording those decisions in Excel took the host’s attention away from the teams at the counter.</p>
       <h3>Dividing responsibility between the host and the app</h3>
-      <p>Over four months, I worked on UX, UI and iOS development in a team of three. I kept quality assessment with the host and assigned the repetitive work to the app. When the host selects a price, the app calculates the balance and adds the sale to the team’s history.</p>
+      <p>Our team shipped a shared timer, digital shop and leaderboard. I drew the line at judging the craft. The host still decides what a snowflake is worth. The app calculates the new balance and records the sale.</p>
+      <p><b>After release:</b> I revisited the booth queue, photo review and score breakdown for this portfolio. The walkthrough simulates both roles in one browser with sample trades. It shows my later design, separate from the App Store release.</p>
       <a class="text-link" href="#lessons">How the leaderboard changed ↓</a>
     </section>
     <section class="design-evidence" aria-label="Classroom scenario">
@@ -39,11 +40,6 @@
         <p>I turned those moments into three requirements: a team wallet, one clock visible on both devices and a transaction history that explains the score.</p>
       </div>
       <figure><img src="screens/snow-storyboard.webp" alt="Three illustrated scenes: lost team money, confusion about the round and a dispute between players." loading="lazy" width="2048" height="796"><figcaption>Problem scenario from the university project</figcaption></figure>
-    </section>
-    <section class="flow-board snow" id="full-flow" data-journey="snow">
-      <small>Interactive walkthrough · Sample round</small>
-      <h2>Play both sides of the counter.</h2>
-      <p>Room 0123 opens mid-game with sample trades and eight snowflakes for Team 01. As a player, <a class="text-link" href="#screen-18">upload photos</a> or try the samples. As the host, <a class="text-link" href="#screen-8">review a snowflake</a> and open History to check the payment.</p>
     </section>
     <section class="brief" id="process">
       <div><small>Iteration / Round controls</small><h2>One tap could end the round for everyone.</h2>
@@ -64,8 +60,14 @@
       <p>The booth taught me a related lesson about status labels. A payment can be complete while the team is still waiting for paper. I separated “Paid” from pickup confirmation so the host knows which part of the transaction still needs attention.</p>
       <a class="text-link" href="https://apps.apple.com/th/app/snowflake-playground/id6742320071">View Snowflake Playground on the App Store ↗</a>
     </section>
-    <section class="verdict"><small>Release and next test</small><h2>Resolving a disputed sale during play</h2>
-      <p>Our three-person team released the iOS app on the App Store. To evaluate these refinements, I’d give a new host three receipts, introduce a disputed order and time how long it takes to reconcile the trade without stopping the round.</p>
+    <section class="verdict" id="evaluation"><small>Release and next test</small><h2>Resolving a disputed sale during play</h2>
+      <p>A receipt can explain a balance, but checking it still takes the host away from the queue. I’d compare the released flow and this revision using equivalent disputed orders. Can a new host identify the right photo, verify the payment and tell whether the team collected its supplies?</p>
+      <p>I’d record correct resolutions first, then time to resolve, repeat payments and interruptions to the round. A faster queue means little if the wrong team gets paid.</p>
+    </section>
+    <section class="flow-board snow" id="full-flow" data-journey="snow">
+      <small>Post-release exploration · Sample round</small>
+      <h2>Play both sides of the counter.</h2>
+      <p>Room 0123 opens mid-game with sample trades and eight snowflakes for Team 01. As a player, <a class="text-link" href="#screen-18">upload photos</a> or try the samples. As the host, <a class="text-link" href="#screen-8">review a snowflake</a> and open History to check the payment.</p>
     </section>
     <a class="next" href="au-quest.html"><small>Next project</small>AU Quest →</a>
   </main>

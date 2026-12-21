@@ -10,7 +10,7 @@ const studies = {
       ['Player','Keep the team focused on the craft.','Enter the room, join a team and follow the host’s clock. Buy supplies, submit photos for review and check awards in the gallery.',[['Join room',8],['Enter code',9],['Join team',10],['Craft',11],['Sell',12],['Team shop',13],['Upload photos',17],['Rankings',14],['Gallery',15],['Results',16]]]
     ],
     title:'The cost of one sheet of paper',
-    example:'A team starts with 10 tokens, spends 2 on paper and earns 5 for its snowflake. The number that matters is 13, but the interface needs to explain how the team got there.',
+    example:'Take a simple trade: 10 starting tokens, minus 2 for paper, plus 5 for a snowflake. A balance of 13 is correct, but it can’t tell the host whether the team has already picked up its paper.',
     details:[
       ['Pickup','Paid doesn’t mean collected.','The team needs proof of payment while the host needs a quantity. A purchase adds a notification to the player’s shop. The host checks that order when handing over the supplies.','Try the shop',13,'Player shop with prices, balance and supplies'],
       ['Transfer','Inspect before paying.','A team can submit several snowflakes. I kept the selected photo visible through confirmation and marked paid entries with a check. History pairs each award with its photo and the balance after payment.','Open team transfer',7,'A selected snowflake, thumbnail strip and award options'],
@@ -26,7 +26,7 @@ const studies = {
     title:'Comparing results across terms',
     example:'In the sample record, a student earned an A− in English 1 and an A in English 2. Seeing both grades gives the student a reason to reflect: what changed in the way I studied, and could it help in another course?',
     details:[
-      ['Navigation','A year is easier to recall than a chapter.','I paired each chapter with a year. Both terms use the same grade and XP columns, so students can scan the results vertically. Progress bars mark courses still in progress.','Switch years',1,'Two terms of course grades with aligned grade and XP columns'],
+      ['Navigation','Show the year beside the chapter.','Both terms use the same grade and XP columns, so students can scan the results vertically. Progress bars distinguish courses still in progress from completed courses.','Switch years',1,'Two terms of course grades with aligned grade and XP columns'],
       ['Progress','Leave a way out of the game.','I put the profile before the wardrobe. A student can check their level, see what they own and return to the same term without opening the store or spending anything.','Inspect the profile',2,'XP, gems and inventory with a direct return to grades'],
       ['Rewards','Preview is different from purchase.','Glasses cost 100 gems and the hat costs 150 in this example. The preview shows the balance that would remain. Once owned, an item can be equipped again without a second charge.','Try the wardrobe',3,'Glasses and hat choices with the projected gem balance']
     ]
@@ -60,7 +60,7 @@ const studies = {
     details:[
       ['Art direction','Show the light, then the shell.','The room photo shows a quality a product name can’t convey: the pattern cast by the shade. I kept the cream surfaces and olive labels quiet so the material stays in focus.','Inspect the lamp',1,'Patterned pendant lights and reclaimed coconut material description'],
       ['Shopping bag','Two rows or two lamps?','Two identical line items can look like an accidental duplicate. I combined them into one adjustable row so a shopper can check the quantity and subtotal in the same place.','Change quantity',2,'Single lamp quantity control and itemized subtotal'],
-      ['Checkout','Keep delivery out of the item price.','One lamp costs IDR 50,000. Switching delivery changes the total from IDR 60,000 to IDR 70,000. The receipt explains the 5% profit pledge separately so it can’t be mistaken for another charge.','Compare totals',3,'Delivery choices and the separate item, shipping and total amounts']
+      ['Checkout','Keep delivery out of the item price.','One lamp costs IDR 50,000. Switching delivery changes the total from IDR 60,000 to IDR 70,000. The receipt keeps the proposed 5% contribution outside the list of charges.','Compare totals',3,'Delivery choices and the separate item, shipping and total amounts']
     ]
   },
 };
@@ -91,9 +91,9 @@ process.innerHTML=`
     <a class="detail-image" href="${href(target)}"><img loading="lazy" src="screens/${study.file}-detail-${i}.webp" alt="${alt}" width="155" height="148"></a>
     <div><small>0${i+1} / ${tag}</small><h3>${title}</h3><p>${copy}</p><a class="text-link" href="${href(target)}">${action} ↗</a></div>
   </article>`).join('')}</div>`;
-(document.querySelector('.design-evidence') || board).before(process);
+document.querySelector('.design-evidence').after(process);
 const links = document.querySelector('.story-links,.study-links');
-const processLink = links.querySelector('[href="#process"]') || document.createElement('a');
+const processLink = document.createElement('a');
 processLink.href='#design-process';
 processLink.textContent='Design process ↓';
 links.firstElementChild.after(processLink);
