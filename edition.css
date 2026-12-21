@@ -1,0 +1,54 @@
+/* Case study covers, followed by a short decision and its supporting example. */
+main.case:has(.case-front){padding-top:clamp(32px,4.6vw,72px)}
+.case-front,.decision{display:grid;align-items:center;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:5%}
+.case-front{padding-bottom:clamp(44px,5vw,76px)}
+.case-front .front-copy h1{font-size:clamp(48px,5.35vw,76px);line-height:1.01;margin:20px 0;letter-spacing:-.064em}
+.case-front .front-copy h1+p{font-size:clamp(17px,1.4vw,20px);color:#343237;line-height:1.55;margin:0}
+.case-front .front-copy small{letter-spacing:.04em}
+.case-front .role{gap:8px;font-size:11px;letter-spacing:.045em;margin:20px 0}
+.case-front .story-links{gap:10px 18px;font-size:14px}
+.case-front .story-links a{display:inline-flex;align-items:center;min-height:44px}
+.case-front .story-links .button{padding:11px 16px;font-size:14px}
+.case-front .front-art{position:relative;background:var(--accent);border:1.5px solid;box-shadow:10px 10px #12135655;isolation:isolate}
+.front-art:before,.front-art:after{content:"";display:block;height:clamp(26px,4vw,60px);background:radial-gradient(#14121c33 .8px,transparent 1px) 0 0/7px 7px}
+.front-art:before{border-bottom:1px solid}
+.front-art:after{border-top:1px solid}
+.case-front .front-art .showcase,.case-front .front-art .cover img{width:100%;margin:0;border-radius:0}
+.onboarding .case-front,.onboarding .decision{--accent:#ffd3bc}
+.sales-study .case-front,.sales-study .decision{--accent:#ffcede}
+.case-front .project-meta{margin:20px 0 0;gap:12px}
+.case-front .project-meta a{display:inline-flex;align-items:center;min-height:44px;background:var(--ink);color:white;border-radius:5px;padding:10px 16px;text-decoration:none;box-shadow:none}
+.case-front .sm-byline{font-size:13px;gap:6px 12px;padding-bottom:10px}
+.case-front .sm-masthead{display:block;margin:0}
+.case-front .sm-masthead dl{margin:20px 0;display:grid;gap:6px 12px;grid-template-columns:40% 1fr;border-left:0;padding:0}
+.case-front .sm-masthead dl dt{margin:0;font-size:11px;letter-spacing:.02em}
+.case-front .sm-masthead dd{font-size:14px}
+.case-front .sm-cover{padding:5%;border-radius:0;background:#281f30;grid-template-columns:3.32fr 1fr}
+.case-front .sm-cover a:nth-child(2){width:auto;display:block;grid-area:1/2}
+.case-front .sm-cover a:nth-child(2):after{content:'↗';position:absolute;width:32px;height:32px;justify-content:center;background:var(--paper);text-decoration:none}
+.case .decision{padding-block:clamp(36px,4vw,60px);border-block:1.5px solid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%}
+.case .decision h2{font:normal clamp(36px,3.65vw,54px)/1.06 Georgia,serif;letter-spacing:-.045em;margin:14px 0 18px}
+.case .decision p{font-size:clamp(16px,1.3vw,18px);line-height:1.6}
+.decision .text-link{font-size:15px;margin-top:16px;padding-block:10px}
+.trace{background:var(--ink);padding:clamp(18px,2.4vw,34px);color:white;border-radius:4px;box-shadow:6px 6px var(--accent)}
+.trace small{color:var(--accent);letter-spacing:.05em}
+.trace ol{list-style:none;padding:0;margin:14px 0 18px}
+.trace li{display:flex;align-items:baseline;justify-content:space-between;gap:5px 12px;border-bottom:1px solid #ffffff36;padding:13px 0;font-size:clamp(15px,1.25vw,18px);flex-wrap:wrap}
+.trace li span{color:#eeeae4}
+.trace li b{color:white;font-variant-numeric:tabular-nums}
+.trace li:last-child b{color:var(--accent)}
+.trace summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:46px;cursor:pointer;font-weight:750;font-size:16px;line-height:1.4;list-style:none}
+.trace summary::-webkit-details-marker{display:none}
+.trace summary:after{content:'+';display:grid;place-items:center;background:var(--accent);color:var(--ink);font-size:23px;width:34px;height:34px;flex:none;border-radius:50%;transition:transform .22s}
+.trace details[open] summary:after{transform:rotate(45deg)}
+.trace summary:is(:hover,:focus-visible){color:var(--accent);outline-color:var(--accent)}
+.case .trace details p{color:white;font-size:16px;margin-top:14px}
+.skip-board{display:block;width:fit-content;min-height:44px;padding-block:10px;text-decoration:underline;text-underline-offset:4px;font-size:15px;margin:0 0 16px auto}
+@media(max-width:900px){
+  .case .case-front,.case .decision{grid-template-columns:minmax(0,1fr);gap:28px}
+  .case-front .front-copy h1{font-size:clamp(40px,9.6vw,70px)}
+  .case-front .front-copy h1+p{max-width:55ch}
+  .case-front .front-art{box-shadow:5px 5px #12135655}
+  .front-art:before,.front-art:after{height:24px}
+  .case .decision .text-link{margin-top:10px}
+}
