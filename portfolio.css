@@ -22,7 +22,7 @@ header{border-bottom:var(--rule)}
 nav{min-height:84px;gap:clamp(24px,3vw,52px);font-size:15px}
 .brand{margin-right:auto;gap:10px;font-size:22px;font-weight:800;letter-spacing:-.055em;white-space:nowrap}
 .brand img{width:36px;transition:transform .45s}
-.brand:hover img{transform:rotate(75deg)}
+.brand:hover img{transform:rotate(-8deg) scale(1.08)}
 nav a:not(.button,.brand):hover,.text-link:hover,footer a:hover,.next:hover{color:#c23b14}
 .button,.comparison button{display:inline-flex;gap:16px;justify-content:center;border:1.5px solid var(--ink);border-radius:50px;padding:14px 24px;background:var(--ink);color:white;font-size:15px;font-weight:750;line-height:1.45;transition:transform .2s,box-shadow .2s}
 nav .button{padding:10px 19px}
@@ -50,7 +50,6 @@ nav .button{padding:10px 19px}
 .hero p{margin-top:23px;max-width:min(94%,29em);font-size:clamp(17px,1.37vw,20px);color:#343237}
 .art{position:relative;align-self:end;--dx:0;--dy:0;pointer-events:none}
 .art:before{content:"";position:absolute;border-radius:50%;border:1.5px solid var(--ink)}
-.art img{filter:grayscale(1) contrast(1.28)}
 .art img{position:relative;width:108%;max-width:none;margin-left:-3%;transform:translate(calc(var(--dx)*18px),3px) rotate(calc(var(--dx)*3deg));transition:transform .4s ease-out;transform-origin:center bottom}
 .art:before{inset:10% 2% -5% 3%;background:radial-gradient(#22120844 .7px,transparent .9px) 0 0/4px 4px,#ff7446;transform:translate(calc(var(--dx)*-24px),calc(var(--dy)*-20px));transition:transform .4s}
 #motion{position:absolute;right:16px;bottom:14px;background:#fff9;border:1px solid #19181c42;border-radius:22px;font:650 12px Manrope,sans-serif;padding:6px 12px}

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 510" role="img" aria-label="Hein Thant wearing HT headphones">
+  <defs>
+    <pattern id="tone" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <circle cx="2" cy="2" r="1" fill="#111"/>
+    </pattern>
+    <pattern id="fade" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <circle cx="1.5" cy="1.5" r="1"/>
+    </pattern>
+    <pattern id="cut" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+      <path d="M0 0V4" stroke="#111" stroke-width="1.2"/>
+    </pattern>
+    <linearGradient id="shell" x2=".72" y2="1">
+      <stop stop-color="#fff"/><stop offset=".47" stop-color="#fffeff"/><stop offset="1" stop-color="#bab9b8"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Profile and neck -->
+    <path fill="#fffefa" stroke="black" stroke-width="3.6" d="M181 115Q157 155 154 197L148 215Q146 220 152 234Q153 243 143 257L122 281Q115 293 130 297L147 302L146 312Q137 322 156 326L151 332Q150 339 161 344L164 361Q168 379 192 376L233 368L235 423L384 374Q345 342 355 269L380 177L292 84Z"/>
+    <path fill="#cfcecd" d="M157 186L166 154L285 147L333 300L242 395L248 354L195 365L232 336L238 297L206 287L223 267L180 277L208 253L170 246L208 231L174 210L153 215Z"/>
+    <path fill="url(#tone)" d="M155 206L184 192L221 205L214 224L238 237L192 265L203 251L177 244L203 231L166 220ZM249 284L239 331L192 367L274 345L311 293Z"/>
+    <path d="M204 375Q250 356 303 307L249 384L244 405L234 409L232 370Z"/>
+    <path d="M152 215Q167 199 185 204L210 215L186 211L165 215L154 220ZM157 236Q175 222 198 233L204 237L185 233L165 236Z"/>
+    <path d="M159 236Q177 228 198 235L176 243Q165 243 159 236Z" fill="white" stroke="black" stroke-width="1.6"/>
+    <path d="M161 236L175 232Q181 244 168 242Z"/>
+    <circle cx="172" cy="235.6" r="1.7" fill="white"/>
+    <path d="M159 209Q173 198 194 207M169 226Q185 221 196 228M168 247L182 247M133 284L130 289L137 291M144 295Q152 290 159 297M164 344L174 344" fill="none" stroke="black" stroke-width="1.9"/>
+    <path d="M150 301L166 305L160 316L146 316Z" fill="url(#cut)"/>
+    <path d="M144 318L155 316L172 317L180 314Q164 326 155 327L147 324Z" fill="url(#tone)"/>
+    <path d="M145 319Q159 316 166 319L180 314L168 321L154 322ZM153 333Q164 334 178 328L168 335Z"/>
+    <!-- Tousled fringe, shorter sides and white blade highlights -->
+    <path d="M151 196L164 173Q144 190 123 175L136 173Q109 161 116 132L122 144Q111 113 142 85L132 103Q151 67 194 62L179 54L211 47L199 41Q233 30 258 43L245 28Q281 27 317 54L309 35Q343 49 358 76L358 63Q395 88 397 121L408 116L405 143Q421 177 400 216L416 205Q410 237 385 256L398 253L376 281L387 274L362 321L361 345L345 323L343 334L291 289L249 239L239 248Q244 208 219 182Q208 201 181 200L202 183Q184 198 163 195L171 188Z" stroke="#000" stroke-width="3"/>
+    <path d="M142 161Q117 118 173 90Q132 117 142 161ZM137 128Q147 89 217 73Q155 95 137 128ZM154 148Q159 114 197 108Q166 120 154 148ZM130 164Q167 187 201 127Q175 190 130 164ZM161 180Q187 181 219 144Q192 188 161 180ZM191 190Q215 176 226 151Q223 173 191 190ZM186 90Q229 58 269 80Q232 66 186 90ZM361 115Q399 144 373 191Q390 150 361 115ZM383 117L399 145L396 128ZM365 224L391 212L376 226Z" fill="white"/>
+    <path d="M124 134Q129 99 181 76M154 163Q175 160 187 144M181 102Q199 91 218 90M207 78Q238 68 256 76M142 174Q169 180 189 156M190 173Q212 152 214 141M230 172L237 154M366 149Q377 169 370 188M365 263L356 287M388 154Q392 175 384 188" stroke="white" fill="none" stroke-width="1.4"/>
+    <path d="M125 153Q104 124 138 97M175 69L202 58M193 54Q217 38 246 45M266 40Q295 37 328 69M155 190Q191 194 209 160M217 172Q212 191 190 203M387 113Q419 150 405 184" stroke="black" stroke-width="2" fill="none"/>
+    <path d="M224 193L244 229L247 251L239 268L238 242L231 220L220 210Z" fill="url(#fade)"/>
+    <!-- Headband and adjustable rail -->
+    <g stroke="black" stroke-width="3.2">
+      <path fill="url(#shell)" d="M173 87Q232 23 295 44Q383 74 349 224L313 216Q340 79 270 63Q226 52 173 87Z"/>
+      <path fill="white" d="M260 40Q359 56 323 218L311 215Q336 79 257 58L224 56Z"/>
+      <path fill="none" d="M310 78Q338 112 326 180L353 185M316 173L353 179M316 186L351 192"/>
+    </g>
+    <path d="M199 66Q228 44 250 48L225 57Z"/>
+    <g transform="rotate(13 301 248)" stroke="#050505" stroke-width="3.2">
+      <rect x="234" y="185" width="111" height="133" rx="49"/>
+      <rect x="241" y="189" width="98" height="125" rx="44" fill="#48474a"/>
+      <rect x="251" y="183" width="107" height="133" rx="46" fill="white"/>
+      <rect x="263" y="186" width="96" height="126" rx="44" fill="url(#shell)"/>
+      <path d="M274 274Q332 290 357 229V269Q345 328 290 300Z" fill="url(#cut)" stroke="none"/>
+      <circle cx="311" cy="246" r="26" fill="black"/>
+      <g transform="translate(292 227) scale(.79)" stroke="none">
+        <path fill="#ff602e" d="M0 0H38L48 10V48H10L0 38Z"/>
+        <path transform="translate(4) skewX(-9)" d="M6 10H13V21H18V17H25V38H18V27H13V38H6ZM18 10H42V16H35V38H28V16H18Z"/>
+      </g>
+      <path d="M277 210Q286 193 306 193M278 215L276 220" fill="none" stroke="white" stroke-width="2"/>
+    </g>
+    <!-- Collar, seams and headphone cable -->
+    <path d="M221 389Q314 362 354 320L385 355L375 366Q463 379 493 516H52Q77 449 155 428L215 412Z" stroke="black" stroke-width="3"/>
+    <g fill="none" stroke="#fffdfa">
+      <path stroke-width="2.5" d="M233 396L311 366M229 406L349 355M228 418L373 357M220 424L144 449L113 470M320 429Q406 341 470 483M336 406Q398 365 442 420"/>
+      <path stroke-width="1.1" d="M241 399L301 375M267 398L349 361M193 440L134 465L103 499M153 479L136 497M340 419L376 406M382 383Q429 381 471 471M326 441L348 429"/>
+    </g>
+    <path d="M270 311C265 360 182 364 188 417Q193 465 254 514" fill="none" stroke="black" stroke-width="6"/>
+    <path d="M190 415Q194 464 257 514" fill="none" stroke="white" stroke-width="2.5"/>
+  </g>
+</svg>
