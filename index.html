@@ -12,7 +12,7 @@
   <meta property="og:image" content="https://heian2704.github.io/portfolio-preview.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Illustrated portrait of Hein Thant, AI UX UI Designer in Bangkok.">
+  <meta property="og:image:alt" content="Hein Thant, AI UX UI Designer in Bangkok, and his SalesMind AI campaign controls.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="icon" href="mark.svg">
@@ -36,9 +36,19 @@
           <p>I’m an AI-native product designer who codes. At <b>SalesMind&nbsp;AI</b>, I took the website from Figma to production and prototyped how teams control AI outreach.</p>
           <div class="actions"><a class="button" href="#work">Selected work ↓</a><a class="text-link" href="Hein-Thant-Resume.pdf">Résumé PDF ↗</a></div>
         </div>
-        <div class="art">
-          <img src="hein-sketch.svg" alt="Ink illustration of Hein Thant in a blazer and open-collar shirt" width="304" height="320">
-        </div>
+        <section class="art" aria-label="Featured work: SalesMind AI onboarding">
+          <div class="sample-tools">
+            <small>SalesMind AI · Prototype</small>
+            <button type="button" aria-pressed="false" hidden>Dark preview</button>
+          </div>
+          <a href="onboarding.html#launch">
+            <div class="sample-shot">
+              <img src="screens/setup-light-9.webp" alt="Campaign activities: Copilot for replies and Autopilot for nurturing" width="1980" height="1377" fetchpriority="high">
+            </div>
+            <div class="sample-detail"><img src="screens/setup-light-9.webp" alt="" width="1980" height="1377"></div>
+            <span>Who approves an AI reply? <b aria-hidden="true">↗</b></span>
+          </a>
+        </section>
       </section>
       <button id="motion" hidden type="button">Pause motion</button>
     </div>
@@ -53,7 +63,7 @@
       </div>
       <div class="filters" role="group" aria-label="Filter projects" hidden>
         <button aria-pressed="true" data-filter="all">All work</button>
-        <button aria-pressed="false" data-filter="ai">AI &amp; SaaS</button>
+        <button aria-pressed="false" data-filter="ai">SalesMind AI</button>
         <button aria-pressed="false" data-filter="mobile">Mobile</button>
         <button aria-pressed="false" data-filter="shipped">Shipped</button>
         <small role="status">6 projects</small>
@@ -65,7 +75,7 @@
           <img class="detail-shot" src="screens/site-home-mobile.webp" alt="">
         </div>
         <div class="pitch">
-          <small>01 / Production website · B2B SaaS</small>
+          <small>01 / Website design &amp; development</small>
           <h3>SalesMind AI</h3>
           <p>I shipped a mobile calendar that shows available times before asking for an email. Then I tested which details to require from buyers.</p>
           <span class="text-link">Read the case study ↗</span>

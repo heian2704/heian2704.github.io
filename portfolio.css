@@ -50,8 +50,7 @@ nav .button{padding:10px 19px}
 .hero h1{font-size:clamp(68px,8.65vw,122px);letter-spacing:-.062em;word-spacing:.035em;white-space:nowrap;margin:23px 0 12px -.06em}
 .hero h2{font:italic clamp(33px,3.3vw,50px)/1.12 Georgia,serif;letter-spacing:-.04em}
 .hero p{margin-top:23px;max-width:min(94%,29em);font-size:clamp(17px,1.37vw,20px);color:#343237}
-.art{position:relative;align-self:end;--dx:0;--dy:0;pointer-events:none}
-.art img{position:relative;width:108%;max-width:none;margin-left:-3%;transform:translate(calc(var(--dx)*18px),3px) rotate(calc(var(--dx)*3deg));transition:transform .4s ease-out;transform-origin:center bottom}
+.art{position:relative;--dx:0;--dy:0}
 #motion{position:absolute;right:16px;bottom:14px;background:#fff9;border:1px solid #19181c42;border-radius:22px;font:650 12px Manrope,sans-serif;padding:6px 12px}
 .block{padding-block:clamp(55px,6vw,94px)}
 .section-title{justify-content:space-between;margin-bottom:38px;gap:12px}
@@ -293,7 +292,6 @@ dt{margin-bottom:7px}
   .wrap{width:91%}
   .hero{min-height:0}
   .intro{padding:54px 0}
-  .art{align-self:end}
   .button{padding:13px 17px;font-size:14px}
   .featured{grid-template-columns:52% 42%}
   .numbers{gap:16px}
@@ -311,7 +309,6 @@ dt{margin-bottom:7px}
   .hero p{margin-top:16px;max-width:32em}
   .intro{padding:42px 0 0}
   .actions{gap:10px;margin-top:24px}
-  .art{justify-self:center;width:min(78%,360px);margin-top:8px}
   #motion{right:10px;bottom:10px;background:var(--paper)}
   .section-title{display:block;margin-bottom:26px}
   .section-title small{display:block;margin-top:12px}
@@ -443,7 +440,6 @@ html:has(.reading){scroll-padding-top:74px}
 @media(max-width:580px){
   #top header nav{gap:2px 10px;padding:10px 0 2px}
   .hero .actions{gap:18px}
-  .art{margin-top:20px}
   .reading nav{gap:14px;font-size:13px}
   .reading .brand{font-size:16px}
   .reading .brand img{width:21px}

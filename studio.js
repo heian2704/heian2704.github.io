@@ -9,6 +9,15 @@ if (stage) {
   };
   followBookmark();
   window.addEventListener('hashchange', followBookmark);
+  const preview=stage.querySelector('.sample-tools button');
+  preview.hidden=false;
+  preview.onclick=()=>{
+    const dark=preview.getAttribute('aria-pressed')!=='true';
+    preview.setAttribute('aria-pressed',dark);
+    stage.querySelectorAll('.art img').forEach(image=>{
+      image.src=`screens/setup-${dark?'dark':'light'}-9.webp`;
+    });
+  };
   const work = document.querySelector('#work');
   const picker = work.querySelector('.view-switch');
   const filters=work.querySelector('.filters');
