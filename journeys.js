@@ -28,7 +28,7 @@ function record(chapter,term) {
   }).join('');
   return `<div class="grade-list"><div class="course"><b>Course</b><span>Grade</span><span>${pending?'Progress':'XP'}</span></div>${courses}</div>`;
 }
-const accessories = {glasses:['Glasses',100],hat:['Sun hat',150]};
+const accessories = {classic:['Classic',0],glasses:['Glasses',100],hat:['Sun hat',150]};
 const chevron = `<svg class="q-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>`;
 function quest() {
   const {chapter,term,item,equipped,gems,owned} = state;
@@ -47,11 +47,11 @@ function quest() {
       ? `<div class="subject ongoing"><span>${name}</span><progress aria-label="${name}" max="100" value="60"></progress><b>60%</b></div>`
       : `<div class="subject"><span>${name}</span><b>${first?'A−':'A'}</b><div>${first?40:45}</div></div>`;
   }).join('');
-  const gear = id=>art(id==='hat'?'sunhat-cutout':'frames-cutout');
+  const gear = id=>id==='classic'?'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="15" fill="none" stroke="#917fa8" stroke-width="3"/><path d="m13 35 22-22" stroke="#917fa8" stroke-width="3"/></svg>':art(id==='hat'?'sunhat-cutout':'frames-cutout');
   const saved = equipped===item;
   const affordable = price<=gems;
   const after = saved || !affordable ? gems : gems-price;
-  const outfit = equipped?gear(equipped):`<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#5094ce" d="M11 4q5 7 10 0l10 6-4 7-4-2v14H9V15l-4 2-4-7Z"/></svg>`;
+  const outfit = equipped!=='classic'?gear(equipped):`<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#5094ce" d="M11 4q5 7 10 0l10 6-4 7-4-2v14H9V15l-4 2-4-7Z"/></svg>`;
   return [
     ['AU Quest',`View ${2022+chapter} grades`,`
       <button class="identity" data-go="2" aria-label="View Hein Thant’s profile">${avatar(equipped)}<span><b>Hein Thant</b>Level 2 · 270 XP</span>${chevron}</button>
@@ -67,14 +67,18 @@ function quest() {
       <div class="level">${row('Level 2','270 / 540 XP')}<progress aria-label="Level progress" max="540" value="270"></progress><span>270 XP to level 3</span></div>
       <div class="outfit"><div>${outfit}</div><span>Wearing<b>${look}</b></span>${wallet(gems)}</div>
       <button class="skip" data-go="1">View grades</button>`,'The profile separates academic progress from the gems available for accessories. Students can return directly to their grades.'],
-    ['Edit avatar',!affordable?'Return to profile':saved?'View saved look':'Review look',back(2,'Back to profile')+stage(item)+`
+    ['Edit avatar',!affordable?'Return to profile':saved?'View profile':price?`Review · ${price} gems`:'Review look',back(2,'Back to profile')+`
+      <div class="try-on ${state.zoomLook?'close-up':''}">${stage(item)}
+        <button data-zoom-look aria-pressed="${!!state.zoomLook}" aria-label="Close-up preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 10h8${state.zoomLook?'':'M10 6v8'}"/></svg></button>
+        <span>${saved?'Wearing':'Preview'} · ${label}</span>
+      </div>
       <div class="q-group"><div class="closet-heading"><b>Accessories</b>${wallet(gems)}</div>
-      <div class="wardrobe">${Object.entries(accessories).map(([id,[name,value]])=>choice('item',id,`${gear(id)}${name}<span>${id===equipped?'Equipped':owned.includes(id)?'Owned':value+' gems'}</span>`)).join('')}</div></div>
-      <div class="checkout-line" role="status">${!affordable?`You need ${price-gems} more gems`:row(price?'Balance after purchase':'Current balance',`${after} gems`)}</div>`,'Students can try either item without spending gems. The preview shows how much they would have left before they decide.'],
-    [saved?'Look saved':affordable?'Review look':'My look',saved?'View profile':affordable?`Equip for ${price} gems`:'Edit avatar',back(3,'Back to wardrobe')+`
+      <div class="wardrobe">${Object.entries(accessories).map(([id,[name,value]])=>choice('item',id,`${gear(id)}${name}<span>${id===equipped?'Wearing':!value?'Free':owned.includes(id)?'Owned':value+' gems'}</span>`)).join('')}</div></div>
+      <div class="checkout-line" role="status">${!affordable?`You need ${price-gems} more gems`:row(price?'After purchase':'Current balance',wallet(after))}</div>`,'Zoom in to check the fit or choose Classic to remove an accessory. Trying on a look never spends gems.'],
+    [saved?'Look saved':affordable?'Review look':'My look',saved?'View profile':!affordable?'Edit avatar':price?`Equip for ${price} gems`:'Save look',back(3,'Back to wardrobe')+`
       ${stage(affordable?item:equipped)}
       <div class="student-name" role="status">${affordable?label:look}<span>${saved?'✓ Equipped on your profile':affordable?'Preview · No gems spent':'Your balance is unchanged'}</span></div>
-      <div class="look-summary">${saved || !affordable?row('Academic progress','270 XP'):row('Your balance',`${gems} gems`)+row(label,`−${price} gems`)}${row(saved || !affordable?'Gem balance':'Remaining balance',wallet(after))}</div>
+      <div class="look-summary">${saved || !affordable?row('Academic progress','270 XP'):row('Your balance',`${gems} gems`)+row(label,price?`−${price} gems`:'Free')}${row(saved || !affordable?'Gem balance':'Remaining balance',wallet(after))}</div>
       <div class="student-nav">${saved || !affordable?'<button data-go="0">Home</button><button data-reset>Restart quest</button>':'<button data-go="3">Change accessory</button>'}</div>`,'One confirmation spends gems and saves the look. The new accessory appears on the profile and home screen, while academic XP stays the same.'],
   ];
 }
@@ -151,7 +155,7 @@ function kelapa() {
 }
 
 const [brand,build] = {snow:['❄ Snowflake',snow],quest:['✦ AU Quest',quest],tow:['↗ TOWAY',tow],kelapa:['KELAPA',kelapa]}[key];
-const initial = ()=>key==='snow'?snowState():({qty:1,chapter:0,term:1,history:'Completed',item:'glasses',equipped:'',owned:[],gems:200,pickup:'main',rating:0,retry:false,product:0,delivery:'standard',saved:[],query:''});
+const initial = ()=>key==='snow'?snowState():({qty:1,chapter:0,term:1,history:'Completed',item:'glasses',equipped:'classic',owned:[],gems:200,pickup:'main',rating:0,retry:false,product:0,delivery:'standard',saved:[],query:''});
 let state = initial();
 const grid = document.createElement('div');
 grid.className = 'flow-groups';
@@ -272,7 +276,7 @@ function advance(i) {
   }
   if (key==='quest' && i>=3) {
     const price=state.owned.includes(state.item)?0:accessories[state.item][1];
-    if (i===3) return visit(price>state.gems?2:4);
+    if (i===3) return visit(price>state.gems||state.equipped===state.item?2:4);
     if (state.equipped===state.item) return visit(2);
     if (price>state.gems) return visit(3);
     state.gems-=price;
@@ -315,6 +319,7 @@ grid.addEventListener('click',event=>{
     return visit(3);
   }
   const index = [...phone.querySelectorAll('button')].indexOf(button);
+  if ('zoomLook' in data) state.zoomLook=!state.zoomLook;
   if (data.page) state[data.page]=Number(data.value);
   if ('favorites' in data) state.favorites=!state.favorites;
   if ('save' in data) {
@@ -332,6 +337,9 @@ grid.addEventListener('click',event=>{
   }
   if ('retry' in data) state.retry=true;
   render();
+  if (key==='quest' && (data.field==='item'||'zoomLook' in data) && !document.documentElement.classList.contains('still')) {
+    phone.querySelector('.try-on .student').animate([{opacity:.65,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:200});
+  }
   const target = phone.querySelectorAll('button')[index];
   (target && !target.disabled?target:phone.querySelector('.app-next')).focus({preventScroll:true});
 });

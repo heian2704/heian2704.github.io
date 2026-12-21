@@ -31,7 +31,7 @@
         <dt>From December 2026</dt><dd>Website and Application Designer and Developer · Full-time</dd>
       </dl>
     </div>
-    <div class="story-links"><a class="button" href="#full-flow">See booking screens ↓</a><a href="#templates">All 7 templates ↓</a></div>
+    <div class="story-links"><a class="button" href="#full-flow">See booking screens ↓</a><a href="#posthog">PostHog &amp; A/B tests ↓</a><a href="#templates">All 7 templates ↓</a></div>
       </div>
       <div class="front-art">
     <figure class="sm-cover">
@@ -107,7 +107,45 @@
     <h3>Feedback after submission</h3>
     <p>In an earlier version, the interface showed one static message while a sequence of tasks ran. I split the feedback into two states, “Reserving” and “Confirming”, and tied the success message to the calendar’s response.</p>
     <p>I prepared contact details earlier and moved analytics and CRM notes out of the customer’s wait. The booking still had to succeed before anyone saw “Confirmed”.</p>
-    <h2 id="booking">Testing form length and required fields</h2>
+    <h2 id="posthog">From a cookie to a confirmed booking</h2>
+    <p>I implemented cookie-based tracking and used PostHog to connect the design a visitor saw to the appointment they booked. I kept two questions separate: which version did we assign, and did the visitor actually see it?</p>
+    <p>After acceptance, PostHog uses a first-party cookie to connect visits. If someone declines, it switches to cookieless measurement. That limits how reliably I can follow a person across visits. I checked the booking totals separately against confirmed appointment IDs.</p>
+    <section class="ph-board" aria-label="PostHog dashboard reconstruction">
+      <div class="ph-top"><b>PostHog / Booking Growth</b><span>Reconstruction · Company data hidden</span></div>
+      <div class="ph-switch" role="group" aria-label="Dashboard view">
+        <button aria-pressed="true" aria-controls="ph-funnel">Booking funnel</button>
+        <button aria-pressed="false" aria-controls="ph-tests">A/B tests</button>
+        <button aria-pressed="false" aria-controls="ph-outcomes">CRM outcomes</button>
+      </div>
+      <div id="ph-funnel" class="ph-panel">
+        <b>Email-only flow · Unique people · 7-day window</b>
+        <ol class="ph-path">
+          <li><b>Booking started</b><code>booking_started</code></li>
+          <li><b>Time chosen</b><code>slot_selected</code></li>
+          <li><b>Details sent</b><code>intake_submitted</code></li>
+          <li><b>Meeting booked</b><code>booking_confirmed</code></li>
+        </ol>
+        <div>I left email entry out of the sequence. People could type their email before or after picking a time. Requiring one order in the funnel would make valid bookings look like drop-offs.</div>
+      </div>
+      <div id="ph-tests" class="ph-panel" hidden>
+        <b>Traffic allocation · Assigned share, not conversion</b>
+        <div class="ph-split">Pricing · Round 2<div><b>A · 50%</b><b>B · 50%</b></div></div>
+        <div class="ph-split">Calendar · Four layouts<div><b>Original 25%</b><b>Day 25%</b><b>List 25%</b><b>Multi-day 25%</b></div></div>
+        <div>I checked the split first, then compared confirmed bookings by exposure. If a version received fewer views than expected, I checked the tracking before judging the design.</div>
+      </div>
+      <div id="ph-outcomes" class="ph-panel" hidden>
+        <b>Meetings to revenue · Different ways to count</b>
+        <ol class="ph-path">
+          <li><b>Appointments</b>Distinct booking IDs by booking month</li>
+          <li><b>Attendance</b>Show-ups among leads with a decision</li>
+          <li><b>Unresolved</b>Leads still missing an outcome</li>
+          <li><b>Won leads</b>Latest recorded deal value per contact</li>
+        </ol>
+        <div>One lead can book twice. I kept appointments separate from leads, and checked missing CRM statuses before treating unresolved meetings as upcoming.</div>
+      </div>
+    </section>
+    <p>I added the seven-day funnel and a monthly appointment chart to the reporting view. The funnel counts people whose events I could link in order. The chart counts distinct appointments, including those without a complete browser trail. A gap between them is a reason to investigate, not proof that the form failed.</p>
+    <h2 id="booking">A/B testing: would fewer fields help?</h2>
     <p>I built two rounds of three-way tests in PostHog. First I varied how much a visitor saw and how much they had to type. Then I tested whether requiring a phone number was worth the risk of losing bookings.</p>
     <section class="design-evidence" aria-label="Experiment measurement plan">
       <div><small>Product analytics / Test design</small>
@@ -122,7 +160,7 @@
         <tr><th>Calendar</th><td>How times are grouped</td><td>Confirmed bookings by layout</td></tr></tbody>
       </table></div>
     </section>
-    <details class="field-notes">
+    <details class="field-notes" open>
     <summary>Experiment notes: two form tests and four calendars</summary>
     <h3>Round one: fewer fields or fewer requirements?</h3>
     <p>I compared a required full form, work email alone and a full form with only email required. The third version let us distinguish the effort of typing from the impression of seeing a long form. I tracked confirmed meetings as well as form starts.</p>

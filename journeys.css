@@ -161,7 +161,20 @@
 .quest .wardrobe .choice{position:relative;background:#faf8fc;border-color:#e1daea;font-size:4.5cqw}
 .quest .wardrobe .choice[aria-pressed=true]{background:#f6efff;color:#521389;box-shadow:inset 0 0 0 2px #8731d5}
 .flow-board.quest :is(.wardrobe,.years) .choice[aria-pressed=true]:after{content:"✓";display:grid;place-items:center;position:absolute;top:2cqw;right:2cqw;border-radius:50%;background:var(--primary);color:white;width:6cqw;height:6cqw;font-size:3.8cqw}
-.wardrobe img{height:18cqw;margin:2cqw auto}
+.quest .wardrobe{grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+.quest .wardrobe .choice{padding:2cqw 0 3cqw;border-radius:4cqw}
+.wardrobe img,.wardrobe svg{display:block;height:16cqw;width:21cqw;margin:3cqw auto 2cqw}
+.quest .wardrobe span{font-size:3.8cqw}
+.quest .try-on{position:relative;border-radius:6cqw;overflow:hidden;background:linear-gradient(150deg,#f0e6ff,#fff7ef)}
+.try-on .fitting{height:86cqw;background:radial-gradient(ellipse 31cqw 4cqw at 50% 86%,#865bac55,transparent)}
+.try-on .fitting:before{width:65cqw;top:6cqw;background:radial-gradient(circle,#fff9 53%,#ffffff42 54%);border:1px solid white}
+.try-on .student{width:36cqw;top:-2cqw}
+.try-on.close-up .student{position:absolute;top:13cqw;width:121cqw;left:-22cqw}
+.try-on.close-up .hat{top:21cqw}
+.try-on>span{position:absolute;bottom:2cqw;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:3.8cqw;padding:1cqw 4cqw;border-radius:6cqw;background:white;color:#541598}
+.quest .app [data-zoom-look]{position:absolute;top:2cqw;right:2cqw;width:44px;height:44px;border-radius:50%;background:white;color:var(--primary);display:grid;place-items:center}
+[data-zoom-look] svg{width:21px}
+.quest #screen-4 .checkout-line{border-top:1px solid var(--q-line);padding-top:3cqw}
 .checkout-line{padding:var(--u) 0}
 .look-summary{display:grid;gap:3cqw}
 .look-summary .line:last-child{border-top:1px dashed #d5cae2;padding-top:3cqw}

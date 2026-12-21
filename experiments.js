@@ -79,3 +79,12 @@ get('reset-test').onclick = () => {
   detections.innerHTML = initial;
   counts('Try a staff visit first.');
 };
+const views = document.querySelectorAll('.ph-switch button');
+for (const button of views) {
+  button.addEventListener('click',()=>{
+    for (const view of views) {
+      view.setAttribute('aria-pressed',view===button);
+      document.getElementById(view.getAttribute('aria-controls')).hidden=view!==button;
+    }
+  });
+}

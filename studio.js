@@ -93,7 +93,7 @@ if(study){
     'design-process':'Design decisions','user-flows':'User flows',lessons:journey?'Reflection':'Next test',
     process:study.classList.contains('toway')?'Next test':'Design details',
     evaluation:journey?'Evaluation':'Handoff & evaluation','full-flow':journey?'Interactive walkthrough':'Booking flow',
-    booking:'Experiments',tracking:'Staff exclusion',pricing:'Pricing',evidence:'Evidence',
+    posthog:'PostHog',booking:'Experiments',tracking:'Staff exclusion',pricing:'Pricing',evidence:'Evidence',
     templates:'Website templates','design-system':'Design system',multica:'Reporting',discovery:'Search',
     business:'Business',identity:'Identity',audience:'Audience',launch:'Launch'
   };
