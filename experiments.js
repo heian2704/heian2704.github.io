@@ -5,6 +5,14 @@ const pageButtons = pages.map((page,index)=>{
   const button = document.createElement('button');
   button.textContent = page.dataset.page;
   button.onclick = () => showPage(index);
+  button.onkeydown = event => {
+    const step = {ArrowLeft:-1,ArrowRight:1}[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const target = (index+step+pages.length)%pages.length;
+    pageButtons[target].focus();
+    showPage(target);
+  };
   templateIndex.append(button);
   return button;
 });

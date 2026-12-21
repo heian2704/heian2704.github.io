@@ -208,6 +208,9 @@
 .kelapa .app-bar b{font-weight:500;font-size:5.4cqw;letter-spacing:.07em}
 .kelapa .app-bar button{display:grid;place-items:center;background:none;width:40px;color:var(--primary);font-size:7cqw;min-height:13cqw}
 .kelapa .app-bar button:last-child{justify-self:end}
+.kelapa .app .app-bar button,.kelapa .app .stepper button,.kelapa .app .save-item{min-width:44px;min-height:44px}
+.kelapa .app .save-item:focus-visible{outline-offset:-3px}
+.kelapa .app .delivery-options button,.kelapa .app .app-next,.kelapa .app .shop-search{min-height:44px}
 .kelapa .app-bar span,.kelapa :is(#screen-1,#screen-2,#screen-4) .app-title{display:none}
 .kelapa .app-title,.kelapa .shop-name{font:bold italic 6cqw/1.2 Manrope,sans-serif;letter-spacing:0}
 .kelapa .app-content{gap:3cqw}
@@ -235,7 +238,7 @@
 .app .materials img{width:18cqw;height:18cqw}
 .shop-about,.shop-name,.shop-summary{border-top:1px solid #bdbb9d;padding-top:2cqw}
 .shop-about{font-size:4.4cqw}
-.kelapa #screen-2 .app-next{position:absolute;bottom:5cqw;right:5cqw;width:32cqw;min-height:12cqw}
+.kelapa #screen-2 .app-next{position:absolute;bottom:5cqw;right:5cqw;width:32cqw;min-height:44px}
 .shop-price{position:absolute;bottom:8cqw;font-size:5cqw}
 .bag-item,.ship-card>div:last-child,.delivery-options{display:flex;align-items:center;gap:3cqw}
 .app .bag-item img{width:29cqw;height:29cqw;border-radius:3cqw}

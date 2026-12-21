@@ -1,4 +1,4 @@
-if (document.querySelector('[data-journey]')) import('./journeys.js');
+const journey = document.querySelector('[data-journey]') && import('./journeys.js');
 
 const stage = document.querySelector('.stage');
 if (stage) {
@@ -9,6 +9,97 @@ if (stage) {
   };
   followBookmark();
   window.addEventListener('hashchange', followBookmark);
+  const work = document.querySelector('#work');
+  const picker = work.querySelector('.view-switch');
+  function layout(name) {
+    work.classList.toggle('compact',name==='index');
+    picker.querySelectorAll('button').forEach(button=>{
+      button.setAttribute('aria-pressed',button.dataset.layout===name);
+    });
+  }
+  picker.hidden=false;
+  layout(sessionStorage.getItem('layout') || 'gallery');
+  picker.onclick=event=>{
+    const button=event.target.closest('button');
+    if(!button)return;
+    sessionStorage.setItem('layout',button.dataset.layout);
+    layout(button.dataset.layout);
+  };
+}
+
+const study=document.querySelector('main.case');
+if(study){
+  const header=document.querySelector('header');
+  header.classList.add('reading');
+  header.insertAdjacentHTML('beforeend','<div class="read-progress" aria-hidden="true"></div>');
+  const nav=header.querySelector('nav');
+  nav.querySelector('.button').insertAdjacentHTML('beforebegin',`
+    <details class="chapters">
+      <summary>Sections</summary>
+      <div class="chapter-list"><small></small><div class="chapter-links"></div>
+        <button id="motion" type="button" hidden>Pause motion</button>
+      </div>
+    </details>`);
+  const menu=nav.querySelector('.chapters');
+  const bar=header.querySelector('.read-progress');
+  menu.querySelector('small').textContent=study.querySelector('h1').textContent;
+  document.body.id='page-start';
+  const next=study.querySelector('.next');
+  const covers={
+    'salesmind':'site-home','onboarding':'setup-light-3','snowflake':'work-snow',
+    'au-quest':'work-quest','toway':'work-tow','kelapa':'work-kelapa'
+  };
+  const slug=next.getAttribute('href').split('.')[0];
+  next.insertAdjacentHTML('beforeend',`<img src="screens/${covers[slug]}.webp" loading="lazy" alt="">`);
+  document.querySelector('footer .wrap').insertAdjacentHTML('beforeend',`
+    <div class="actions"><a href="./#work">All work</a><a href="Hein-Thant-Resume.pdf">Résumé ↗</a>
+    <a href="https://www.linkedin.com/in/hein-thant-8a1a3a262/">LinkedIn ↗</a><a href="#page-start">Back to top ↑</a></div>`);
+  document.addEventListener('click',event=>{
+    if(!menu.contains(event.target)||event.target.closest('a'))menu.open=false;
+  });
+  menu.onkeydown=event=>{
+    if(event.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}
+  };
+  menu.addEventListener('focusout',event=>{
+    if(event.relatedTarget&&!menu.contains(event.relatedTarget))menu.open=false;
+  });
+  const names={
+    'page-start':'Overview',brief:'The problem',story:journey?'Project context':'Homepage',
+    'design-process':'Design decisions','user-flows':'User flows',lessons:journey?'Reflection':'Next test',
+    process:study.classList.contains('toway')?'Next test':'Design details',
+    evaluation:journey?'Evaluation':'Handoff & evaluation','full-flow':journey?'Interactive walkthrough':'Booking flow',
+    booking:'Experiments',tracking:'Staff exclusion',pricing:'Pricing',evidence:'Evidence',
+    templates:'Website templates','design-system':'Design system',multica:'Reporting',discovery:'Search',
+    business:'Business',identity:'Identity',audience:'Audience',launch:'Launch'
+  };
+  Promise.resolve(journey).then(()=>{
+    const sections=[document.body,...study.querySelectorAll('[id]')].filter(el=>Object.hasOwn(names,el.id));
+    const links=sections.map(section=>{
+      const link=document.createElement('a');
+      link.href='#'+section.id;
+      link.textContent=names[section.id];
+      menu.querySelector('.chapter-links').append(link);
+      return link;
+    });
+    let scheduled=false;
+    function update(){
+      scheduled=false;
+      const total=document.documentElement.scrollHeight-innerHeight;
+      bar.style.transform=`scaleX(${Math.max(0,Math.min(1,scrollY/(total||1)))})`;
+      if(menu.open){
+        const active=sections.findLastIndex(el=>el.getBoundingClientRect().top<=150);
+        links.forEach((link,i)=>i===active?link.setAttribute('aria-current','location'):link.removeAttribute('aria-current'));
+      }
+    }
+    function schedule(){
+      if(!scheduled)requestAnimationFrame(update);
+      scheduled=true;
+    }
+    addEventListener('scroll',schedule,{passive:true});
+    new ResizeObserver(schedule).observe(document.body);
+    menu.ontoggle=update;
+    update();
+  });
 }
 
 const motion = document.querySelector('#motion');
@@ -31,6 +122,7 @@ function resetPointer() {
 function setMotion() {
   const paused = reduced.matches || sessionStorage.getItem('pauseMotion') === 'yes';
   document.body.classList.toggle('paused', paused);
+  document.documentElement.classList.toggle('still',paused);
   if (motion) {
     motion.textContent = paused ? 'Play motion' : 'Pause motion';
     motion.hidden = reduced.matches;
@@ -56,3 +148,19 @@ window.addEventListener('pointermove', event => {
 });
 document.documentElement.addEventListener('pointerleave', resetPointer);
 window.addEventListener('blur', resetPointer);
+
+// Animate just the first entrance. A deep link or keyboard focus stays immediately usable.
+if ('IntersectionObserver' in window) {
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      observer.unobserve(entry.target);
+      if(!document.body.classList.contains('paused') && !entry.target.matches(':focus-within,:target')){
+        entry.target.classList.add('in-view');
+      }
+    }
+  });
+  Promise.resolve(journey).then(()=>{
+    document.querySelectorAll('.featured,.gallery>a,.about figure,.showcase,.cover,.sm-cover,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
+  });
+}
