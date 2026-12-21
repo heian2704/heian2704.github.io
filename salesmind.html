@@ -24,7 +24,7 @@
     <div class="sm-masthead">
       <div>
         <h1>SalesMind AI<span>.</span></h1>
-        <p>I took the SalesMind website redesign from Figma to production. For buyers booking a demo, I moved the calendar ahead of the email form so they could check availability before sharing contact details.</p>
+        <p>I took the SalesMind website redesign from Figma to production. I combined the calendar and contact form so buyers could choose a demo time, enter their details and confirm in one view.</p>
       </div>
       <dl>
         <dt>June to November 2026</dt><dd>UX/UI Design Intern</dd>
@@ -66,25 +66,25 @@
     </section>
     <section id="full-flow" class="system-study">
       <small>Booking flow / Before and after</small>
-      <h2>Finding a time before sharing an email</h2>
-      <p>My first design asked for a work email up front. But a buyer checking whether a demo fits between meetings has a simpler question: “Is there a time I can make?” I moved the calendar first so they could answer that before sharing their details.</p>
-      <div class="booking-order" role="group" aria-label="Booking steps in the earlier and current designs">
+      <h2>From two booking screens to one</h2>
+      <p>In the original flow, visitors chose a date and time, then tapped “Next” to open the contact form. To compare another slot while filling out the form, they had to go back to the calendar.</p>
+      <div class="booking-order" role="group" aria-label="Booking screens before and after the redesign">
         <div>
-          <h3>Before <span>Email first</span></h3>
+          <h3>Before <span>Two screens</span></h3>
           <ol aria-label="Earlier flow">
-            <li>Enter work email</li><li>Check available times</li><li>Choose a time</li><li>Confirm booking</li>
+            <li>Choose a date and time</li><li>Enter work email and confirm</li>
           </ol>
         </div>
         <div>
-          <h3>Now <span>Calendar first</span></h3>
+          <h3>Now <span>One screen</span></h3>
           <ol aria-label="Current flow">
-            <li>Check available times</li><li>Choose a time</li><li>Enter work email</li><li>Confirm booking</li>
+            <li>Choose a date and time, enter work email and confirm</li>
           </ol>
         </div>
       </div>
-      <h3>One fewer step to check availability</h3>
-      <p>If no time works, the visitor can leave without typing an email. On a phone, that also means they can skip opening the keyboard and checking the address for typos. Anyone who books still completes the same steps, in a different order.</p>
-      <p>To check whether the change saves time, I’d compare how long it takes visitors to find a suitable slot or decide none works. I’d track completed bookings separately.</p>
+      <h3>One fewer tap to book</h3>
+      <p>I placed the email field and timezone directly below the available times. That removed the “Next” tap and let visitors change a slot without leaving the form. In the example below, they can switch from 10:30 to 10:45 AM and check the updated summary before confirming.</p>
+      <p>I’d test whether this saves time by comparing the time from opening the calendar to a confirmed booking, alongside the share of visitors who finish.</p>
       <figure class="capture desktop-booking">
         <a href="screens/sm-calendar.webp"><img src="screens/sm-calendar.webp" width="1672" height="1592" loading="lazy" alt="Live SalesMind booking dialog with Friday 18 December at 10:30 AM selected, an empty work email field and a disabled confirmation button"></a>
         <figcaption>Live website · 10:30 AM Bangkok time selected, email still blank. <a class="text-link" href="https://sales-mind.ai/en">Visit SalesMind AI ↗</a></figcaption>
