@@ -107,3 +107,68 @@ body footer a:hover,body footer h2 span{color:#ffab81}
   #top .hero small,#work .filters button{font-size:11px}
   #work .filters{justify-content:space-between;gap:4px}
 }
+
+/* The line under the signature runs into the computer. */
+#top .intro{animation:none;z-index:0}
+#top .intro h1 span{display:inline-block;color:inherit}
+.cable{position:absolute;width:116%;left:-1%;top:85%;height:32%;overflow:visible;pointer-events:none;fill:none;stroke:#e45220;stroke-width:5;stroke-linecap:round}
+.art .eyes{transform-box:fill-box;transform-origin:center}
+#top .hero .byline{margin-top:clamp(23px,3.5vw,52px)}
+#top .stage #motion{font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.case .front-art:has(.plates){container-type:inline-size}
+.plates{display:flex;align-items:center;justify-content:center;gap:3%;aspect-ratio:1.4;isolation:isolate}
+.plates a{width:26%;position:relative;border-radius:12% / 5.6%;border:.55cqw solid #211f1e;background:#211f1e;overflow:hidden;box-shadow:0 3cqw 5cqw -2cqw #19152a66;transition:translate .4s,scale .4s}
+.plates img{width:100%;aspect-ratio:312/690;object-fit:cover}
+.plates a:nth-child(2){z-index:1}
+.plates a:is(:hover,:focus-visible){z-index:2;scale:1.08;translate:0 -2cqw;outline-color:white}
+.snowflake .plates{background:#91d4fb radial-gradient(#fffd 1.4px,transparent 1.8px) 0 0/5cqw 5cqw}
+.snowflake .plates a:first-child{rotate:-8deg;top:4cqw}
+.snowflake .plates a:last-child{rotate:8deg;top:4cqw}
+.au-quest .plates{background:repeating-radial-gradient(circle at 50% 53%,#522580 0 8cqw,#492071 8cqw 16cqw)}
+.au-quest .plates a:nth-child(2){width:29%}
+.au-quest .plates a:not(:nth-child(2)){top:8cqw}
+.toway .plates{background:linear-gradient(155deg,#ffe597 47%,#ffc942 47%)}
+.toway .plates a:first-child{top:-5cqw}
+.toway .plates a:last-child{top:5cqw}
+.kelapa .plates{background:#a3ad84;gap:4%}
+.kelapa .plates a{border-color:#473726}
+.kelapa .plates a:nth-child(2){top:6cqw}
+.kelapa .plates a:nth-child(odd){top:-6cqw}
+.case.onboarding .front-art .theme{display:block;margin:10px 12px 12px auto}
+@media(min-width:920px){
+  #work:not(.compact) .projects .featured{grid-column:1/-1;display:grid;grid-template-columns:61fr 34fr;gap:5%;align-items:center}
+  #work:not(.compact) .projects .onboarding-feature{grid-template-columns:34fr 61fr}
+  #work:not(.compact) .featured .pitch{display:block}
+  #work:not(.compact) .featured .visual{margin:0}
+  #work:not(.compact) .featured small{flex-wrap:wrap;border-bottom:var(--rule);padding-bottom:14px}
+  #work:not(.compact) .featured h3{font-size:clamp(39px,4.2vw,68px);line-height:1.03;margin:24px 0 18px;letter-spacing:-.064em}
+  #work:not(.compact) .featured h3:after{display:none}
+  #work:not(.compact) .featured .text-link{display:inline-flex;margin-top:22px;font-size:15px}
+  #work:not(.compact) .featured:is(:hover,:focus-visible) .wide-shot{transform:translate(-1.5cqw,-1cqw)}
+  #work:not(.compact) .featured:is(:hover,:focus-visible) .detail-shot{transform:translate(-3cqw,-2cqw) scale(1.12)}
+}
+@keyframes sign-in{from{translate:0 60%;opacity:0;rotate:5deg}to{translate:0 0;opacity:1;rotate:0deg}}
+@keyframes ink-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes power-on{0%{scale:.6;rotate:-14deg;opacity:0}68%{scale:1.08;rotate:4deg}100%{scale:1;rotate:0deg;opacity:1}}
+@keyframes look-around{0%,62%,69%,100%{transform:translateX(0)}20%,40%{transform:translateX(-21px)}65%,67%{transform:scaleY(.06)}}
+@keyframes nod{0%,55%,100%{translate:0 0}75%{translate:0 -4%}}
+@keyframes plate-in{from{transform:translateY(115%) rotate(6deg)}to{transform:none}}
+@keyframes print-in{from{clip-path:inset(0 0 100%);scale:1.06}to{clip-path:inset(0);scale:1}}
+@keyframes scan{from{transform:translateX(-28px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.still) #top h1 span{animation:sign-in .78s cubic-bezier(.15,.83,.16,1) backwards}
+  html:not(.still) #top h1 span+span{animation-delay:.13s}
+  .cable path{stroke-dasharray:1;animation:ink-line .95s .42s cubic-bezier(.33,.05,.35,1) backwards}
+  #top .art{animation:power-on .74s .65s both}
+  #top .art svg{animation:nod 4s 1.4s infinite ease-in-out}
+  #top .art .eyes{animation:look-around 4s 1.5s infinite}
+  .plates a,.case-front .sm-cover a{animation:plate-in .88s cubic-bezier(.2,.77,.17,1) backwards}
+  .plates a:nth-child(2),.case-front .sm-cover a+a{animation-delay:.14s}
+  .plates a:nth-child(3){animation-delay:.28s}
+  .plates:focus-within a,.case-front .sm-cover:focus-within a{animation:none}
+  #work:not(.compact) .in-view .visual,.case.onboarding .front-art .cover{animation:print-in .86s cubic-bezier(.22,.7,.18,1)}
+  #work:not(.compact) .in-view:nth-child(even) .visual{animation-delay:.12s;animation-fill-mode:backwards}
+  .trace.in-view li{animation:scan .58s backwards}
+  .trace.in-view li:nth-child(2){animation-delay:.12s}
+  .trace.in-view li:nth-child(3){animation-delay:.24s}
+}

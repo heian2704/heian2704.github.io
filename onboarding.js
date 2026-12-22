@@ -57,6 +57,10 @@ themes.forEach(button=>button.onclick=()=>{
     link.querySelector('img').src = link.href;
   });
   if (viewer.open) image.src = src(current);
+  const cover=document.querySelector('.cover img');
+  if(!document.documentElement.classList.contains('still')){
+    cover.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:450,easing:'ease-out'});
+  }
 });
 viewer.querySelector('#close').onclick = () => viewer.close();
 viewer.querySelector('#previous').onclick = () => display(current-1);
