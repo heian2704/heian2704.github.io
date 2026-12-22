@@ -13,7 +13,7 @@ if (stage) {
   computer.onclick=()=>{
     const showHeart=computer.getAttribute('aria-pressed')!=='true';
     computer.setAttribute('aria-pressed',showHeart);
-    computer.querySelector('span').textContent=showHeart?'Smile ↗':'Click me ↗';
+    computer.setAttribute('aria-label',showHeart?'Bring back the smile':'Show a pixel heart on the computer');
   };
   const work = document.querySelector('#work');
   const picker = work.querySelector('.view-switch');
@@ -194,4 +194,11 @@ if ('IntersectionObserver' in window) {
   Promise.resolve(journey).then(()=>{
     document.querySelectorAll('.featured,.gallery>a,.about figure,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
   });
+}
+const localClock=document.querySelector('#bangkok');
+if(localClock){
+  const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'});
+  const update=()=>localClock.textContent=clock.format(new Date());
+  update();
+  setInterval(update,15000);
 }
