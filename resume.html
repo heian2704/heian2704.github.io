@@ -16,11 +16,11 @@
   <link rel="icon" href="mark.svg">
   <style>
     @page{size:A4;margin:12mm 16mm}
-    body{max-width:178mm;margin:auto;color:#191720;font:10.5pt/1.32 Arial,sans-serif}
+    body{max-width:178mm;margin:auto;color:#0c0c0d;font:10.5pt/1.32 Arial,sans-serif}
     h1,h2,h3,p,ul{margin:0}
     h1{font-size:30pt;line-height:1.1;letter-spacing:-1.5pt}
-    strong{display:block;font-size:16pt;margin:3pt 0;color:#5735a6}
-    h2{font-size:11pt;text-transform:uppercase;letter-spacing:1pt;margin:10pt 0 5pt;border-bottom:1pt solid #aca7ce;padding-bottom:3pt;color:#403580}
+    strong{display:block;font-size:16pt;margin:3pt 0;color:#c2330a}
+    h2{font-size:11pt;text-transform:uppercase;letter-spacing:1pt;margin:10pt 0 5pt;border-bottom:1pt solid #0c0c0d;padding-bottom:3pt;color:#0c0c0d}
     h3{font-size:11pt;margin:7pt 0 2pt}
     a{color:inherit;text-underline-offset:2px}
     time{float:right;font-size:10pt}
@@ -31,23 +31,26 @@
     nav{display:none}
     @media screen{
       @font-face{font-family:Manrope;src:url(manrope.ttf);font-weight:200 800;font-display:swap}
-      body{padding:0 5vw 9vh;font:500 16px/1.65 Manrope,sans-serif;max-width:800px;background:#fcfaf5;color:#24221f;overflow-wrap:anywhere}
-      nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #d9d7d3;margin-bottom:clamp(32px,6vw,78px)}
-      nav a{display:flex;align-items:center;min-height:44px;gap:8px;text-decoration:none;font-size:14px;font-weight:800}
-      nav a:last-child{background:#24221f;color:white;padding:0 16px;border-radius:25px}
-      nav a:last-child:hover{background:#a64328}
+      @font-face{font-family:Bricolage;src:url(bricolage.woff2) format('woff2');font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+      body{padding:0 5vw 9vh;font:500 16px/1.65 Manrope,sans-serif;max-width:820px;background:#fff;color:#0c0c0d;overflow-wrap:anywhere}
+      nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #dfdfe2;margin-bottom:clamp(32px,6vw,72px)}
+      nav a{display:flex;align-items:center;min-height:46px;gap:9px;text-decoration:none;font-size:15px;font-weight:800}
+      nav a:last-child{background:#0c0c0d;color:#fff;padding:0 20px;border-radius:40px;transition:background .2s,color .2s}
+      nav a:last-child:hover{background:#ff4a17;color:#0c0c0d}
       a{text-underline-offset:4px;text-decoration-thickness:1px}
-      a:hover{color:#a64328}
-      :focus-visible{outline:3px solid #5540ba;outline-offset:4px}
-      h1{font:800 clamp(46px,9vw,86px)/1.07 Manrope,sans-serif;letter-spacing:-.065em}
-      h1:after{content:'.';color:#a64328}
-      strong{color:inherit;font:italic clamp(26px,4vw,38px)/1.3 Georgia,serif;letter-spacing:-.04em}
-      .links{margin:20px 0;font-size:15px}
-      h2{color:#a64328;font-size:30px;letter-spacing:-.05em;text-transform:none;margin:40px 0 18px;border-color:currentColor}
-      h3{font-size:18px;line-height:1.4;margin:24px 0 10px;letter-spacing:-.02em}
-      time{font-size:14px;color:#504e54}
+      a:hover{color:#c2330a}
+      :focus-visible{outline:3px solid #3b6cff;outline-offset:4px}
+      h1,h2,h3{font-family:Bricolage,Manrope,sans-serif}
+      h1{font-size:clamp(64px,15vw,150px);font-weight:800;font-stretch:75%;line-height:.9;letter-spacing:-.004em;text-transform:uppercase}
+      h1:after{content:'.';color:#ff4a17}
+      strong{color:#c2330a;font:750 clamp(24px,4vw,36px)/1.2 Bricolage,Manrope,sans-serif;font-stretch:86%;margin:14px 0 0}
+      .links{margin:18px 0 22px;font-size:15px;font-weight:600}
+      .links+p{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+      h2{color:#0c0c0d;font-size:clamp(26px,3.4vw,34px);font-weight:750;font-stretch:86%;letter-spacing:-.018em;text-transform:none;margin:52px 0 18px;padding-bottom:10px;border-bottom:2px solid #0c0c0d}
+      h3{font-size:19px;font-weight:750;font-stretch:90%;line-height:1.4;margin:24px 0 8px;letter-spacing:-.01em}
+      time{font-size:14px;font-weight:700;color:#55555c}
       p+p,li+li{margin-top:10px}
-      li::marker{color:#bc370e}
+      li::marker{color:#ff4a17}
     }
     @media screen and (max-width:800px){time{float:none;display:block}}
   </style>
@@ -60,13 +63,13 @@
   <p>AI-native product designer with front-end experience. I design in Figma, build production interfaces in Next.js with OpenCode agents and evaluate changes in PostHog.</p>
   <h2>Experience</h2>
   <h3>SalesMind Pte. Ltd. · <a href="https://sales-mind.ai/">SalesMind AI</a> · <a href="https://heian2704.github.io/recommendation.html">CEO recommendation</a></h3>
-  <p><time>Dec 2026 to Jan 2027 (expected)</time><b>Website and Application Designer and Developer</b> · Full-time</p>
+  <p><time>Dec 2026 to Jan 2027</time><b>Website and Application Designer and Developer</b> · Full-time</p>
   <p><time>Jun to Nov 2026</time><b>UX/UI Design Intern</b></p>
   <p>Selected contributions across both roles:</p>
   <ul>
     <li>Redesigned the homepage and pricing experience for an AI sales platform. Implemented changes in code, reviewed staging builds and shipped production releases.</li>
     <li>Built a 13-screen self-service onboarding prototype in Storybook to help customers set up campaigns without a required walkthrough. Packaged reusable screens for the front-end team.</li>
-    <li>Ran pricing A/B tests and implemented three intake form variants and four scheduling layouts. Connected PostHog exposure data to completed bookings and filtered out internal traffic.</li>
+    <li>Ran pricing A/B tests and implemented three intake form variants and four scheduling layouts. Connected PostHog exposure data to completed bookings, filtered out internal traffic and traced 53 confirmed demo bookings from click to calendar (29 Jul to 17 Nov 2026).</li>
     <li>Scheduled PostHog refreshes with Multica Autopilot. Separated reservation and confirmation states and moved analytics and CRM updates out of the booking wait.</li>
     <li>Rewrote 144 localized integration titles using Google Search Console data (SEO). Built a weekly 15-prompt AI search check (GEO) and helped publish a meeting guarantee FAQ across 13 locales (AEO).</li>
   </ul>

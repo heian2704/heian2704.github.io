@@ -180,6 +180,16 @@ window.addEventListener('pointermove', event => {
 document.documentElement.addEventListener('pointerleave', resetPointer);
 window.addEventListener('blur', resetPointer);
 
+function countUp(number) {
+  const total=Number(number.dataset.count), began=performance.now();
+  const tick=now=>{
+    const t=Math.min(1,(now-began)/1100);
+    number.textContent=Math.round(total*(1-(1-t)**3));
+    if(t<1 && !document.body.classList.contains('paused'))requestAnimationFrame(tick);
+    else number.textContent=total;
+  };
+  requestAnimationFrame(tick);
+}
 // Animate just the first entrance. A deep link or keyboard focus stays immediately usable.
 if ('IntersectionObserver' in window) {
   const observer=new IntersectionObserver(entries=>{
@@ -188,11 +198,12 @@ if ('IntersectionObserver' in window) {
       observer.unobserve(entry.target);
       if(!document.body.classList.contains('paused') && !entry.target.matches(':focus-within,:target')){
         entry.target.classList.add('in-view');
+        entry.target.querySelectorAll('[data-count]').forEach(countUp);
       }
     }
   });
   Promise.resolve(journey).then(()=>{
-    document.querySelectorAll('.featured,.gallery>a,.about figure,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.card,.facts,.bio,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
   });
 }
 const localClock=document.querySelector('#bangkok');

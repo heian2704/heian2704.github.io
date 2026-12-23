@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="experiments.css">
   <script type="module" src="experiments.js"></script>
   <script type="module" src="studio.js"></script>
+  <link rel="stylesheet" href="signal.css">
   <link rel="icon" href="mark.svg">
 </head>
 <body>
@@ -36,7 +37,7 @@
       </div>
       <dl>
         <dt>June to November 2026</dt><dd>UX/UI Design Intern</dd>
-        <dt>From December 2026</dt><dd>Website and Application Designer and Developer · Full-time</dd>
+        <dt>December 2026 to January 2027</dt><dd>Website and Application Designer and Developer · Full-time</dd>
       </dl>
     </div>
     <div class="story-links"><a class="button" href="#full-flow">See booking screens ↓</a><a href="#posthog">PostHog &amp; A/B tests ↓</a><a href="#templates">All 7 templates ↓</a></div>
@@ -118,22 +119,36 @@
     <h2 id="posthog">From a cookie to a confirmed booking</h2>
     <p>I implemented cookie-based tracking and used PostHog to connect the design a visitor saw to the appointment they booked. I kept two questions separate: which version did we assign, and did the visitor actually see it?</p>
     <p>After acceptance, PostHog uses a first-party cookie to connect visits. If someone declines, it switches to cookieless measurement. That limits how reliably I can follow a person across visits. I checked the booking totals separately against confirmed appointment IDs.</p>
-    <section class="ph-board" aria-label="PostHog dashboard reconstruction">
-      <div class="ph-top"><b>PostHog / Booking Growth</b><span>Reconstruction · Company data hidden</span></div>
+    <p>Tracking went in step by step from June 2026. I took a baseline month from 3 June, sent lead attribution to the CRM on 21 June and released the full booking events to production on 7 July. The dashboard counts bookings from 29 July.</p>
+    <section class="ph-board" aria-label="PostHog booking dashboard, rebuilt">
+      <div class="ph-top"><b>PostHog / Booking Growth</b><span>Rebuilt from the dashboard · 29 Jul to 17 Nov 2026</span></div>
       <div class="ph-switch" role="group" aria-label="Dashboard view">
-        <button aria-pressed="true" aria-controls="ph-funnel">Booking funnel</button>
+        <button aria-pressed="true" aria-controls="ph-months">Bookings by month</button>
+        <button aria-pressed="false" aria-controls="ph-funnel">Booking funnel</button>
         <button aria-pressed="false" aria-controls="ph-tests">A/B tests</button>
         <button aria-pressed="false" aria-controls="ph-outcomes">CRM outcomes</button>
       </div>
-      <div id="ph-funnel" class="ph-panel">
-        <b>Email-only flow · Unique people · 7-day window</b>
-        <ol class="ph-path">
-          <li><b>Booking started</b><code>booking_started</code></li>
-          <li><b>Time chosen</b><code>slot_selected</code></li>
-          <li><b>Details sent</b><code>intake_submitted</code></li>
-          <li><b>Meeting booked</b><code>booking_confirmed</code></li>
+      <div id="ph-months" class="ph-panel">
+        <b>Confirmed appointments · Distinct booking IDs</b>
+        <p class="ph-total"><strong data-count="53">53</strong> confirmed demo bookings</p>
+        <ol class="ph-bars" aria-label="Confirmed bookings by month">
+          <li style="--n:3"><span>29 to 31 Jul</span><b>3</b></li>
+          <li style="--n:18"><span>August</span><b>18</b></li>
+          <li style="--n:15"><span>September</span><b>15</b></li>
+          <li style="--n:11"><span>October</span><b>11</b></li>
+          <li style="--n:6"><span>1 to 17 Nov</span><b>6</b></li>
         </ol>
-        <div>I left email entry out of the sequence. People could type their email before or after picking a time. Requiring one order in the funnel would make valid bookings look like drop-offs.</div>
+        <div>These counts show what I could measure, not a lift. There is no comparable count from before 29 July, and the monthly total fell from August to October. I use them to show that each booking can be traced to a calendar confirmation.</div>
+      </div>
+      <div id="ph-funnel" class="ph-panel" hidden>
+        <b>Email-only flow · Unique people · 7-day window</b>
+        <ol class="ph-path ph-steps">
+          <li style="--n:221"><b>Booking started</b><code>booking_started</code><strong>221</strong></li>
+          <li style="--n:33"><b>Time chosen</b><code>slot_selected</code><strong>33</strong></li>
+          <li style="--n:22"><b>Details sent</b><code>intake_submitted</code><strong>22</strong></li>
+          <li style="--n:20"><b>Meeting booked</b><code>booking_confirmed</code><strong>20</strong></li>
+        </ol>
+        <div>The largest drop is before anyone picks a time. Part of it is a tracking artefact: for some of this period the demo page opened the form automatically, so a “start” was not always a click. Once a person chose a time, 20 of 33 went on to book. This funnel only counts people PostHog could link across steps, which is why 20 is lower than the 53 appointments.</div>
       </div>
       <div id="ph-tests" class="ph-panel" hidden>
         <b>Traffic allocation · Assigned share, not conversion</b>
@@ -144,12 +159,12 @@
       <div id="ph-outcomes" class="ph-panel" hidden>
         <b>Meetings to revenue · Different ways to count</b>
         <ol class="ph-path">
-          <li><b>Appointments</b>Distinct booking IDs by booking month</li>
-          <li><b>Attendance</b>Show-ups among leads with a decision</li>
-          <li><b>Unresolved</b>Leads still missing an outcome</li>
-          <li><b>Won leads</b>Latest recorded deal value per contact</li>
+          <li><b>Appointments</b>Distinct booking IDs by booking month<strong>53</strong></li>
+          <li><b>Attendance</b>Show-ups among leads with a decision<strong>28 of 44</strong></li>
+          <li><b>Unresolved</b>Leads still missing an outcome<strong>7</strong></li>
+          <li><b>Won leads</b>Contacts with a recorded deal<strong>5</strong></li>
         </ol>
-        <div>One lead can book twice. I kept appointments separate from leads, and checked missing CRM statuses before treating unresolved meetings as upcoming.</div>
+        <div>One lead can book twice. I kept appointments separate from leads, and checked missing CRM statuses before treating unresolved meetings as upcoming. Attendance works out at 64%, and that figure counts cancellations as no-shows.</div>
       </div>
     </section>
     <p>I added the seven-day funnel and a monthly appointment chart to the reporting view. The funnel counts people whose events I could link in order. The chart counts distinct appointments, including those without a complete browser trail. A gap between them is a reason to investigate, not proof that the form failed.</p>
