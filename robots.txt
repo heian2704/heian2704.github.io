@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://heian2704.github.io/sitemap.xml

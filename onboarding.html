@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SalesMind onboarding | Hein Thant</title>
+  <link rel="canonical" href="https://heian2704.github.io/onboarding.html">
   <meta name="description" content="I designed and built a 13-screen Storybook prototype that guides SalesMind customers through their first AI sales campaign.">
   <meta property="og:title" content="SalesMind onboarding | Hein Thant">
   <meta property="og:type" content="article">
@@ -46,7 +47,7 @@
       <h2 id="summary-title">The short version <span>30-second read</span></h2>
       <div><h3>Problem</h3><p>A team member set up each first campaign by asking the customer questions on a call. The business wanted customers to do it themselves.</p></div>
       <div><h3>My role</h3><p>UX/UI design and front-end prototyping. I designed and built all 13 screens in Storybook.</p></div>
-      <div><h3>What I did</h3><p>I split monitoring and replying into separate permissions. Customers check 10 sample profiles and a sample message before launch.</p></div>
+      <div><h3>What I did</h3><p>I turned the call’s questions into 13 screens. Customers read a sample message and review 10 sample profiles before launch.</p></div>
       <div><h3>Result</h3><p>I handed 13 screens to the front-end team. It has not been tested with customers, so I can’t claim fewer calls yet.</p></div>
     </section>
     <section class="shift" id="before" aria-labelledby="before-title">
@@ -79,16 +80,16 @@
     <section class="decision" id="decision">
       <div>
         <small>Key decision</small>
-        <h2>Monitoring and replying need separate permissions</h2>
-        <p>I split monitoring and replying into separate permissions. A single automation switch would be quick to set up. But a customer who trusts the agent to monitor activity would then have to trust it with their first reply.</p>
-        <a class="text-link" href="#launch">See the permissions and recap screens ↓</a>
+        <h2>Customers check samples before launch</h2>
+        <p>I kept the sample message and the 10 sample profiles, even though they add steps before launch. A setting like “friendly” means something different to each person. A sample shows what the agent would write and who it would contact.</p>
+        <a class="text-link" href="#identity">See the sample screens ↓</a>
       </div>
       <div class="trace">
-        <small>Prototype / Sample configuration</small>
+        <small>Prototype / What the customer checks</small>
         <ol>
-          <li><span>Monitor activity</span><b>Automatic</b></li>
-          <li><span>Write a reply</span><b>Agent drafts</b></li>
-          <li><span>Contact the prospect</span><b>Human approval</b></li>
+          <li><span>Tone of voice</span><b>1 sample message</b></li>
+          <li><span>Audience</span><b>10 sample profiles</b></li>
+          <li><span>Launch</span><b>Recap of every choice</b></li>
         </ol>
         <details><summary>What if a customer approves the wrong audience?</summary><p>A polished draft can still go to the wrong person. I’d test whether a customer who spots a poor match in the recap can go back to the audience, correct it and check the fix before launch. A self-service launch alone wouldn’t prove that.</p></details>
       </div>
@@ -129,8 +130,8 @@
       </section>
       <section class="phase" id="launch">
         <small>04 / Launch</small>
-        <h2>The customer decides what the agent does alone.</h2>
-        <p>I separated the campaign goal from the permissions for individual activities. A customer can automate monitoring while keeping replies under review. The recap shows those choices together before launch.</p>
+        <h2>A recap shows every choice before launch.</h2>
+        <p>The campaign activity settings are an existing SalesMind feature, so I fitted them into the flow as they are. The recap shows the goal, audience and activity choices together before the campaign starts. Customers can still book a call at the end.</p>
         <div class="shots" data-start="8" data-count="5"></div>
       </section>
     </section>
@@ -146,7 +147,7 @@
       </ul>
       <h3>Skills I used</h3>
       <ul class="chips">
-        <li>AI permission design</li><li>Interaction design</li><li>Prototyping in code</li><li>React and TypeScript</li><li>Storybook</li><li>Design tokens</li><li>Light and dark themes</li><li>Motion</li><li>Accessibility checks</li><li>Developer handoff</li>
+        <li>AI onboarding design</li><li>Interaction design</li><li>Prototyping in code</li><li>React and TypeScript</li><li>Storybook</li><li>Design tokens</li><li>Light and dark themes</li><li>Motion</li><li>Accessibility checks</li><li>Developer handoff</li>
       </ul>
     </section>
     <section class="essay" id="evaluation">
@@ -164,7 +165,7 @@
       <small>For your interview</small>
       <h2 id="questions-title">Ask me about this project</h2>
       <ol>
-        <li>Why did you split monitoring and replying into separate permissions?</li>
+        <li>Why keep the samples when they add steps before launch?</li>
         <li>What happens if a customer approves the wrong audience?</li>
         <li>How would you know customers can launch safely without a call?</li>
       </ol>

@@ -56,6 +56,52 @@ if(scene){
     };
     card.onpointerup=card.onpointercancel=()=>{start=null;card.classList.remove('held')};
   }
+  // Empty space around the computer is paper. A mouse or pen can draw on it, and the ink fades.
+  const paper=scene.querySelector('.ink');
+  if(paper&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const pen=paper.getContext('2d'),inks=['#ea7a68','#58a67a','#9683d6'];
+    let last,drawn=0,fading,stroke=0;
+    const size=()=>{
+      const box=paper.getBoundingClientRect(),ratio=Math.min(devicePixelRatio,2);
+      paper.width=box.width*ratio;
+      paper.height=box.height*ratio;
+      pen.scale(ratio,ratio);
+      pen.lineCap=pen.lineJoin='round';
+      pen.lineWidth=3.5;
+    };
+    const point=event=>{const box=paper.getBoundingClientRect();return [event.clientX-box.left,event.clientY-box.top]};
+    const fade=()=>{
+      if(!last&&Date.now()-drawn>1600){
+        pen.save();
+        pen.globalCompositeOperation='destination-out';
+        pen.fillStyle='rgba(0,0,0,.06)';
+        pen.fillRect(0,0,paper.width,paper.height);
+        pen.restore();
+      }
+      fading=Date.now()-drawn<5200?requestAnimationFrame(fade):(pen.clearRect(0,0,paper.width,paper.height),0);
+    };
+    size();
+    addEventListener('resize',size);
+    paper.onpointerdown=event=>{
+      if(event.pointerType==='touch'||event.button)return;
+      paper.setPointerCapture(event.pointerId);
+      last=point(event);
+      pen.strokeStyle=inks[stroke++%inks.length];
+      scene.classList.add('played');
+    };
+    paper.onpointermove=event=>{
+      if(!last)return;
+      const next=point(event);
+      pen.beginPath();
+      pen.moveTo(...last);
+      pen.lineTo(...next);
+      pen.stroke();
+      last=next;
+      drawn=Date.now();
+      if(!fading)fading=requestAnimationFrame(fade);
+    };
+    paper.onpointerup=paper.onpointercancel=()=>{last=null};
+  }
   // Each highlighted word in the headline points at its card.
   for(const word of document.querySelectorAll('.hl')){
     const card=scene.querySelector('.'+word.dataset.card);
@@ -162,7 +208,7 @@ if(study){
     };
     const stop=()=>{clearInterval(turns);plates.parentElement.classList.add('played')};
     links.forEach((link,i)=>{
-      tabs.insertAdjacentHTML('beforeend',`<button type="button" aria-label="${link.dataset.label}"><i>0${i+1}</i><span>${link.dataset.label}</span></button>`);
+      tabs.insertAdjacentHTML('beforeend',`<button type="button" aria-label="0${i+1} ${link.dataset.label}"><i>0${i+1}</i><span>${link.dataset.label}</span></button>`);
       tabs.lastChild.onclick=()=>{stop();show(i)};
       link.addEventListener('click',event=>{
         if(i===front)return;
@@ -313,6 +359,27 @@ if ('IntersectionObserver' in window) {
   Promise.resolve(journey).then(()=>{
     document.querySelectorAll('.feature,.tile,.bring article,.fast-path li,.timeline li,.slide,.snapshot,.ask,.lanes,.kit,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
   });
+}
+const hello=document.querySelector('.lead .hello span');
+if(hello){
+  const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'numeric',hourCycle:'h23'}).format(new Date()));
+  hello.textContent=hour<5||hour>21?'it’s late in Bangkok, hello anyway':`good ${hour<12?'morning':hour<17?'afternoon':'evening'} from Bangkok`;
+}
+// A round button returns to the top. Its ring fills as the page is read.
+document.body.insertAdjacentHTML('beforeend','<a class="to-top" href="#top" aria-label="Back to top" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" pathLength="1"/><path d="M24 31V17m-6 6 6-6 6 6"/></svg></a>');
+{
+  const up=document.body.lastElementChild;
+  document.body.id||='top';
+  up.href='#'+document.body.id;
+  let queued;
+  const place=()=>{
+    queued=0;
+    const room=document.documentElement.scrollHeight-innerHeight;
+    up.hidden=scrollY<innerHeight*.9;
+    up.style.setProperty('--read',room>0?Math.min(1,scrollY/room):0);
+  };
+  addEventListener('scroll',()=>queued||=requestAnimationFrame(place),{passive:true});
+  place();
 }
 const localClock=document.querySelector('#bangkok');
 if(localClock){
