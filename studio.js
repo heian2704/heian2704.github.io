@@ -9,43 +9,34 @@ if (stage) {
   };
   followBookmark();
   window.addEventListener('hashchange', followBookmark);
-  const computer=stage.querySelector('.art');
-  computer.onclick=()=>{
-    const showHeart=computer.getAttribute('aria-pressed')!=='true';
-    computer.setAttribute('aria-pressed',showHeart);
-    computer.setAttribute('aria-label',showHeart?'Bring back the smile':'Show a pixel heart on the computer');
+}
+
+const computer=document.querySelector('.art');
+if(computer)computer.onclick=()=>{
+  const showHeart=computer.getAttribute('aria-pressed')!=='true';
+  computer.setAttribute('aria-pressed',showHeart);
+  computer.setAttribute('aria-label',showHeart?'Bring back the smile':'Show a pixel heart on the computer');
+};
+
+// Drag, tap or use the arrow keys to compare two versions of a screen.
+const slides=[...document.querySelectorAll('.slide')];
+for(const slide of slides){
+  const frame=slide.querySelector('.ba');
+  slide.querySelector('input').oninput=event=>{
+    frame.classList.add('touched');
+    frame.style.setProperty('--pos',event.target.value+'%');
   };
-  const work = document.querySelector('#work');
-  const picker = work.querySelector('.view-switch');
-  const filters=work.querySelector('.filters');
-  const projects=[...work.querySelectorAll('[data-type]')];
-  function filterProjects(type){
-    filters.querySelectorAll('button').forEach(button=>{
-      button.setAttribute('aria-pressed',button.dataset.filter===type);
-    });
-    projects.forEach(project=>{
-      project.hidden=type!=='all'&&!project.dataset.type.split(' ').includes(type);
-    });
-    filters.querySelector('[role=status]').textContent=projects.filter(p=>!p.hidden).length+' projects';
-  }
-  filters.hidden=false;
-  filters.onclick=event=>{
-    const button=event.target.closest('button');
-    if(button)filterProjects(button.dataset.filter);
-  };
-  function layout(name) {
-    work.classList.toggle('compact',name==='index');
-    picker.querySelectorAll('button').forEach(button=>{
-      button.setAttribute('aria-pressed',button.dataset.layout===name);
-    });
-  }
-  picker.hidden=false;
-  layout(sessionStorage.getItem('layout') || 'gallery');
-  picker.onclick=event=>{
+}
+const stepper=document.querySelector('.compare-nav');
+if(stepper){
+  stepper.hidden=false;
+  let shown=0;
+  stepper.onclick=event=>{
     const button=event.target.closest('button');
     if(!button)return;
-    sessionStorage.setItem('layout',button.dataset.layout);
-    layout(button.dataset.layout);
+    shown=(shown+Number(button.dataset.step)+slides.length)%slides.length;
+    slides.forEach((slide,i)=>slide.hidden=i!==shown);
+    stepper.querySelector('[role=status]').textContent=`${shown+1} / ${slides.length}`;
   };
 }
 
@@ -76,9 +67,17 @@ if(study){
   };
   const slug=next.getAttribute('href').split('.')[0];
   next.insertAdjacentHTML('beforeend',`<img src="screens/${covers[slug]}.webp" loading="lazy" alt="">`);
-  document.querySelector('footer .wrap').insertAdjacentHTML('beforeend',`
-    <div class="actions"><a href="./#work">All work</a><a href="Hein-Thant-Resume.pdf">Résumé ↗</a>
-    <a href="https://www.linkedin.com/in/hein-thant-8a1a3a262/">LinkedIn ↗</a><a href="#page-start">Back to top ↑</a></div>`);
+  const title=study.querySelector('h1').textContent.replace(/\.$/,'');
+  const front=study.querySelector('.case-front');
+  if(front){
+    front.insertAdjacentHTML('beforebegin',`<p class="crumbs"><a href="./">Home</a>/<a href="./#work">Work</a>/<span></span></p>`);
+    study.querySelector('.crumbs span').textContent=title;
+    // Each part of the project label becomes its own tag.
+    const label=front.querySelector('.front-copy>small,.sm-byline small');
+    const colours=['rose','lav','mint','ghost'];
+    label.innerHTML=label.textContent.split(/\s*[·|]\s*|\s{2,}/).filter(Boolean)
+      .map((part,i)=>`<span class="tag ${colours[i%4]}">${part}</span>`).join('');
+  }
   document.addEventListener('click',event=>{
     if(!menu.contains(event.target)||event.target.closest('a'))menu.open=false;
   });
@@ -203,7 +202,7 @@ if ('IntersectionObserver' in window) {
     }
   });
   Promise.resolve(journey).then(()=>{
-    document.querySelectorAll('.card,.facts,.bio,.lanes,.kit,.toolkit,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.feature,.tile,.facts,.bring article,.fast-path li,.timeline li,.slide,.snapshot,.ask,.lanes,.kit,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
   });
 }
 const localClock=document.querySelector('#bangkok');

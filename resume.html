@@ -13,7 +13,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="mark.svg">
+  <link rel="icon" href="mark.png">
   <style>
     @page{size:A4;margin:12mm 16mm}
     body{max-width:178mm;margin:auto;color:#0c0c0d;font:10.5pt/1.32 Arial,sans-serif}
@@ -30,33 +30,40 @@
     .links{margin:5pt 0 12pt}
     nav{display:none}
     @media screen{
-      @font-face{font-family:Manrope;src:url(manrope.ttf);font-weight:200 800;font-display:swap}
-      @font-face{font-family:Bricolage;src:url(bricolage.woff2) format('woff2');font-weight:200 800;font-stretch:75% 100%;font-display:swap}
-      body{padding:0 5vw 9vh;font:500 16px/1.65 Manrope,sans-serif;max-width:820px;background:#fff;color:#0c0c0d;overflow-wrap:anywhere}
-      nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #dfdfe2;margin-bottom:clamp(32px,6vw,72px)}
-      nav a{display:flex;align-items:center;min-height:46px;gap:9px;text-decoration:none;font-size:15px;font-weight:800}
-      nav a:last-child{background:#0c0c0d;color:#fff;padding:0 20px;border-radius:40px;transition:background .2s,color .2s}
-      nav a:last-child:hover{background:#ff4a17;color:#0c0c0d}
+      @font-face{font-family:Albert;src:url(albert.woff2) format('woff2');font-weight:100 900;font-display:swap}
+      @font-face{font-family:"DM Mono";src:url(dm-mono.woff2) format('woff2');font-weight:400;font-display:swap}
+      @font-face{font-family:Hand;src:url(hand.woff2) format('woff2');font-display:swap}
+      html{background:linear-gradient(#fffaf8,#fbf9ff) fixed}
+      body{padding:0 5vw 9vh;font:400 16px/1.65 Albert,Arial,sans-serif;max-width:820px;background:none;color:#1e1e1e;overflow-wrap:anywhere}
+      nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid #ebe6e6;margin-bottom:clamp(32px,6vw,72px)}
+      nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;font-weight:600}
+      nav a:first-child{gap:.22em;font:400 29px/1 Hand,cursive}
+      nav a:first-child span:first-child{color:#ea7a68}
+      nav a:first-child span+span{color:#58a67a}
+      nav a:first-child i{font-style:normal;color:#9683d6;margin-left:-.18em}
+      nav a:last-child{background:#ffb9ad;border:1px solid #1e1e1e;padding:0 20px;border-radius:100px;transition:background .2s}
+      nav a:last-child:hover{background:#ff9d8d}
       a{text-underline-offset:4px;text-decoration-thickness:1px}
-      a:hover{color:#c2330a}
-      :focus-visible{outline:3px solid #3b6cff;outline-offset:4px}
-      h1,h2,h3{font-family:Bricolage,Manrope,sans-serif}
-      h1{font-size:clamp(64px,15vw,150px);font-weight:800;font-stretch:75%;line-height:.9;letter-spacing:-.004em;text-transform:uppercase}
-      h1:after{content:'.';color:#ff4a17}
-      strong{color:#c2330a;font:750 clamp(24px,4vw,36px)/1.2 Bricolage,Manrope,sans-serif;font-stretch:86%;margin:14px 0 0}
-      .links{margin:18px 0 22px;font-size:15px;font-weight:600}
-      .links+p{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
-      h2{color:#0c0c0d;font-size:clamp(26px,3.4vw,34px);font-weight:750;font-stretch:86%;letter-spacing:-.018em;text-transform:none;margin:52px 0 18px;padding-bottom:10px;border-bottom:2px solid #0c0c0d}
-      h3{font-size:19px;font-weight:750;font-stretch:90%;line-height:1.4;margin:24px 0 8px;letter-spacing:-.01em}
-      time{font-size:14px;font-weight:700;color:#55555c}
+      a:hover{color:#a2473a}
+      :focus-visible{outline:2px solid #1e1e1e;outline-offset:4px;border-radius:4px}
+      h1,h2,h3{font-family:Albert,Arial,sans-serif}
+      h1{font-size:clamp(46px,9vw,76px);font-weight:400;line-height:1.05;letter-spacing:-.03em}
+      strong{display:inline-block;margin:16px 0 0;padding:3px 8px;border-radius:4px;background:#cfc3ef;color:#1e1e1e;font:400 12px/1.5 "DM Mono",monospace;letter-spacing:.04em;text-transform:uppercase}
+      .links{margin:18px 0 22px;font-size:14px;font-weight:500;color:#646261}
+      .links+p{font-size:clamp(18px,2.2vw,20px);line-height:1.5}
+      h2{color:#646261;font:400 12px/1.5 "DM Mono",monospace;letter-spacing:.04em;text-transform:uppercase;margin:56px 0 18px;padding-top:14px;border-top:3px solid #b7e0c5}
+      h2:nth-of-type(3n+1){border-color:#cfc3ef}
+      h2:nth-of-type(3n){border-color:#ffb9ad}
+      h3{font-size:19px;font-weight:500;line-height:1.35;margin:24px 0 8px;letter-spacing:-.01em}
+      time{font:400 12px/1.9 "DM Mono",monospace;letter-spacing:.02em;color:#646261}
       p+p,li+li{margin-top:10px}
-      li::marker{color:#ff4a17}
+      li::marker{color:#ee7f6d}
     }
     @media screen and (max-width:800px){time{float:none;display:block}}
   </style>
 </head>
 <body>
-  <nav><a href="./"><img src="mark.svg" width="28" height="28" alt="">Portfolio</a><a href="Hein-Thant-Resume.pdf" download>Download PDF ↓</a></nav>
+  <nav><a href="./" aria-label="Hein Thant, portfolio home"><span>hein</span> <span>thant</span><i aria-hidden="true">.</i></a><a href="Hein-Thant-Resume.pdf" download>Download PDF ↓</a></nav>
   <h1>Hein Thant</h1>
   <strong>AI UX UI Designer</strong>
   <p class="links">Thailand &nbsp;·&nbsp; <a href="mailto:heinthant2704@gmail.com">heinthant2704@gmail.com</a> &nbsp;·&nbsp; <a href="https://heian2704.github.io/">Portfolio</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/hein-thant-8a1a3a262/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/heian2704">GitHub</a></p>
