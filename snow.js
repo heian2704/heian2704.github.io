@@ -132,7 +132,7 @@ function roster(s,mode) {
       const title=mode==='join'?(selected?'Leave':'Join'):mode==='shop'?(pending(s.orders[id])?'<i class="queue-dot" aria-label="Waiting"></i>':''):`Code ${pad(id)}`;
       return btn(`${mode}:${id}`,`<span>${team(id)}<b>${title}</b></span><span>${mode==='shop'?'':mode==='join'&&selected?text(s.player||'Player'):'Wallet'}<b>${money(balance(s,id))}</b></span>`,`aria-pressed="${selected}"`);
     }).join('')}</div>
-    ${s.count>size?`<div class="paging">${btn(`page:${start-size}`,'←',`aria-label="Previous teams" ${start?'':'disabled'}`)}${start+1}–${Math.min(start+size,s.count)} of ${s.count}${btn(`page:${start+size}`,'→',`aria-label="Next teams" ${start+size>=s.count?'disabled':''}`)}</div>`:''}`;
+    ${s.count>size?`<div class="paging">${btn(`page:${start-size}`,'←',`aria-label="Previous teams" ${start?'':'disabled'}`)}${start+1} to ${Math.min(start+size,s.count)} of ${s.count}${btn(`page:${start+size}`,'→',`aria-label="Next teams" ${start+size>=s.count?'disabled':''}`)}</div>`:''}`;
 }
 const rankSize=6;
 function ranking(s) {
@@ -148,7 +148,7 @@ function ranking(s) {
     <div class="rank-tools">${btn('mine','My team')}<select data-find-rank aria-label="Find team in standings"><option value="">Find team</option>${Array.from({length:s.count},(_,i)=>`<option value="${i+1}" ${s.rankTarget===i+1&&i+1!==s.team?'selected':''}>${team(i+1)}</option>`).join('')}</select></div>
     <div class="rank-hint"><span>Rank</span><span>Team</span><span>Tokens</span></div>
     <div class="rank-list">${list.slice(start,start+rankSize).map(tile).join('')}</div>
-    ${pages>1?`<div class="paging">${btn('prevRank','←',`aria-label="Previous ranks" ${start?'':'disabled'}`)}<span role="status">${start+1}–${Math.min(start+rankSize,s.count)} of ${s.count}</span>${btn('nextRank','→',`aria-label="Next ranks" ${s.rankPage+1===pages?'disabled':''}`)}</div>`:''}`;
+    ${pages>1?`<div class="paging">${btn('prevRank','←',`aria-label="Previous ranks" ${start?'':'disabled'}`)}<span role="status">${start+1} to ${Math.min(start+rankSize,s.count)} of ${s.count}</span>${btn('nextRank','→',`aria-label="Next ranks" ${s.rankPage+1===pages?'disabled':''}`)}</div>`:''}`;
 }
 function gallery(s,flake) {
   const order=account(s,s.gallery),index=selectedPhoto(order,s.galleryPhoto),current=order.photos[index];

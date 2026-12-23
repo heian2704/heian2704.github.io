@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TOWAY | Hein Thant</title>
-  <meta name="description" content="Follow a roadside assistance request in Thailand from vehicle details to the completed service record.">
+  <meta name="description" content="A towing service concept for Thailand. Follow one request from vehicle details to the completed service record. Not tested with users yet.">
   <meta property="og:title" content="TOWAY | Hein Thant">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://heian2704.github.io/toway.html">
-  <meta property="og:description" content="Follow a roadside assistance request in Thailand from vehicle details to the completed service record.">
+  <meta property="og:description" content="A towing service concept for Thailand. Follow one request from vehicle details to the completed service record. Not tested with users yet.">
   <meta property="og:image" content="https://heian2704.github.io/screens/share-toway.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -22,83 +22,99 @@
   <header><nav class="wrap">
     <a class="brand" href="./"><img src="mark.svg" alt="">Hein Thant</a>
     <a href="./#work">All work</a>
-    <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
+    <a class="button" href="mailto:heinthant2704@gmail.com">Email me ↗</a>
   </nav></header>
   <main class="wrap case toway story">
     <div class="case-front">
       <div class="front-copy">
     <small>05 / 06 · Roadside assistance · Service design</small>
     <h1>TOWAY<span>.</span></h1>
-    <p>I designed a mobile towing service concept for Thailand. I mapped one breakdown across the stranded customer, the dispatcher and two successive truck operators.</p>
+    <p>I designed a mobile towing service concept for Thailand. I mapped one breakdown across the customer, dispatch and 2 truck operators in turn.</p>
     <div class="role"><b>Service prototype</b> UX design · 4 weeks · Thailand</div>
-    <div class="story-links"><a class="button" href="#full-flow">Follow the full request ↓</a><a href="#process">Next test ↓</a></div>
+    <div class="story-links"><a class="button" href="#full-flow">Follow the full request ↓</a><a href="#process">Read the next test ↓</a></div>
       </div>
       <div class="front-art">
         <div class="plates">
-          <a href="#screen-2"><img src="screens/plate-toway-2.webp" alt="Set the pickup point"></a>
-          <a href="#screen-4"><img src="screens/plate-toway-4.webp" alt="Assign an operator"></a>
-          <a href="#screen-6"><img src="screens/plate-toway-6.webp" alt="Track the truck"></a>
+          <a href="#screen-2"><img src="screens/plate-toway-2.webp" alt="Request a tow screen with a map pin and a choice of main entrance or east gate."></a>
+          <a href="#screen-4"><img src="screens/plate-toway-4.webp" alt="Dispatch queue screen with request #234 and an available operator."></a>
+          <a href="#screen-6"><img src="screens/plate-toway-6.webp" alt="Truck tracking screen with the route, operator, truck plate and arrival time."></a>
         </div>
       </div>
     </div>
+    <section class="snapshot" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">The short version <span>30-second read</span></h2>
+      <div><h3>Problem</h3><p>If “request received” looks like “truck on the way”, a customer could wait for a truck that no operator has accepted, or call again and create a duplicate request.</p></div>
+      <div><h3>My role</h3><p>UX design for a 4-week service concept set in Thailand.</p></div>
+      <div><h3>What I did</h3><p>I mapped one breakdown across the customer, dispatch and 2 truck operators. Dispatch keeps a declined request open and finds a replacement.</p></div>
+      <div><h3>Result</h3><p>A 12-screen walkthrough. It is a concept and has not been tested with users yet.</p></div>
+    </section>
     <section class="decision" id="decision">
       <div>
-        <small>Key decision</small>
-        <h2>Who owns a declined request?</h2>
-        <p>Asking the customer to rebook would give them something to do, but risks a duplicate job. I kept the ticket open and put dispatch in charge of finding a replacement.</p>
-        <a class="text-link" href="#screen-5">Decline the first offer ↓</a>
+        <small>Decision</small>
+        <h2>Dispatch owns a declined request</h2>
+        <p>I kept the request open and put dispatch in charge of finding a replacement operator. Asking the customer to rebook gives them something to do, but it risks a duplicate request.</p>
+        <a class="text-link" href="#screen-5">Try declining the first offer ↓</a>
       </div>
       <div class="trace">
         <small>Service prototype / Request #234</small>
         <ol>
           <li><span>Truck TW 234</span><b>Declines offer</b></li>
-          <li><span>Dispatch</span><b>Retains pickup + fee</b></li>
-          <li><span>Truck TW 508</span><b>Receives same job</b></li>
+          <li><span>Dispatch</span><b>Keeps pickup + fee</b></li>
+          <li><span>Truck TW 508</span><b>Gets same request</b></li>
         </ol>
-        <details><summary>What if the replacement never accepts?</summary><p>The concept covers one rejection. Before a pilot, I’d agree on a timeout with dispatch, show the customer when to expect an update and offer a way to call with the original ticket number. I wouldn’t show an arrival estimate without an assigned truck.</p></details>
+        <details><summary>What if no replacement operator accepts?</summary><p>The concept covers one declined offer. Before a pilot, I’d agree on a timeout with dispatch. I’d show the customer when to expect an update and offer a way to call with the original request number. I wouldn’t show an arrival estimate without an assigned truck.</p></details>
       </div>
     </section>
     <section class="project-story" id="story">
       <small>Service design / Thailand</small>
-      <h2>The wait between a request and an assigned truck</h2>
-      <p>“Request received” and “truck on the way” are different promises. If the app blurs them, a customer could wait for a truck that nobody has accepted, or call again and create a second job.</p>
-      <p>I mapped a single breakdown across three roles, including a declined offer. That scenario let me check which details would survive a handoff. It doesn’t establish how often duplicate requests happen in Thailand.</p>
-      <h3>Designing for three different decisions</h3>
-      <p>The customer needs to know whether help is coming. Dispatch needs to spot an offer that’s come back. The operator needs the route, vehicle and fee before accepting. I kept the same request number on each view so someone calling dispatch can refer to a single job.</p>
-      <a class="text-link" href="#lessons">How I handled ambiguous pickup locations ↓</a>
+      <h2>A received request is not an assigned truck</h2>
+      <p>If the app blurs “request received” and “truck on the way”, a customer could wait for a truck that no operator has accepted. They could also call again and create a duplicate request.</p>
+      <p>I mapped one breakdown across 3 roles. Including a declined offer let me check which details survive a handoff. It doesn’t show how often duplicate requests happen in Thailand.</p>
+      <h3>Each role makes a different decision</h3>
+      <p>The customer needs to know whether help is coming. Dispatch needs to spot an offer that has come back. The operator needs the route, vehicle and fee before accepting. I kept the same request number in each view, so anyone calling dispatch can refer to one request.</p>
+      <a class="text-link" href="#lessons">See how I handled unclear pickup points ↓</a>
     </section>
     <section class="design-evidence" aria-label="Service blueprint">
       <div><small>Service blueprint / Reassignment</small>
-        <h3>Dispatch takes over after a declined job</h3>
-        <p>I mapped what each person can see and who can act. A customer can correct a gate before sending a request. Only dispatch can offer it to another truck. That distinction determines who sees a button and who sees a status update.</p>
-        <p>In this example, the first operator declines. The second accepts. The entrance, destination and fee travel with request #234.</p>
+        <h3>Only dispatch can reassign a request</h3>
+        <p>I mapped what each role can see and who can act. A customer can correct the entrance before sending a request, but only dispatch can offer it to another truck. That split decides who sees a button and who sees a status update.</p>
+        <p>In this example, the first operator declines and the second accepts. The entrance, destination and fee stay with request #234.</p>
       </div>
       <div><table class="points"><caption>Request #234 · Handoffs by role</caption>
         <thead><tr><th>Stage</th><th>Customer</th><th>Dispatch</th><th>Operator</th></tr></thead>
         <tbody><tr><th>Request</th><td>Send pickup</td><td>Offer job</td><td>Review fee</td></tr>
         <tr><th>Decline</th><td>See search status</td><td>Reassign</td><td>Mai declines</td></tr>
         <tr><th>Accept</th><td>See ETA</td><td>Track job</td><td>Nok accepts</td></tr>
-        <tr><th>Pickup</th><td>Check truck</td><td>Monitor</td><td>Check car</td></tr></tbody>
+        <tr><th>Pickup</th><td>Check truck</td><td>Monitor</td><td>Check vehicle</td></tr></tbody>
       </table></div>
     </section>
     <section class="project-story" id="lessons">
       <small>What I learned / Service design</small>
-      <h2>Two entrances can share a street address</h2>
-      <p>The sample pickup on Sukhumvit Road has a main entrance and an east gate. A customer and a truck could reach the correct address and still miss each other.</p>
-      <p>I paired the map pin with a named entrance. The selected gate appears on the dispatcher’s ticket and the operator’s pickup screen, including when a replacement takes the job.</p>
-      <p>I used the same check for each field in the request: who needs this information, at what point, and does it survive a reassignment? The vehicle plate, for example, becomes especially useful at pickup when several similar cars are parked together.</p>
-      <a class="text-link" href="#screen-2">Change the pickup and follow it through the job ↗</a>
+      <h2>One address can have 2 entrances</h2>
+      <p>The sample pickup point on Sukhumvit Road has a main entrance and an east gate. A customer and a truck could both reach the correct address and still miss each other.</p>
+      <p>I paired the map pin with a named entrance. The selected entrance appears in the dispatch view and on the operator’s pickup screen, including after a reassignment.</p>
+      <p>For each field in the request, I asked who needs it, when they need it and whether it survives a reassignment. The vehicle plate, for example, is useful at pickup when several similar vehicles are parked together.</p>
+      <a class="text-link" href="#screen-2">Change the pickup point and follow it through the request ↗</a>
     </section>
-    <section class="verdict" id="process"><small>Proposed usability test</small><h2>Testing reassignment and vehicle identification</h2>
-      <p>I’d ask a participant to request help from an unfamiliar exit and simulate a declined job. Can they tell who is responsible for the next step? I’d also test a dropped connection with dispatch staff to see whether a retry creates a duplicate request.</p>
-      <p>For operators, I’d use two similar cars at the same entrance. I’d check whether the operator can identify the right vehicle and confirm the destination without calling dispatch.</p>
-      <p>I’d measure time from decline to reassignment, duplicate requests per breakdown and wrong-gate pickups. If nobody accepts, the customer still needs a way to get help. I’d agree on an escalation time with dispatch before promising one on screen.</p>
+    <section class="verdict" id="process"><small>Next test</small><h2>I’d test reassignment and vehicle identification</h2>
+      <p>Not tested with users yet. I’d ask a participant to request help from an unfamiliar exit, then simulate a declined offer. I’d check whether they can tell who is responsible for the next step. With dispatch staff, I’d test whether a retry after a dropped connection creates a duplicate request.</p>
+      <p>For operators, I’d use 2 similar vehicles at the same entrance. I’d check whether the operator can identify the right vehicle and confirm the destination without calling dispatch.</p>
+      <p>I’d measure time from decline to reassignment, duplicate requests per breakdown and wrong-entrance pickups.</p>
       <a class="text-link" href="#screen-5">Try declining the first offer ↗</a>
     </section>
     <section class="flow-board tow" id="full-flow" data-journey="tow">
       <small>Interactive walkthrough · Sample trip</small>
-      <h2>Follow request #234.</h2>
-      <p>Each role has its own screens. Follow the buttons to see the handoffs, or start with the operator and decline the first job. Check what changes for dispatch and what the customer keeps.</p>
+      <h2>Follow request #234</h2>
+      <p>Each role has its own screens. Follow the buttons to see the handoffs, or start with the operator and decline the first offer. Check what changes for dispatch and what the customer keeps.</p>
+    </section>
+    <section class="ask" id="questions" aria-labelledby="questions-title">
+      <small>For your interview</small>
+      <h2 id="questions-title">Ask me about this project</h2>
+      <ol>
+        <li>Why does dispatch own a declined request, not the customer?</li>
+        <li>What if no replacement operator accepts?</li>
+        <li>How do you handle an address with 2 entrances?</li>
+      </ol>
     </section>
     <a class="next" href="kelapa.html"><small>Next project</small>Kelapa Studio →</a>
   </main>

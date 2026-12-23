@@ -1,17 +1,17 @@
 const screens = [
-  ['Company website','Identify the business behind a URL or start without one.'],
-  ['LinkedIn account','Check the sender and choose which experience represents the business.'],
-  ['Booking link','Add the calendar prospects should use to book a meeting.'],
-  ['Tone of voice','Edit writing instructions and compare a generated reply.'],
-  ['Offer','Choose which products or services this campaign will promote.'],
-  ['Ideal customer','Review suggested personas or create one manually.'],
-  ['Exclusions','Keep specific people and companies out of the campaign.'],
-  ['Match review','Accept or reject sample prospects based on their profiles.'],
-  ['Outreach settings','Set the language, goal and schedule.'],
-  ['Campaign activities','Choose which tasks need approval and which can run automatically.'],
-  ['What to expect','See the estimated wait for a first reply.'],
-  ['Campaign recap','Review the setup and campaign list before launching.'],
-  ['Success call','Choose a time for a follow-up with the team.']
+  ['Company website','The screen asks for the company website and lets the customer continue without one.'],
+  ['LinkedIn account','The screen shows the LinkedIn sender and asks which experience represents the business.'],
+  ['Booking link','The screen asks for the calendar link prospects use to book a meeting.'],
+  ['Tone of voice','The screen shows the writing instructions beside a generated message.'],
+  ['Offer','The screen lists the services or products this campaign can promote.'],
+  ['Ideal customer','The screen shows suggested personas and a button to create one.'],
+  ['Exclusions','The screen has a search for people and companies to keep out of the campaign.'],
+  ['Match review','The screen shows a sample prospect profile with buttons to accept or reject it.'],
+  ['Outreach settings','The screen has settings for language, goal and schedule.'],
+  ['Campaign activities','The screen shows which tasks need approval and which run automatically.'],
+  ['What to expect','The screen shows the estimated wait for a first reply.'],
+  ['Campaign recap','The screen shows the campaign list and setup recap before launch.'],
+  ['Success call','The screen shows a calendar for booking a follow-up call with the team.']
 ];
 let current = 0;
 let dark = false;
@@ -71,3 +71,35 @@ viewer.onkeydown = event => {
   if (event.key === 'ArrowLeft') display(current-1);
   if (event.key === 'ArrowRight') display(current+1);
 };
+
+// Permission demo: mirrors the defaults on the Campaign activities screen.
+const demo = document.querySelector('.try');
+if (demo) {
+  const picked = {reply:'copilot',nurture:'autopilot',fit:false};
+  const notes = {
+    reply:{copilot:'The agent drafts a reply. You review or edit it before it sends.',autopilot:'The agent drafts and sends the reply on its own.'},
+    nurture:{copilot:'You approve each follow-up before it sends.',autopilot:'The agent sends follow-ups on its own.'}
+  };
+  const show = () => {
+    for (const name of ['reply','nurture']) {
+      const row = demo.querySelector(`[data-case=${name}]`);
+      row.classList.toggle('auto',picked[name]==='autopilot');
+      row.querySelector('p').textContent = notes[name][picked[name]];
+      demo.querySelectorAll(`[data-set=${name}]`).forEach(button=>button.setAttribute('aria-pressed',button.dataset.mode===picked[name]));
+    }
+    const fit = demo.querySelector('[data-case=fit]');
+    fit.classList.toggle('auto',picked.fit);
+    fit.querySelector('p').textContent = picked.fit ? 'The lead is left out of the campaign.' : 'The lead stays in the campaign.';
+    demo.querySelector('.fit').setAttribute('aria-checked',picked.fit);
+    const approvals = ['reply','nurture'].filter(name=>picked[name]==='copilot').length;
+    demo.querySelector('.tally').textContent = ['The agent sends both message types on its own.','You approve 1 of 2 message types.','You approve both message types.'][approvals];
+  };
+  demo.addEventListener('click',event=>{
+    const button = event.target.closest('[data-set]');
+    if (!button) return;
+    const name = button.dataset.set;
+    picked[name] = name==='fit' ? !picked.fit : button.dataset.mode;
+    show();
+  });
+  show();
+}

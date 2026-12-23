@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SalesMind AI: Website redesign and design system | Hein Thant</title>
-  <meta name="description" content="How Hein Thant redesigned SalesMind AI’s website, developed shared components in Storybook and tested booking forms and calendars.">
+  <meta name="description" content="Hein Thant redesigned the SalesMind AI website, built shared components in Storybook and tested demo booking forms and calendars.">
   <meta property="og:title" content="SalesMind AI: Website redesign and design system | Hein Thant">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://heian2704.github.io/salesmind.html">
-  <meta property="og:description" content="How Hein Thant redesigned SalesMind AI’s website, developed shared components in Storybook and tested booking forms and calendars.">
+  <meta property="og:description" content="Hein Thant redesigned the SalesMind AI website, built shared components in Storybook and tested demo booking forms and calendars.">
   <meta property="og:image" content="https://heian2704.github.io/screens/share-salesmind.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,102 +24,109 @@
   <header><nav class="wrap">
     <a class="brand" href="./"><img src="mark.svg" alt="">Hein Thant</a>
     <a href="./#work">All work</a>
-    <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
+    <a class="button" href="mailto:heinthant2704@gmail.com">Email me ↗</a>
   </nav></header>
   <main class="wrap block case sales-study">
     <div class="case-front">
       <div class="front-copy">
-    <div class="sm-byline"><small>01 / 06 &nbsp; Website redesign</small><a href="https://sales-mind.ai/en">sales-mind.ai ↗</a></div>
+    <div class="sm-byline"><small>01 / 06 &nbsp; Website redesign</small><a href="https://sales-mind.ai/en">Visit sales-mind.ai ↗</a></div>
     <div class="sm-masthead">
       <div>
         <h1>SalesMind AI<span>.</span></h1>
-        <p>I took the SalesMind website redesign from Figma to production. I combined the calendar and contact form so buyers could choose a demo time, enter their details and confirm in one view.</p>
+        <p>I took the SalesMind AI website redesign from Figma to production. I combined the calendar and the contact form, so visitors choose a demo time, enter their details and confirm on 1 screen.</p>
       </div>
       <dl>
         <dt>June to November 2026</dt><dd>UX/UI Design Intern</dd>
         <dt>December 2026 to January 2027</dt><dd>Website and Application Designer and Developer · Full-time</dd>
       </dl>
     </div>
-    <div class="story-links"><a class="button" href="#full-flow">See booking screens ↓</a><a href="#posthog">PostHog &amp; A/B tests ↓</a><a href="#templates">All 7 templates ↓</a></div>
+    <div class="story-links"><a class="button" href="#full-flow">See the booking screens ↓</a><a href="#posthog">See PostHog and A/B tests ↓</a><a href="#templates">See all 7 templates ↓</a></div>
       </div>
       <div class="front-art">
     <figure class="sm-cover">
-      <a href="screens/site-home.webp"><img src="screens/site-home.webp" width="2160" height="1410" alt="SalesMind desktop homepage showing a prospect asking for a call"></a>
-      <a href="screens/site-home-mobile.webp"><img src="screens/site-home-mobile.webp" width="780" height="1688" alt="SalesMind mobile homepage with the booking button above the message"></a>
+      <a href="screens/site-home.webp"><img src="screens/site-home.webp" width="2160" height="1410" alt="The SalesMind AI homepage on desktop shows a prospect asking for a call."></a>
+      <a href="screens/site-home-mobile.webp"><img src="screens/site-home-mobile.webp" width="780" height="1688" alt="The SalesMind AI homepage on mobile shows the booking button above the message."></a>
     </figure>
       </div>
     </div>
+    <section class="snapshot" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">The short version <span>30-second read</span></h2>
+      <div><h3>Problem</h3><p>Visitors chose a demo time on 1 screen and entered their details on the next. To compare times, they had to go back.</p></div>
+      <div><h3>My role</h3><p>UX/UI Design Intern, then full-time Website and Application Designer and Developer. I took the redesign from Figma to production.</p></div>
+      <div><h3>What I did</h3><p>I put the calendar beside the form, built the form versions for A/B tests and checked the PostHog events on staging and in production.</p></div>
+      <div><h3>Result</h3><p>I counted 53 confirmed demo bookings by appointment ID (29 Jul to 17 Nov 2026). This is a count, not a lift. I don’t have a winning version to report.</p></div>
+    </section>
     <section class="decision" id="decision">
       <div>
         <small>Key decision</small>
-        <h2>What should count as a booking?</h2>
-        <p>A buyer can submit a form and still lose the time slot. I connected the confirmation screen and the booking event to the calendar response. That gives the visitor and the sales team the same answer.</p>
-        <a class="text-link" href="#booking">Inspect the experiment criteria ↓</a>
+        <h2>A booking counts when the calendar accepts it</h2>
+        <p>I tied the confirmation screen and the booking event to the calendar’s response. A visitor can submit the form and still lose the time. Now the visitor and the sales team get the same answer.</p>
+        <a class="text-link" href="#booking">See the test criteria ↓</a>
       </div>
       <div class="trace">
-        <small>Production flow / Event logic</small>
+        <small>Production event logic</small>
         <ol>
-          <li><span>Time selected</span><b>Choice shown</b></li>
-          <li><span>Form submitted</span><b>Awaiting calendar</b></li>
-          <li><span>Calendar accepts</span><b>Count one booking</b></li>
+          <li><span>Time chosen</span><b>Choice shown</b></li>
+          <li><span>Form submitted</span><b>Waiting for calendar</b></li>
+          <li><span>Calendar accepts</span><b>Count 1 booking</b></li>
         </ol>
-        <details><summary>Why look beyond confirmed bookings?</summary><p>A required phone number could discourage some buyers and improve attendance among those who remain. I’d compare attended meetings per assigned visitor. I verified the tracking, but I don’t have a winning variant to report.</p></details>
+        <details><summary>Why look beyond confirmed bookings?</summary><p>A required phone number could put off some visitors and raise attendance among the rest. I’d compare attended meetings per assigned visitor. I verified the tracking. I don’t have a winning version to report.</p></details>
       </div>
     </section>
     <section class="sm-intro" id="brief">
       <h2>What I owned</h2>
       <div>
-        <p>I designed the mobile calendar, implemented the form variants and checked the PostHog events on staging and in production. I could trace a booking back to a page variant. Deciding which version to keep would require attendance data too.</p>
-        <a class="text-link" href="#evidence">What the tracking can tell us ↓</a>
+        <p>I designed the mobile calendar, built the form versions and checked the PostHog events on staging and in production. I could trace a booking back to a page version. Choosing which version to keep also needs attendance data.</p>
+        <a class="text-link" href="#evidence">See what I could verify ↓</a>
       </div>
     </section>
     <section id="full-flow" class="system-study">
-      <small>Booking flow / Before and after</small>
-      <h2>From two booking screens to one</h2>
-      <p>Imagine choosing 10:30 AM, then remembering another meeting might run late. Is 11:00 still open? In the earlier flow, the details screen showed your chosen time, but the rest of the schedule was gone.</p>
+      <small>Before and after</small>
+      <h2>I merged 2 booking screens into 1</h2>
+      <p>The earlier details screen showed the chosen time and hid the rest of the schedule. A visitor who chose 10:30 AM could not see whether 11:00 was still open.</p>
       <h3>Before: the form replaced the calendar</h3>
-      <p class="archive-note">I rendered both screens from the earlier booking component using sample availability. Open either image for a closer look.</p>
+      <p class="archive-note">I rendered both screens from the earlier booking component with sample availability. Open either image to enlarge it.</p>
       <div class="booking-order">
         <figure class="capture">
-          <a href="screens/booking-earlier-times.webp"><img src="screens/booking-earlier-times.webp" width="2240" height="1200" loading="lazy" alt="Earlier time picker with Friday at 10:30 AM selected, 11:00 AM below it and a Select a time button."></a>
-          <figcaption><b>01 · Choose a time</b>Visitors could compare openings across several days. After picking 10:30, they tapped “Select a time” to continue.</figcaption>
+          <a href="screens/booking-earlier-times.webp"><img src="screens/booking-earlier-times.webp" width="2240" height="1200" loading="lazy" alt="The earlier time picker shows Friday at 10:30 AM selected, 11:00 AM below it and a “Select a time” button."></a>
+          <figcaption><b>01 · Choose a time</b>Visitors could compare times across several days. After choosing 10:30, they tapped “Select a time” to continue.</figcaption>
         </figure>
         <figure class="capture">
-          <a href="screens/booking-earlier-details.webp"><img src="screens/booking-earlier-details.webp" width="2240" height="1200" loading="lazy" alt="Earlier details screen with the selected time and timezone, a Change button and an email field. No alternative times are visible."></a>
-          <figcaption><b>02 · Enter contact details</b>The summary kept 10:30 and the Bangkok timezone visible. To check 11:00, visitors had to tap “Change” and return to the time picker.</figcaption>
+          <a href="screens/booking-earlier-details.webp"><img src="screens/booking-earlier-details.webp" width="2240" height="1200" loading="lazy" alt="The earlier details screen shows the chosen time and timezone, a “Change” button and an email field, with no other times visible."></a>
+          <figcaption><b>02 · Enter contact details</b>The summary kept 10:30 and the Bangkok timezone visible. To check 11:00, visitors had to tap “Change” and go back to the time picker.</figcaption>
         </figure>
       </div>
       <h3>Now: compare times without leaving the form</h3>
-      <p>I placed the work email field and timezone below the calendar. On desktop, visitors can see 10:30 and 11:00 together, switch between them and check the updated summary beside the confirmation button.</p>
-      <p>That removes one tap for someone who keeps their first choice. For someone who changes their mind, it also removes the trip back to the time picker. The tradeoff is less room to compare different days side by side.</p>
+      <p>I placed the work email field and the timezone below the calendar. On desktop, visitors see 10:30 and 11:00 together, switch between them and check the updated summary beside the Confirm button.</p>
+      <p>A visitor who keeps the first choice needs 1 tap less. A visitor who changes it no longer goes back to the time picker. The tradeoff is less room to compare days side by side.</p>
       <figure class="capture desktop-booking">
-        <a href="screens/sm-calendar.webp"><img src="screens/sm-calendar.webp" width="1672" height="1592" loading="lazy" alt="Live SalesMind booking dialog with Friday 18 December at 10:30 AM selected, an empty work email field and a disabled confirmation button"></a>
-        <figcaption>Live website · 10:30 AM Bangkok time selected, email still blank. <a class="text-link" href="https://sales-mind.ai/en">Visit SalesMind AI ↗</a></figcaption>
+        <a href="screens/sm-calendar.webp"><img src="screens/sm-calendar.webp" width="1672" height="1592" loading="lazy" alt="The live SalesMind AI booking dialog shows Friday 18 December at 10:30 AM selected, an empty work email field and a disabled Confirm button."></a>
+        <figcaption>Live website · 10:30 AM Bangkok time chosen, email still empty. <a class="text-link" href="https://sales-mind.ai/en">Visit SalesMind AI ↗</a></figcaption>
       </figure>
-      <p>To find out whether the shorter flow saves time, I’d compare time to confirmation and booking completion across both versions. I’d also check how often visitors change slots and whether they finish after doing so.</p>
+      <p>To learn whether the shorter flow saves time, I’d compare time to confirmation and booking completion across both versions. I’d also check how often visitors change times and whether they still finish.</p>
       <div class="mobile-booking">
         <div>
-          <h3>Keeping the date visible on mobile</h3>
-          <p>A full month takes up most of a phone screen. I changed the mobile layout to show one week above the time slots, so visitors can compare dates and times in the same view.</p>
-          <p>The tradeoff is a longer scroll on days with many openings. The summary repeats the selected time and timezone near the email field so visitors can verify both before they confirm.</p>
+          <h3>Mobile shows 1 week above the times</h3>
+          <p>A full month takes up most of a phone screen. I changed the mobile layout to show 1 week above the times, so visitors compare dates and times on the same screen.</p>
+          <p>The tradeoff is a longer scroll on days with many times. The summary repeats the chosen time and timezone near the email field, so visitors can check both before they confirm.</p>
         </div>
         <figure class="capture">
-          <a href="screens/sm-mobile.webp"><img loading="lazy" src="screens/sm-mobile.webp" width="780" height="1688" alt="Mobile production calendar with one week of dates and three columns of times"></a>
+          <a href="screens/sm-mobile.webp"><img loading="lazy" src="screens/sm-mobile.webp" width="780" height="1688" alt="The mobile production calendar shows 1 week of dates and 3 columns of times."></a>
           <figcaption>Mobile · Availability</figcaption>
         </figure>
         <figure class="capture">
-          <a href="screens/sm-summary.webp"><img loading="lazy" src="screens/sm-summary.webp" width="780" height="1688" alt="Mobile work email field, Bangkok timezone and selected appointment summary"></a>
+          <a href="screens/sm-summary.webp"><img loading="lazy" src="screens/sm-summary.webp" width="780" height="1688" alt="The mobile screen shows the work email field, the Bangkok timezone and a summary of the chosen time."></a>
           <figcaption>Mobile · Selection summary</figcaption>
         </figure>
       </div>
     </section>
-    <h3>Feedback after submission</h3>
-    <p>In an earlier version, the interface showed one static message while a sequence of tasks ran. I split the feedback into two states, “Reserving” and “Confirming”, and tied the success message to the calendar’s response.</p>
-    <p>I prepared contact details earlier and moved analytics and CRM notes out of the customer’s wait. The booking still had to succeed before anyone saw “Confirmed”.</p>
-    <h2 id="posthog">From a cookie to a confirmed booking</h2>
-    <p>I implemented cookie-based tracking and used PostHog to connect the design a visitor saw to the appointment they booked. I kept two questions separate: which version did we assign, and did the visitor actually see it?</p>
-    <p>After acceptance, PostHog uses a first-party cookie to connect visits. If someone declines, it switches to cookieless measurement. That limits how reliably I can follow a person across visits. I checked the booking totals separately against confirmed appointment IDs.</p>
-    <p>Tracking went in step by step from June 2026. I took a baseline month from 3 June, sent lead attribution to the CRM on 21 June and released the full booking events to production on 7 July. The dashboard counts bookings from 29 July.</p>
+    <h3>Success shows only after the calendar confirms</h3>
+    <p>I split the feedback into 2 states, “Reserving” and “Confirming”, and tied the success message to the calendar’s response. An earlier version showed 1 static message while a sequence of tasks ran.</p>
+    <p>I prepared contact details earlier and moved analytics and CRM notes out of the visitor’s wait. The booking still had to succeed before anyone saw “Confirmed”.</p>
+    <h2 id="posthog">How I tracked bookings in PostHog</h2>
+    <p>I built cookie-based tracking and used PostHog to link the design a visitor saw to the demo they booked. I recorded 2 things separately: the version we assigned, and whether the visitor saw it.</p>
+    <p>When a visitor accepts cookies, PostHog uses a first-party cookie to connect visits. If they decline, it switches to cookieless measurement, which makes it harder to follow a person across visits. I checked the booking totals separately against confirmed booking IDs.</p>
+    <p>I added tracking in steps from June 2026. I took a baseline month from 3 June, sent lead attribution to the CRM on 21 June and released the full booking events to production on 7 July. The dashboard counts bookings from 29 July.</p>
     <section class="ph-board" aria-label="PostHog booking dashboard, rebuilt">
       <div class="ph-top"><b>PostHog / Booking Growth</b><span>Rebuilt from the dashboard · 29 Jul to 17 Nov 2026</span></div>
       <div class="ph-switch" role="group" aria-label="Dashboard view">
@@ -129,7 +136,7 @@
         <button aria-pressed="false" aria-controls="ph-outcomes">CRM outcomes</button>
       </div>
       <div id="ph-months" class="ph-panel">
-        <b>Confirmed appointments · Distinct booking IDs</b>
+        <b>Confirmed bookings · Distinct booking IDs</b>
         <p class="ph-total"><strong data-count="53">53</strong> confirmed demo bookings</p>
         <ol class="ph-bars" aria-label="Confirmed bookings by month">
           <li style="--n:3"><span>29 to 31 Jul</span><b>3</b></li>
@@ -138,7 +145,7 @@
           <li style="--n:11"><span>October</span><b>11</b></li>
           <li style="--n:6"><span>1 to 17 Nov</span><b>6</b></li>
         </ol>
-        <div>These counts show what I could measure, not a lift. There is no comparable count from before 29 July, and the monthly total fell from August to October. I use them to show that each booking can be traced to a calendar confirmation.</div>
+        <div>These counts are a measurement, not a lift. There is no comparable count from before 29 July, and the monthly total fell from August to October. They show that each booking can be traced to a calendar confirmation.</div>
       </div>
       <div id="ph-funnel" class="ph-panel" hidden>
         <b>Email-only flow · Unique people · 7-day window</b>
@@ -146,37 +153,37 @@
           <li style="--n:221"><b>Booking started</b><code>booking_started</code><strong>221</strong></li>
           <li style="--n:33"><b>Time chosen</b><code>slot_selected</code><strong>33</strong></li>
           <li style="--n:22"><b>Details sent</b><code>intake_submitted</code><strong>22</strong></li>
-          <li style="--n:20"><b>Meeting booked</b><code>booking_confirmed</code><strong>20</strong></li>
+          <li style="--n:20"><b>Booking confirmed</b><code>booking_confirmed</code><strong>20</strong></li>
         </ol>
-        <div>The largest drop is before anyone picks a time. Part of it is a tracking artefact: for some of this period the demo page opened the form automatically, so a “start” was not always a click. Once a person chose a time, 20 of 33 went on to book. This funnel only counts people PostHog could link across steps, which is why 20 is lower than the 53 appointments.</div>
+        <div>The largest drop comes before anyone chooses a time. Part of it is a tracking artefact. For some of this period the demo page opened the form automatically, so a “start” was not always a click. Of the 33 people who chose a time, 20 went on to book. The funnel counts only people PostHog could link across steps, so 20 is lower than the 53 bookings.</div>
       </div>
       <div id="ph-tests" class="ph-panel" hidden>
         <b>Traffic allocation · Assigned share, not conversion</b>
         <div class="ph-split">Pricing · Round 2<div><b>A · 50%</b><b>B · 50%</b></div></div>
-        <div class="ph-split">Calendar · Four layouts<div><b>Original 25%</b><b>Day 25%</b><b>List 25%</b><b>Multi-day 25%</b></div></div>
-        <div>I checked the split first, then compared confirmed bookings by exposure. If a version received fewer views than expected, I checked the tracking before judging the design.</div>
+        <div class="ph-split">Calendar · 4 layouts<div><b>Original 25%</b><b>Day 25%</b><b>List 25%</b><b>Multi-day 25%</b></div></div>
+        <div>I checked the split first, then compared confirmed bookings by exposure. When a version got fewer views than expected, I checked the tracking before I judged the design.</div>
       </div>
       <div id="ph-outcomes" class="ph-panel" hidden>
         <b>Meetings to revenue · Different ways to count</b>
         <ol class="ph-path">
-          <li><b>Appointments</b>Distinct booking IDs by booking month<strong>53</strong></li>
+          <li><b>Bookings</b>Distinct booking IDs by booking month<strong>53</strong></li>
           <li><b>Attendance</b>Show-ups among leads with a decision<strong>28 of 44</strong></li>
           <li><b>Unresolved</b>Leads still missing an outcome<strong>7</strong></li>
           <li><b>Won leads</b>Contacts with a recorded deal<strong>5</strong></li>
         </ol>
-        <div>One lead can book twice. I kept appointments separate from leads, and checked missing CRM statuses before treating unresolved meetings as upcoming. Attendance works out at 64%, and that figure counts cancellations as no-shows.</div>
+        <div>One lead can book twice, so I counted bookings separately from leads. I checked missing CRM statuses before I treated unresolved meetings as upcoming. Attendance is 64%, and that figure counts cancellations as no-shows.</div>
       </div>
     </section>
-    <p>I added the seven-day funnel and a monthly appointment chart to the reporting view. The funnel counts people whose events I could link in order. The chart counts distinct appointments, including those without a complete browser trail. A gap between them is a reason to investigate, not proof that the form failed.</p>
-    <h2 id="booking">A/B testing: would fewer fields help?</h2>
-    <p>I built two rounds of three-way tests in PostHog. First I varied how much a visitor saw and how much they had to type. Then I tested whether requiring a phone number was worth the risk of losing bookings.</p>
-    <section class="design-evidence" aria-label="Experiment measurement plan">
-      <div><small>Product analytics / Test design</small>
-        <h3>The tradeoff between bookings and attendance</h3>
-        <p>A form can generate more submissions and still lead to fewer conversations. For the second round, I treated attendance as the main outcome and checked how much the phone requirement affected bookings.</p>
-        <p>The test plan allowed a booking rate drop of at most 20% relative to email alone. That threshold was a decision rule, not an observed result.</p>
+    <p>I added the 7-day funnel and a monthly booking chart to the reporting view. The funnel counts people whose events I could link in order. The chart counts distinct bookings, including those without a complete browser trail. A gap between the two is a reason to investigate, not proof that the form failed.</p>
+    <h2 id="booking">A/B tests: would fewer fields help?</h2>
+    <p>I built 2 rounds of 3-way tests in PostHog. Round 1 varied how much a visitor saw and how much they had to type. Round 2 tested whether a required phone number was worth the risk of losing bookings.</p>
+    <section class="design-evidence" aria-label="Test measurement plan">
+      <div><small>Test design</small>
+        <h3>More submissions can mean fewer conversations</h3>
+        <p>In round 2, I treated attendance as the main outcome and checked how much the phone requirement affected bookings.</p>
+        <p>The test plan allowed the booking rate to drop by at most 20% relative to email alone. That threshold was a decision rule, not an observed result.</p>
       </div>
-      <div><table class="points"><caption>Booking experiments · Decision criteria</caption>
+      <div><table class="points"><caption>Booking tests · Decision criteria</caption>
         <thead><tr><th>Test</th><th>What changed</th><th>What to check</th></tr></thead>
         <tbody><tr><th>Form 01</th><td>Visible and required fields</td><td>Starts and confirmed bookings</td></tr>
         <tr><th>Form 02</th><td>Required phone number</td><td>Attendance and booking rate</td></tr>
@@ -184,17 +191,17 @@
       </table></div>
     </section>
     <details class="field-notes" open>
-    <summary>Experiment notes: two form tests and four calendars</summary>
-    <h3>Round one: fewer fields or fewer requirements?</h3>
-    <p>I compared a required full form, work email alone and a full form with only email required. The third version let us distinguish the effort of typing from the impression of seeing a long form. I tracked confirmed meetings as well as form starts.</p>
-    <h3>Round two: would a phone number help attendance?</h3>
-    <p>Email alone became the control. I added a required email-and-phone version and kept the full form for comparison. The main question was whether booked visitors showed up. I also watched booking rate, because better attendance among a much smaller group could still mean fewer conversations.</p>
-    <h3>Earlier calendar experiments</h3>
-    <p>I implemented a single-day panel, a soonest-first list and a multi-day calendar alongside the original picker. The four-way test assigned visitors evenly and kept their layout consistent across visits. I pinned day labels while scrolling and grouped times in the visitor’s timezone so a late slot wouldn’t appear under the wrong date.</p>
+    <summary>Test notes: 2 form tests and 4 calendar layouts</summary>
+    <h3>Round 1: fewer fields or fewer requirements?</h3>
+    <p>I compared a full form with every field required, work email alone and a full form with only email required. The third version separated the effort of typing from the impression of a long form. I tracked confirmed bookings as well as form starts.</p>
+    <h3>Round 2: would a phone number help attendance?</h3>
+    <p>Email alone became the control. I added a version that required email and phone, and kept the full form for comparison. The main question was whether visitors who booked showed up. I also watched the booking rate, because better attendance in a much smaller group could still mean fewer conversations.</p>
+    <h3>Earlier calendar tests</h3>
+    <p>I built a single-day panel, a soonest-first list and a multi-day calendar alongside the original time picker. The 4-way test assigned visitors evenly and kept each visitor’s layout the same across visits. I pinned the day labels during scrolling and grouped times in the visitor’s timezone, so a late time wouldn’t appear under the wrong date.</p>
     </details>
-    <h2 id="tracking">Excluding staff activity from analytics</h2>
-    <p>When teammates opened the booking form to check a release, their clicks could look like customer interest. I connected the website to SalesMind’s internal <b>Tracking Control</b> browser extension so staff could see the same randomized designs as customers without adding test activity to the reports.</p>
-    <section class="tracking-demo" aria-label="Tracking Control demonstration">
+    <h2 id="tracking">I kept staff activity out of analytics</h2>
+    <p>I connected the website to SalesMind AI’s internal <b>Tracking Control</b> browser extension. Staff see the same randomized designs as visitors, and their test activity stays out of the reports. Without it, a teammate who opened the booking form to check a release could look like an interested visitor.</p>
+    <section class="tracking-demo" aria-label="Tracking Control simulation">
       <div class="popup-preview">
         <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="popup-body">
@@ -207,120 +214,120 @@
       <div class="tracking-copy">
         <small>Extension preview · Sample activity</small>
         <h3>Compare staff and visitor activity</h3>
-        <p>Simulate one form open in each browser. Both see the same design. Only the visitor adds an analytics event.</p>
+        <p>Open the form once as staff and once as a visitor. Both see the same design. Only the visitor adds an analytics event.</p>
         <div class="test-actions"><button id="visit-staff">Open as staff</button><button id="visit-public">Open as visitor</button></div>
         <div class="counters"><div>Form opens<b id="opens">0</b></div><div>Recorded<b id="recorded">0</b></div><div>Excluded<b id="excluded">0</b></div></div>
         <p id="test-status" role="status">Try a staff visit first.</p>
-        <button id="reset-test">Reset demo ↺</button>
+        <button id="reset-test">Reset the simulation ↺</button>
       </div>
     </section>
     <details class="field-notes">
     <summary>How the team checks staff exclusion</summary>
     <ol class="usage">
-      <li><b>Enable the extension.</b> In the browser profile used for testing, open Tracking Control and look for the green “Staff signal active” indicator. A missing account email doesn’t mean tracking is on.</li>
-      <li><b>Visit an approved site.</b> Open the SalesMind website and check Recent detections for the domain. Signing in to the SalesMind app can add work identity, but a staff session isn’t required for the initial exclusion.</li>
-      <li><b>Test the real flow.</b> Check form validation, time selection and the confirmation state. Clearing recent detections only clears the list. It doesn’t turn off staff exclusion.</li>
+      <li><b>Turn on the extension.</b> In the browser profile used for testing, open Tracking Control and look for the green “Staff signal active” indicator. A missing account email doesn’t mean tracking is on.</li>
+      <li><b>Visit an approved site.</b> Open the SalesMind AI website and check “Recent detections” for the domain. Signing in to the SalesMind app can add a work identity, but the initial exclusion doesn’t need a staff session.</li>
+      <li><b>Test the real flow.</b> Check form validation, time selection and the confirmation state. Clearing “Recent detections” only clears the list. It doesn’t turn off staff exclusion.</li>
     </ol>
-    <p>On the website, I handled the staff signal in Chrome and Firefox and suppressed GA4, PostHog and Clarity tracking, including experiment exposure events. I verified that the variants still rendered and that staff test sessions emitted no analytics events. This affects reporting only: a real booking still reaches the calendar.</p>
+    <p>On the website, I handled the staff signal in Chrome and Firefox and suppressed GA4, PostHog and Clarity tracking, including test exposure events. I verified that the versions still rendered and that staff test sessions sent no analytics events. This affects reporting only. A real booking still reaches the calendar.</p>
     </details>
     <h2 id="pricing">Which pricing page led to a booking?</h2>
-    <p>I also used PostHog to compare three pricing designs. In a second round, I split traffic <b>50% / 50%</b> between two versions. I logged which one a visitor actually saw and attached that information to subsequent booking events.</p>
-    <p>I excluded staff traffic and fixed the order of identification and confirmation events so a single booking journey stayed connected. That meant the team could compare the share of visitors who completed a booking for each design.</p>
-    <p>One detail mattered more than I expected. An embedded calendar could appear simply because a page loaded. A visitor had to click to open the booking dialog. I recorded the trigger separately so the two actions wouldn’t count as the same sign of interest.</p>
+    <p>I also used PostHog to compare 3 pricing designs. In a second round, I split traffic <b>50% / 50%</b> between 2 versions. I logged the version each visitor saw and attached it to the booking events that followed.</p>
+    <p>I excluded staff traffic and fixed the order of the identification and confirmation events, so each booking journey stayed connected. The team could then compare the share of visitors who completed a booking for each design.</p>
+    <p>I recorded the trigger separately, so a page load and a click wouldn’t count as the same sign of interest. An embedded calendar could appear because a page loaded. The booking dialog needed a click.</p>
     <section class="sm-intro" id="evidence">
       <h2>What I could verify</h2>
       <div>
-        <p>I could trace a pricing variant to a confirmed booking and verify that staff checks stayed out of the counts. That gave the team a way to compare designs. I don’t have a verified winner or a conversion lift to report.</p>
-        <p>Before recommending a phone requirement, I’d compare attended meetings per visitor assigned to each version, using the same follow-up window. I’d also look at bookings per visitor and attendance per booking to see where the difference came from.</p>
+        <p>I could trace a pricing version to a confirmed booking and verify that staff checks stayed out of the counts. I don’t have a verified winner or a conversion lift to report.</p>
+        <p>Before I recommend a phone requirement, I’d compare attended meetings per visitor assigned to each version, with the same follow-up window. I’d also look at bookings per visitor and attendance per booking to see where the difference comes from.</p>
       </div>
     </section>
     <section class="sm-intro" id="lessons">
       <h2>The screen I’d design next</h2>
       <div>
-        <p>A visitor taps Confirm and loses their connection. The calendar might already have accepted the appointment. Offering a retry straight away could leave them with two meetings.</p>
-        <p>I’d check for an existing appointment first. If the booking went through, I’d show the time and timezone again. Otherwise, I’d keep the visitor’s selections and offer a retry. I’d test that on a slow mobile connection and track repeat submissions alongside confirmed bookings.</p>
+        <p>Next, I’d design the screen for a visitor who taps Confirm and loses the connection. The calendar might already have accepted the booking. An immediate retry could leave the visitor with 2 bookings.</p>
+        <p>I’d check for an existing booking first. If the booking went through, I’d show the time and timezone again. If not, I’d keep the visitor’s choices and offer a retry. I’d test this on a slow mobile connection and track repeat submissions alongside confirmed bookings.</p>
       </div>
     </section>
     <section class="sm-intro" id="story">
-      <h2>Showing what the agent actually does</h2>
+      <h2>The homepage shows what the agent does</h2>
       <div>
-        <p>“AI sales agent” leaves a lot open to interpretation. Does it draft a reply for someone to approve, or can it carry on the conversation and arrange a meeting?</p>
-        <p>I worked on the animated inbox beside the headline. Here, a prospect asks for a 30-minute call. On a phone, I put the booking button above the conversation so visitors can act without waiting for the whole exchange.</p>
-        <p>My role grew from designing individual sections in Figma to building shared components and checking how the released pages performed in PostHog.</p>
+        <p>“AI sales agent” can mean many things. The agent might draft a reply for someone to approve, or it might carry on the conversation and arrange a meeting.</p>
+        <p>I worked on the animated inbox beside the headline. In it, a prospect asks for a 30-minute call. On a phone, I put the booking button above the conversation, so visitors can act without waiting for the whole exchange.</p>
+        <p>My role grew from designing sections in Figma to building shared components and checking how the released pages performed in PostHog.</p>
       </div>
     </section>
     <section id="templates" class="sm-templates" aria-label="Website templates">
-      <div class="template-heading"><h2>Inside the website</h2><small>SalesMind.ai / 17 Dec 2026</small></div>
+      <div class="template-heading"><h2>The 7 website templates</h2><small>SalesMind.ai / 17 Dec 2026</small></div>
       <div class="template-index" role="group" aria-label="Choose a page template"></div>
       <div class="template-pages" aria-live="polite">
         <figure class="capture" data-page="Product">
-          <a href="screens/site-agent.webp"><img src="screens/site-agent.webp" alt="AI Sales Agent page on desktop with four product capabilities" loading="lazy"></a>
-          <a href="screens/site-agent-mobile.webp"><img src="screens/site-agent-mobile.webp" alt="Mobile product page with stacked calls to action" loading="lazy"></a>
-          <figcaption><strong>Two ways into the product</strong><p>Some buyers want a conversation. Others want to see how the agent works first. On mobile the two actions stack, with the quieter “See it work” option just below the booking button.</p><a class="text-link" href="https://sales-mind.ai/en/platform/ai-sales-agent">View product page ↗</a></figcaption>
+          <a href="screens/site-agent.webp"><img src="screens/site-agent.webp" alt="The AI Sales Agent page on desktop shows 4 product capabilities." loading="lazy"></a>
+          <a href="screens/site-agent-mobile.webp"><img src="screens/site-agent-mobile.webp" alt="The mobile product page shows stacked calls to action." loading="lazy"></a>
+          <figcaption><strong>2 ways into the product</strong><p>Some visitors want a conversation. Others want to see how the agent works first. On mobile, the 2 actions stack, with the quieter “See it work” option just below the booking button.</p><a class="text-link" href="https://sales-mind.ai/en/platform/ai-sales-agent">View the product page ↗</a></figcaption>
         </figure>
         <figure class="capture" data-page="Services">
-          <a href="screens/site-services.webp"><img src="screens/site-services.webp" alt="Sales outsourcing overview and three service models" loading="lazy"></a>
-          <a href="screens/site-services-mobile.webp"><img src="screens/site-services-mobile.webp" alt="Mobile service overview with options above the illustration" loading="lazy"></a>
-          <figcaption><strong>Who runs the outreach?</strong><p>That question separates the three services. The short labels let buyers see their options before scrolling. The illustration moves below those choices when the screen narrows.</p><a class="text-link" href="https://sales-mind.ai/en/services">View services ↗</a></figcaption>
+          <a href="screens/site-services.webp"><img src="screens/site-services.webp" alt="The services page shows a sales outsourcing overview and 3 service models." loading="lazy"></a>
+          <a href="screens/site-services-mobile.webp"><img src="screens/site-services-mobile.webp" alt="The mobile services page shows the options above the illustration." loading="lazy"></a>
+          <figcaption><strong>Who runs the outreach?</strong><p>That question separates the 3 services. Short labels let visitors see their options before they scroll. On a narrow screen, the illustration moves below the options.</p><a class="text-link" href="https://sales-mind.ai/en/services">View the services page ↗</a></figcaption>
         </figure>
         <figure class="capture" data-page="Directory">
-          <a href="screens/site-directory.webp"><img src="screens/site-directory.webp" alt="Integrations directory with the supported services listed beside the headline" loading="lazy"></a>
-          <a href="screens/site-directory-mobile.webp"><img src="screens/site-directory-mobile.webp" alt="Mobile directory naming supported CRMs in the introduction" loading="lazy"></a>
-          <figcaption><strong>Finding a familiar tool</strong><p>A buyer looking for HubSpot can scan the services beside the headline. The directory gives them a way to check compatibility before they commit to a call.</p><a class="text-link" href="https://sales-mind.ai/en/platform/integrations">View directory ↗</a></figcaption>
+          <a href="screens/site-directory.webp"><img src="screens/site-directory.webp" alt="The integrations directory lists the supported services beside the headline." loading="lazy"></a>
+          <a href="screens/site-directory-mobile.webp"><img src="screens/site-directory-mobile.webp" alt="The mobile directory names the supported CRMs in the introduction." loading="lazy"></a>
+          <figcaption><strong>Finding a familiar tool</strong><p>A visitor looking for HubSpot can scan the services beside the headline. The directory lets them check compatibility before they commit to a call.</p><a class="text-link" href="https://sales-mind.ai/en/platform/integrations">View the directory ↗</a></figcaption>
         </figure>
         <figure class="capture" data-page="HubSpot">
-          <a href="screens/site-hubspot.webp"><img src="screens/site-hubspot.webp" alt="HubSpot integration showing CRM sync, availability and links to both products" loading="lazy"></a>
-          <a href="screens/site-hubspot-mobile.webp"><img src="screens/site-hubspot-mobile.webp" alt="Mobile HubSpot integration with availability above the buttons" loading="lazy"></a>
-          <figcaption><strong>Landing directly from search</strong><p>Someone arriving from Google might never see the directory. I rewrote the search titles to name the integration and its purpose. Here, “HubSpot LinkedIn Integration” and “CRM Sync” also appear in the page heading.</p><a class="text-link" href="https://sales-mind.ai/en/platform/integrations/hubspot">View HubSpot page ↗</a></figcaption>
+          <a href="screens/site-hubspot.webp"><img src="screens/site-hubspot.webp" alt="The HubSpot integration page shows CRM sync, availability and links to both products." loading="lazy"></a>
+          <a href="screens/site-hubspot-mobile.webp"><img src="screens/site-hubspot-mobile.webp" alt="The mobile HubSpot integration page shows availability above the buttons." loading="lazy"></a>
+          <figcaption><strong>Landing directly from search</strong><p>I rewrote the search titles to name the integration and its purpose, because someone arriving from Google might never see the directory. Here, “HubSpot LinkedIn Integration” and “CRM Sync” also appear in the page heading.</p><a class="text-link" href="https://sales-mind.ai/en/platform/integrations/hubspot">View the HubSpot page ↗</a></figcaption>
         </figure>
         <figure class="capture" data-page="Pricing">
-          <a href="screens/site-pricing.webp"><img src="screens/site-pricing.webp" alt="Pricing comparison for Done With You, Done For You and White Label" loading="lazy"></a>
-          <a href="screens/site-pricing-mobile.webp"><img src="screens/site-pricing-mobile.webp" alt="Mobile pricing with Done For You shown first" loading="lazy"></a>
-          <figcaption><strong>Which plan comes first?</strong><p>On desktop, Done For You sits in the middle of three plans. On mobile, it appears first. That change in reading order is one reason I check each pricing variant on a phone.</p><a class="text-link" href="https://sales-mind.ai/en/pricing">View pricing ↗</a></figcaption>
+          <a href="screens/site-pricing.webp"><img src="screens/site-pricing.webp" alt="The pricing page compares Done With You, Done For You and White Label." loading="lazy"></a>
+          <a href="screens/site-pricing-mobile.webp"><img src="screens/site-pricing-mobile.webp" alt="The mobile pricing page shows Done For You first." loading="lazy"></a>
+          <figcaption><strong>Which plan comes first?</strong><p>On desktop, Done For You sits in the middle of 3 plans. On mobile, it appears first. That change in reading order is one reason I check each pricing version on a phone.</p><a class="text-link" href="https://sales-mind.ai/en/pricing">View the pricing page ↗</a></figcaption>
         </figure>
         <figure class="capture" data-page="Article">
-          <a href="screens/site-article.webp"><img src="screens/site-article.webp" alt="Article opening with category, date, summary and reading time" loading="lazy"></a>
-          <a href="screens/site-article-mobile.webp"><img src="screens/site-article-mobile.webp" alt="Long headline, summary and author in one mobile column" loading="lazy"></a>
-          <figcaption><strong>Giving a long headline room</strong><p>I reused the section heading for the category, date, title and summary. On desktop I placed sharing controls and a contents rail beside the article. On mobile the text gets the full column.</p><a class="text-link" href="https://sales-mind.ai/en/blog/post/ai-sales-funnel">Read the article ↗</a></figcaption>
+          <a href="screens/site-article.webp"><img src="screens/site-article.webp" alt="The article opening shows the category, date, summary and reading time." loading="lazy"></a>
+          <a href="screens/site-article-mobile.webp"><img src="screens/site-article-mobile.webp" alt="The mobile article shows a long headline, summary and author in 1 column." loading="lazy"></a>
+          <figcaption><strong>Room for a long headline</strong><p>I reused the section heading for the category, date, title and summary. On desktop, I placed sharing controls and a contents rail beside the article. On mobile, the text gets the full column.</p><a class="text-link" href="https://sales-mind.ai/en/blog/post/ai-sales-funnel">Read the article ↗</a></figcaption>
         </figure>
         <figure class="capture" data-page="FAQ">
-          <a href="screens/site-faq.webp"><img src="screens/site-faq.webp" alt="FAQ page with search, topic filters and expandable questions" loading="lazy"></a>
-          <a href="screens/site-faq-mobile.webp"><img src="screens/site-faq-mobile.webp" alt="Mobile FAQ with wrapped category filters above questions" loading="lazy"></a>
-          <figcaption><strong>Answering a specific buying question</strong><p>Search helps a buyer who already knows what to ask. Topic filters help someone browsing. My work on the meeting guarantee focused on making the answer precise enough to stand on its own in search results.</p><a class="text-link" href="https://sales-mind.ai/en/faq">View FAQ ↗</a></figcaption>
+          <a href="screens/site-faq.webp"><img src="screens/site-faq.webp" alt="The FAQ page shows search, topic filters and expandable questions." loading="lazy"></a>
+          <a href="screens/site-faq-mobile.webp"><img src="screens/site-faq-mobile.webp" alt="The mobile FAQ shows wrapped topic filters above the questions." loading="lazy"></a>
+          <figcaption><strong>Answering a specific buying question</strong><p>Search helps a visitor who already knows what to ask. Topic filters help someone who is browsing. For the meeting guarantee, I worked to make the answer precise enough to stand on its own in search results.</p><a class="text-link" href="https://sales-mind.ai/en/faq">View the FAQ ↗</a></figcaption>
         </figure>
       </div>
     </section>
     <dialog id="screen-viewer" aria-label="Screenshot viewer">
-      <div><a target="_blank" rel="noopener">Original ↗</a><button data-zoom>Zoom in</button><button data-close autofocus>Close ×</button></div>
+      <div><a target="_blank" rel="noopener">Open original ↗</a><button data-zoom>Zoom in</button><button data-close autofocus>Close ×</button></div>
       <div class="screen-viewport" tabindex="0"><img alt=""></div>
     </dialog>
     <section id="design-system" class="system-study">
-      <small>Design system / Figma to production</small>
-      <h2>Where a translated button broke the layout</h2>
-      <p>“Book a call” fits on one line in English. The French label for a strategy call needed two lines on a phone. Shortening the translation would have fixed one page. I changed the shared button so the next language could fit, too.</p>
-      <p>I brought the website and <a class="text-link" href="onboarding.html">onboarding libraries</a> into one Storybook portal. I grouped examples by component and then by product. That let me check a button against both interfaces without forcing the app to use the marketing site’s colors.</p>
+      <small>Design system</small>
+      <h2>I changed the shared button to fit translations</h2>
+      <p>“Book a call” fits on 1 line in English. The French label for a strategy call needed 2 lines on a phone. A shorter translation would have fixed only 1 page, so I changed the shared button to fit the next language too.</p>
+      <p>I brought the website and <a class="text-link" href="onboarding.html">onboarding libraries</a> into 1 Storybook portal. I grouped examples by component, then by product. I could then check a button against both interfaces without forcing the app to use the marketing site’s colors.</p>
       <figure class="capture">
-        <a href="screens/sm-storybook.webp"><img src="screens/sm-storybook.webp" width="1740" height="1110" loading="lazy" alt="SalesMind Storybook showing six button variants, the component sidebar and editable controls"></a>
+        <a href="screens/sm-storybook.webp"><img src="screens/sm-storybook.webp" width="1740" height="1110" loading="lazy" alt="The SalesMind Storybook shows 6 button variants, the component sidebar and editable controls."></a>
         <figcaption>SalesMind Storybook · Button variants <a class="text-link" href="https://storybook.sales-mind.cn/main/?path=/story/components-button--all-variants">Open Storybook ↗</a></figcaption>
       </figure>
       <div class="component-examples">
         <article>
-          <img src="screens/sm-labels.webp" loading="lazy" alt="The French strategy call label wraps across two lines above two Spanish actions">
-          <h3>Translated labels on mobile</h3>
-          <p>I split the fix into two rules. Below 640px, text labels can wrap. On touch devices, small and medium buttons get a minimum 44px tap target, including icon buttons. The desktop sizes stay at 32px and 40px.</p>
-          <a class="text-link" href="https://storybook.sales-mind.cn/main/?path=/story/components-button--mobile-long-label">Inspect the mobile example ↗</a>
+          <img src="screens/sm-labels.webp" loading="lazy" alt="The French strategy call label wraps across 2 lines above 2 Spanish actions.">
+          <h3>Translated labels can wrap on mobile</h3>
+          <p>I split the fix into 2 rules. Below 640px, text labels can wrap. On touch devices, small and medium buttons, including icon buttons, get a tap target of at least 44px. The desktop sizes stay at 32px and 40px.</p>
+          <a class="text-link" href="https://storybook.sales-mind.cn/main/?path=/story/components-button--mobile-long-label">Open the mobile example ↗</a>
         </article>
         <article>
-          <img src="screens/sm-error.webp" loading="lazy" alt="SalesMind email input displaying the error Enter a valid email address">
+          <img src="screens/sm-error.webp" loading="lazy" alt="The SalesMind email input shows the error “Enter a valid email address”.">
           <h3>Errors that screen readers announce</h3>
-          <p>I linked help and error text to each input and text area with <code>aria-describedby</code>, preserving any instructions the page had already supplied. An invalid entry sets <code>aria-invalid</code>. A new error uses <code>role="alert"</code> so a screen reader can announce the correction while focus stays in the field.</p>
-          <a class="text-link" href="https://storybook.sales-mind.cn/main/?path=/story/components-input--error">Inspect the error state ↗</a>
+          <p>I linked help and error text to each input and text area with <code>aria-describedby</code>, and kept any instructions the page had already supplied. An invalid entry sets <code>aria-invalid</code>. A new error uses <code>role="alert"</code>, so a screen reader can announce the correction while focus stays in the field.</p>
+          <a class="text-link" href="https://storybook.sales-mind.cn/main/?path=/story/components-input--error">Open the error state ↗</a>
         </article>
       </div>
-      <h3>How I translated the Figma layouts into code</h3>
-      <p>I started with the edges of the page. On a wide monitor, the footer used to jump to a different width at 1440px. I gave it the same horizontal spacing as the page content, then moved the repeated spacing decisions into named values, or design tokens.</p>
+      <h3>How I turned Figma layouts into code</h3>
+      <p>I started with the edges of the page. On a wide monitor, the footer used to jump to a different width at 1440px. I gave it the same horizontal spacing as the page content. Then I moved the repeated spacing decisions into named values, called design tokens.</p>
       <div class="evidence-sheet">
-        <div><small>Layout specifications</small><h4>Spacing by section</h4><p>Designers choose a section type. The shared component handles the space around it as the viewport changes.</p></div>
+        <div><small>Layout specifications</small><h4>Spacing by section</h4><p>Designers choose a section type. The shared component sets the space around it as the screen width changes.</p></div>
         <table aria-label="Section spacing at small and large screen widths in pixels">
           <thead><tr><th>Spacing rule</th><th>Small</th><th>Large</th></tr></thead>
           <tbody>
@@ -331,49 +338,49 @@
           </tbody>
         </table>
       </div>
-      <p>I also separated the size of a number from the heading hierarchy. A large statistic can be the most noticeable thing in a section without becoming a heading in a screen reader’s outline. I gave metrics their own type styles and kept heading levels tied to the document structure.</p>
+      <p>I also separated number size from heading level. A large statistic can be the most visible thing in a section without becoming a heading in a screen reader’s outline. I gave metrics their own type styles and kept heading levels tied to the document structure.</p>
       <h3>What I checked before release</h3>
-      <p>I added Storybook examples for changed components, checked interactions and accessibility, then reviewed the components together on staging. The typography and layout release passed <b>801 Storybook checks across 148 suites</b>. Browser coverage included 18 rendering and typography tests and 48 responsive card and accessibility cases.</p>
-      <p>One issue only became obvious on a full page. Almost opaque panels were still blurring everything behind them as the visitor scrolled. I switched those surfaces to solid fills on touch devices. In the same mobile homepage view, the number of elements applying blur fell from <b>68 to 3</b>. I compared screenshots to check that the panels still looked the same.</p>
+      <p>I added Storybook examples for the changed components, checked interactions and accessibility, then reviewed the components together on staging. The typography and layout release passed <b>801 Storybook checks across 148 suites</b>. Browser coverage included 18 rendering and typography tests and 48 responsive card and accessibility cases.</p>
+      <p>One issue showed only on a full page. Panels that were almost opaque still blurred everything behind them as the visitor scrolled. I switched those panels to solid fills on touch devices. In the same mobile homepage view, the number of elements applying blur fell from <b>68 to 3</b>. I compared screenshots to check that the panels still looked the same.</p>
     </section>
     <details class="field-notes">
       <summary>Release notes: accessibility, layout and loading</summary>
-      <p>I checked the navigation with a screen reader in mind. The dialog had been named “Close menu”, which described the button inside it. I gave the dialog its own localizable name, “Navigation menu”, and kept the close action on the button.</p>
-    <h3>Prioritizing the first screen</h3>
-    <p>I deferred the booking interface and analytics library so the browser could prioritize visible content. The booking code could load on demand or when the browser was idle. The tradeoff was that visits ending before analytics loaded could go unrecorded.</p>
-    <h3>Design system QA at website scale</h3>
-    <p>A desktop audit of 737 English pages found 405 below a perfect accessibility score. Fixing pages individually would have repeated the same work. I traced failures back to shared components, including a decorative reading indicator exposed to assistive technology and invalid markup around the pricing stars.</p>
-    <p>The pricing issue affected two of the three layouts. The browser and React disagreed about the page structure, so the interface had to render again. Fixing the shared markup removed that difference between variants. I added regression checks so future changes would flag the same issue before release.</p>
+      <p>I checked the navigation with a screen reader in mind. The dialog was named “Close menu”, which described the button inside it. I gave the dialog its own localizable name, “Navigation menu”, and kept the close action on the button.</p>
+    <h3>Visible content loads first</h3>
+    <p>I deferred the booking interface and the analytics library so the browser could load visible content first. The booking code could load on demand or when the browser was idle. The tradeoff was that a visit that ended before analytics loaded could go unrecorded.</p>
+    <h3>Accessibility fixes in shared components</h3>
+    <p>A desktop audit of 737 English pages found 405 below a perfect accessibility score. I traced the failures back to shared components, because fixing pages one by one would have repeated the same work. These included a decorative reading indicator exposed to assistive technology and invalid markup around the pricing stars.</p>
+    <p>The pricing issue affected 2 of the 3 layouts. The browser and React disagreed about the page structure, so the interface had to render again. Fixing the shared markup removed that difference between versions. I added regression checks, so a future change would flag the same issue before release.</p>
     </details>
     <h2 id="multica">Sales Label reporting with Multica Autopilot</h2>
-    <p>At Sales Label, the team needed to know whether visitors were engaging with the website and where they stopped on the way to a booking. I used Multica Autopilot to schedule the PostHog dashboard refresh. Once the schedule was in place, I removed the duplicate GitHub workflow so only one job was responsible for the refresh.</p>
+    <p>I used Multica Autopilot to schedule the PostHog dashboard refresh for Sales Label. The team needed to know whether visitors engaged with the website and where they stopped on the way to a booking. Once the schedule was in place, I removed the duplicate GitHub workflow, so only 1 job was responsible for the refresh.</p>
     <div class="process" aria-label="Sales Label reporting workflow">
-      <div><b>01 / Schedule</b><strong>Multica Autopilot</strong>At the scheduled time, Autopilot runs the refresh task. The team can open an updated dashboard without manually running the reporting scripts.</div>
+      <div><b>01 / Schedule</b><strong>Multica Autopilot</strong>At the scheduled time, Autopilot runs the refresh task. The team can open an updated dashboard without running the reporting scripts by hand.</div>
       <div><b>02 / Measure</b><strong>PostHog</strong>I changed the daily report to count a session as engaged if it lasted at least 10 seconds or included a scroll or click. The raw visits stay in PostHog.</div>
       <div><b>03 / Review</b><strong>Slack digest</strong>I grouped booking results, gaps in the funnel, search evidence and site health into a short update. Each proposed website change has a reason, a check, a next step and supporting evidence.</div>
     </div>
-    <p>For example, a three-second visit with no interaction stays in the raw data. A three-second visit with a click counts as engaged. That distinction helps filter brief automated visits, but it can also leave out a real person who reads and leaves quickly.</p>
-    <p>I also added time limits to network requests and failure reporting after the Slack update stopped arriving. A missing report needs investigation before anyone interprets it as a day with no activity.</p>
+    <p>For example, a 3-second visit with no interaction stays in the raw data. A 3-second visit with a click counts as engaged. This rule helps filter out brief automated visits, but it can also leave out a real person who reads and leaves quickly.</p>
+    <p>After the Slack update stopped arriving, I added failure reporting and time limits on network requests. A missing report needs investigation before anyone reads it as a day with no activity.</p>
     <details class="field-notes">
-    <summary>How I checked the reports and used AI in my work</summary>
+    <summary>How I checked the reports and used AI</summary>
     <p>I used OpenCode to trace existing components and draft alternatives, then reviewed the changes in the browser and on staging.</p>
     <h3>How a Sales Label finding became a page proposal</h3>
-    <p>In a separate AI search review, I asked which tools let agencies give each client a branded login for lead generation results. The answer mentioned other tools but left out Sales Label. I proposed a dedicated client dashboard page that answered that question directly. To evaluate it after publication, I’d repeat the same question and check which sources the answer cites.</p>
+    <p>In a separate AI search review, I asked which tools let agencies give each client a branded login for lead generation results. The answer mentioned other tools but left out Sales Label. I proposed a dedicated client dashboard page that answered that question directly. After publication, I’d repeat the same question and check which sources the answer cites.</p>
     <h3>Checking bookings against the CRM</h3>
-    <p>For SalesMind’s own reporting, I connected GoHighLevel and PostHog. The sync reads how people with appointments said they heard about us and links that answer to the reporting record. That gave me a way to investigate missing lead sources alongside the booking and blog experiment dashboards.</p>
+    <p>For SalesMind AI’s own reporting, I connected GoHighLevel and PostHog. The sync reads how people with bookings said they heard about us and links that answer to the reporting record. I could then investigate missing lead sources alongside the booking and blog test dashboards.</p>
     <h3>Where I kept a human decision</h3>
-    <p>Automation can refresh a dashboard, but a fresh timestamp doesn’t guarantee a fair comparison. I checked whether both designs were receiving traffic, whether an exposure preceded a booking and whether the booking reached the CRM. If those records disagreed, I treated it as a tracking question before drawing a design conclusion.</p>
-    <p>That distinction also shaped how I worked with AI. An agent could find every use of the booking component or draft the code for a new state. I still needed to read the message as a customer, test a slow response and decide whether the interface promised more than the system knew.</p>
+    <p>Automation can refresh a dashboard, but a fresh timestamp doesn’t guarantee a fair comparison. I checked whether both designs received traffic, whether an exposure came before a booking and whether the booking reached the CRM. When those records disagreed, I treated it as a tracking question before I drew a design conclusion.</p>
+    <p>I worked with AI the same way. An agent could find every use of the booking component or draft the code for a new state. I still had to read the message as a visitor, test a slow response and decide whether the interface promised more than the system knew.</p>
     </details>
     <section class="system-study" id="discovery">
       <small>Search and discovery</small>
-      <h2>How buyers found the product and checked the offer</h2>
-      <p>Google Search Console showed me where people had seen a SalesMind result. It couldn’t tell me how an AI assistant described our meeting guarantee. I used two different sources of evidence and changed the pages buyers would land on.</p>
+      <h2>How buyers found us and checked the offer</h2>
+      <p>I used 2 sources of evidence and changed the pages buyers land on. Google Search Console showed where people had seen a SalesMind AI result. It couldn’t show how an AI assistant described our meeting guarantee.</p>
       <div class="search-index"><a href="#seo">SEO / Search results ↓</a><a href="#geo">GEO / AI monitoring ↓</a><a href="#aeo">AEO / FAQ design ↓</a></div>
       <h3 id="seo">SEO · Choosing which page should rank</h3>
-      <p>None of the 13 integration detail pages had a documented primary search term. I compared three months of Google Search Console queries and landing pages with 477 English keyword records. I wanted to know when a buyer needed the directory and when they were already looking for a specific tool.</p>
+      <p>None of the 13 integration detail pages had a documented primary search term. I compared 3 months of Google Search Console queries and landing pages with 477 English keyword records. I wanted to know when a buyer needed the directory and when they were already looking for a specific tool.</p>
       <div class="evidence-sheet">
-        <div><small>Google Search Console</small><h4>Before the title changes</h4><p>Three months ending 11 December 2026. The first two rows are search queries. The last is a landing page. I reviewed them separately because one page can appear for many queries.</p></div>
+        <div><small>Google Search Console</small><h4>Before the title changes</h4><p>The data covers 3 months ending 11 December 2026. The first 2 rows are search queries. The last row is a landing page. I reviewed them separately because 1 page can appear for many queries.</p></div>
         <table aria-label="Search Console baseline before the SEO changes">
           <thead><tr><th>Query or page</th><th>Impressions</th><th>Avg. position</th></tr></thead>
           <tbody>
@@ -383,20 +390,20 @@
           </tbody>
         </table>
       </div>
-      <p>The FullEnrich page appeared 659 times without a click. Its average position was 16.5, so the title alone couldn’t explain that gap. I assigned broad LinkedIn and CRM terms to the directory and vendor-specific terms to individual pages. I mapped 12 pages and left one unassigned because its name was ambiguous and the data showed no demand.</p>
+      <p>The FullEnrich page appeared 659 times without a click. Its average position was 16.5, so the title alone couldn’t explain that gap. I assigned broad LinkedIn and CRM terms to the directory and vendor-specific terms to individual pages. I mapped 12 pages and left 1 unassigned, because its name was ambiguous and the data showed no demand.</p>
       <div class="title-proof">
         <small>HubSpot / English page title</small>
         <div><b>Before</b><p>SalesMind AI + HubSpot Integration: LinkedIn | SalesMind AI</p></div>
         <div><b>Published</b><p><a href="https://sales-mind.ai/en/platform/integrations/hubspot">HubSpot LinkedIn Integration: CRM Sync | SalesMind AI ↗</a></p></div>
       </div>
-      <p>The page template already added the brand at the end. I removed it from the title stored in the CMS and put the integration first. I verified all <b>144 updates across 12 integrations and 12 locales</b>. Every complete title fit within our 60-character limit, including the brand.</p>
-      <p>A separate audit flagged 98 language errors on French and Spanish pages. The structured data identified every site version as English. I passed the page locale into the shared website schema and removed URLs that redirected to English from the sitemap and alternate-language links.</p>
+      <p>I removed the brand from the title stored in the CMS, because the page template already added it at the end. I put the integration first. I verified all <b>144 updates across 12 integrations and 12 locales</b>. Every complete title fit within our 60-character limit, including the brand.</p>
+      <p>A separate audit flagged 98 language errors on French and Spanish pages. The structured data marked every language version of the site as English. I passed the page locale into the shared website schema. I also removed URLs that redirected to English from the sitemap and the alternate-language links.</p>
       <p><b>Follow-up:</b> I scheduled a review after 21 days to compare clicks, impressions and average position for the same page and query pairs. The figures above are the baseline. A ranking or click-through improvement still needs follow-up data.</p>
 
       <h3 id="geo">GEO · Checking what AI assistants recommend</h3>
-      <p>I built a weekly check around 15 recurring questions. One was “How much does an AI SDR service cost per month?” Another asked how to book more qualified meetings. I sent the same set to Perplexity and OpenAI web search so I could compare their answers over time.</p>
+      <p>I built a weekly check with 15 recurring questions. One was “How much does an AI SDR service cost per month?” Another asked how to book more qualified meetings. I sent the same set to Perplexity and OpenAI web search, so I could compare their answers over time.</p>
       <div class="evidence-sheet">
-        <div><small>Weekly question set</small><h4>15 questions, two engines</h4><p>A complete run produces 30 answers. I tracked SalesMind alongside 14 competitors and kept the source links for each answer.</p></div>
+        <div><small>Weekly question set</small><h4>15 questions, 2 engines</h4><p>A complete run produces 30 answers. I tracked SalesMind AI alongside 14 competitors and kept the source links for each answer.</p></div>
         <dl class="prompt-bars" aria-label="Questions by category">
           <div><dt>Product category</dt><dd style="--count:4">4</dd></div>
           <div><dt>Alternatives</dt><dd style="--count:4">4</dd></div>
@@ -405,20 +412,29 @@
           <div><dt>Brand</dt><dd style="--count:1">1</dd></div>
         </dl>
       </div>
-      <p>I calculated the mention rate by dividing answers that named SalesMind by the number of answers returned. A mention could still be inaccurate. I read the answers, checked which competitors appeared and grouped cited sources by domain when SalesMind was missing. That gave me a list of pages to investigate.</p>
-      <p>I expanded the site’s list of recognized AI crawlers from 11 to 19, including OAI-SearchBot and Claude-SearchBot. I also updated <a class="text-link" href="https://sales-mind.ai/llms.txt">llms.txt ↗</a> to distinguish the plan with a starting price from the custom-quoted service and added references to relevant guides. I’d judge the changes by rerunning the questions and checking the answers and citations.</p>
+      <p>The mention rate is the number of answers that named SalesMind AI divided by the number of answers returned. A mention could still be inaccurate, so I read the answers and checked which competitors appeared. When SalesMind AI was missing, I grouped the cited sources by domain. That gave me a list of pages to investigate.</p>
+      <p>I expanded the site’s list of recognized AI crawlers from 11 to 19, including OAI-SearchBot and Claude-SearchBot. I also updated <a class="text-link" href="https://sales-mind.ai/llms.txt">llms.txt ↗</a> to separate the plan with a starting price from the custom-quoted service, and added references to relevant guides. To judge the changes, I’d rerun the questions and check the answers and citations.</p>
 
       <h3 id="aeo">AEO · Explaining the meeting guarantee</h3>
-      <p>The first week of AI answers pointed to a gap in our Done For You page. Other sources explained exactly which meetings counted. A buyer reading our guarantee still needed to know what happened if a prospect didn’t turn up.</p>
+      <p>The first week of AI answers pointed to a gap in our Done For You page. Other sources explained exactly which meetings counted. A buyer reading our guarantee still could not tell what happened if a prospect didn’t turn up.</p>
       <figure class="capture answer-proof">
-        <a href="screens/sm-qualified-meeting.webp"><img src="screens/sm-qualified-meeting.webp" width="1440" height="392" loading="lazy" alt="Expanded SalesMind FAQ defining attendance, no-show replacement and review of disputed meetings"></a>
+        <a href="screens/sm-qualified-meeting.webp"><img src="screens/sm-qualified-meeting.webp" width="1440" height="392" loading="lazy" alt="The expanded SalesMind AI FAQ answer defines attendance, no-show replacement and the review of disputed meetings."></a>
         <figcaption>Published FAQ · English version <a class="text-link" href="https://sales-mind.ai/en/services/done-for-you">View the service page ↗</a></figcaption>
       </figure>
-      <p>I placed “What counts as a qualified meeting?” immediately after the question about the minimum guarantee. The answer defines who must attend, explains how a no-show is replaced or rescheduled and describes how the customer can dispute a meeting in the weekly review.</p>
-      <p>I published the answer across <b>13 locales</b>. The visible FAQ and its <code>FAQPage</code> structured data read from the same content, so a later edit updates both. I checked translation keys across languages and corrected two damaged Portuguese phrases. The release passed the answer-engine audit, locale checks and 558 unit tests.</p>
-      <p><b>What I’d check next:</b> If an assistant says a scheduled meeting counts even when nobody attends, the answer is wrong, even if it mentions SalesMind. I’d check the attendance rule, no-show policy and dispute process separately, then verify that the citation leads to the published terms.</p>
+      <p>I placed “What counts as a qualified meeting?” directly after the question about the minimum guarantee. The answer defines who must attend. It explains how a no-show is replaced or rescheduled, and how the customer can dispute a meeting in the weekly review.</p>
+      <p>I published the answer in <b>13 locales</b>. The visible FAQ and its <code>FAQPage</code> structured data read from the same content, so a later edit updates both. I checked translation keys across languages and corrected 2 damaged Portuguese phrases. The release passed the answer-engine audit, locale checks and 558 unit tests.</p>
+      <p><b>Next check:</b> If an assistant says a scheduled meeting counts when nobody attends, the answer is wrong, even if it mentions SalesMind AI. I’d check the attendance rule, the no-show policy and the dispute process separately, then verify that the citation leads to the published terms.</p>
     </section>
     <div class="actions"><a class="button" href="https://sales-mind.ai/">Visit SalesMind AI ↗</a><a class="text-link" href="recommendation.html">Read the CEO’s recommendation →</a></div>
+    <section class="ask" id="questions" aria-labelledby="questions-title">
+      <small>For your interview</small>
+      <h2 id="questions-title">Ask me about this project</h2>
+      <ol>
+        <li>Why does a booking count only when the calendar accepts it?</li>
+        <li>Why did you merge 2 booking screens into 1?</li>
+        <li>What would you need before you pick a winning form?</li>
+      </ol>
+    </section>
     <a class="next" id="onboarding" href="onboarding.html"><small>Next project</small>SalesMind onboarding →</a>
   </main>
   <footer><div class="wrap"><a class="email" href="mailto:heinthant2704@gmail.com">heinthant2704@gmail.com ↗</a></div></footer>

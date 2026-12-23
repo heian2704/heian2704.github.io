@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SalesMind onboarding | Hein Thant</title>
-  <meta name="description" content="How I designed a 13-screen Storybook prototype to guide SalesMind customers through their first outreach campaign.">
+  <meta name="description" content="I designed and built a 13-screen Storybook prototype that guides SalesMind customers through their first AI sales campaign.">
   <meta property="og:title" content="SalesMind onboarding | Hein Thant">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://heian2704.github.io/onboarding.html">
-  <meta property="og:description" content="How I designed a 13-screen Storybook prototype to guide SalesMind customers through their first outreach campaign.">
+  <meta property="og:description" content="I designed and built a 13-screen Storybook prototype that guides SalesMind customers through their first AI sales campaign.">
   <meta property="og:image" content="https://heian2704.github.io/screens/share-onboarding.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,47 +24,112 @@
   <header><nav class="wrap">
     <a class="brand" href="./"><img src="mark.svg" alt="">Hein Thant</a>
     <a href="./#work">All work</a>
-    <a class="button" href="mailto:heinthant2704@gmail.com">Get in touch ↗</a>
+    <a class="button" href="mailto:heinthant2704@gmail.com">Email me ↗</a>
   </nav></header>
   <main class="wrap case onboarding">
     <div class="case-front">
       <div class="front-copy">
     <small>02 / 06 · Product design · Storybook prototype</small>
     <h1>SalesMind onboarding<span>.</span></h1>
-    <p>I designed and built a 13-screen Storybook prototype for teams setting up their first AI sales campaign. Customers can review prospects and sample replies before giving the agent permission to act.</p>
+    <p>A team member used to set up each customer’s first AI sales campaign by asking questions on a call. I designed and built a 13-screen prototype so customers can set it up themselves and check the agent’s work before it acts.</p>
     <div class="project-meta">
       <span>My role: UX/UI design and front-end prototyping</span>
-      <a href="#screens">Browse all 13 screens ↓</a>
+      <a href="#try">Try the permissions ↓</a><a href="#screens">See all 13 screens ↓</a>
     </div>
       </div>
       <div class="front-art">
-    <a class="cover" href="screens/setup-light-3.webp" data-screen="3"><img width="1980" height="1377" src="screens/setup-light-3.webp" alt="Tone of voice editor and generated message preview"></a>
+    <a class="cover" href="screens/setup-light-3.webp" data-screen="3"><img width="1980" height="1377" src="screens/setup-light-3.webp" alt="The Tone of voice screen shows the writing instructions beside a generated message."></a>
     <button class="theme" aria-pressed="false">Dark theme</button>
       </div>
     </div>
+    <section class="snapshot" id="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">The short version <span>30-second read</span></h2>
+      <div><h3>Problem</h3><p>A team member set up each first campaign by asking the customer questions on a call. The business wanted customers to do it themselves.</p></div>
+      <div><h3>My role</h3><p>UX/UI design and front-end prototyping. I designed and built all 13 screens in Storybook.</p></div>
+      <div><h3>What I did</h3><p>I split monitoring and replying into separate permissions. Customers check 10 sample profiles and a sample message before launch.</p></div>
+      <div><h3>Result</h3><p>I handed 13 screens to the front-end team. It has not been tested with customers, so I can’t claim fewer calls yet.</p></div>
+    </section>
+    <section class="shift" id="before" aria-labelledby="before-title">
+      <small>Before and after</small>
+      <h2 id="before-title">The setup call became 13 screens</h2>
+      <div class="lanes">
+        <article>
+          <h3><span>Before</span>A team member sets it up</h3>
+          <ol>
+            <li>The customer joins a setup call.</li>
+            <li>A team member asks about the business, the tone of voice and the audience.</li>
+            <li>The team member sets up the campaign for them.</li>
+          </ol>
+          <p>Every new customer needs a person’s time before the first message goes out.</p>
+        </article>
+        <article>
+          <h3><span>Prototype</span>The customer sets it up</h3>
+          <ol>
+            <li>The customer enters their company website.</li>
+            <li>They read a sample message and edit the tone of voice.</li>
+            <li>They accept or reject 10 sample profiles.</li>
+            <li>They choose what the agent can send without them.</li>
+            <li>They launch. A call with the team is optional.</li>
+          </ol>
+          <p>The team’s time goes to customers who ask for help.</p>
+        </article>
+      </div>
+      <p class="honest">Not measured yet. I can’t say how many calls this would replace.</p>
+    </section>
     <section class="decision" id="decision">
       <div>
         <small>Key decision</small>
-        <h2>Who gets to press Send?</h2>
-        <p>A single automation switch would be quick to set up. It would also force someone who trusts the agent to monitor activity to trust it with their first reply. I split those permissions.</p>
-        <a class="text-link" href="#launch">Inspect permissions and recap ↓</a>
+        <h2>Monitoring and replying need separate permissions</h2>
+        <p>I split monitoring and replying into separate permissions. A single automation switch would be quick to set up. But a customer who trusts the agent to monitor activity would then have to trust it with their first reply.</p>
+        <a class="text-link" href="#launch">See the permissions and recap screens ↓</a>
       </div>
       <div class="trace">
-        <small>Prototype / Example configuration</small>
+        <small>Prototype / Sample configuration</small>
         <ol>
           <li><span>Monitor activity</span><b>Automatic</b></li>
-          <li><span>Write a reply</span><b>AI drafts</b></li>
+          <li><span>Write a reply</span><b>Agent drafts</b></li>
           <li><span>Contact the prospect</span><b>Human approval</b></li>
         </ol>
-        <details><summary>What if a customer approves the wrong audience?</summary><p>A polished draft can still go to the wrong person. I’d test whether a customer who spots a poor match in the recap can return to the audience, make a correction and verify it before launch. A self-service launch alone wouldn’t prove that.</p></details>
+        <details><summary>What if a customer approves the wrong audience?</summary><p>A polished draft can still go to the wrong person. I’d test whether a customer who spots a poor match in the recap can go back to the audience, correct it and check the fix before launch. A self-service launch alone wouldn’t prove that.</p></details>
+      </div>
+    </section>
+    <section class="try" id="try" aria-labelledby="try-title">
+      <div class="try-copy">
+        <small>Try it</small>
+        <h2 id="try-title">Who sends the message?</h2>
+        <p>The prototype offers 2 modes for each activity. In Copilot, the agent drafts and the customer approves. In Autopilot, the agent sends on its own. Change a setting to see what happens next.</p>
+        <p class="honest">Rebuilt for this page from the Campaign activities screen. The defaults match the prototype.</p>
+        <a class="text-link" href="#launch">See the real screen ↓</a>
+      </div>
+      <div class="console">
+        <fieldset>
+          <legend>Reply message <span>Who responds when a prospect replies?</span></legend>
+          <button type="button" data-set="reply" data-mode="copilot" aria-pressed="true">Copilot <i>Recommended</i></button>
+          <button type="button" data-set="reply" data-mode="autopilot" aria-pressed="false">Autopilot</button>
+        </fieldset>
+        <fieldset>
+          <legend>Nurturing <span>Who follows up when a prospect stops replying?</span></legend>
+          <button type="button" data-set="nurture" data-mode="copilot" aria-pressed="false">Copilot</button>
+          <button type="button" data-set="nurture" data-mode="autopilot" aria-pressed="true">Autopilot <i>Recommended</i></button>
+        </fieldset>
+        <button type="button" class="fit" role="switch" aria-checked="false" data-set="fit"><span>Exclude Not a Fit <small>Leave out leads with a zero fit score</small></span><b aria-hidden="true"></b></button>
+        <div class="outcome" aria-live="polite">
+          <h3>What happens next</h3>
+          <ul>
+            <li data-case="reply"><span>A prospect replies</span><ol class="path"><li>Agent drafts</li><li data-gate>You approve</li><li>Sends</li></ol><p></p></li>
+            <li data-case="nurture"><span>A prospect stops replying</span><ol class="path"><li>Agent drafts</li><li data-gate>You approve</li><li>Sends</li></ol><p></p></li>
+            <li data-case="fit"><span>A lead has a zero fit score</span><p></p></li>
+          </ul>
+          <strong class="tally"></strong>
+        </div>
       </div>
     </section>
     <section class="essay" id="brief">
-      <h2>Which decisions need a human?</h2>
+      <h2>The customer makes 4 decisions during setup</h2>
       <div>
-        <p>I used the existing product to map four decisions: which business the agent represents, how it writes, whom it contacts and what it can do alone. My starting assumption was that a customer could recognize a bad prospect more easily than they could describe a perfect one from scratch.</p>
-        <p>Showing sample prospects and replies adds steps before launch. I kept those checks because correcting a suggestion is easier than taking back a message. The business goal was to free up specialist time for customers who need help. They can still schedule a call at the end.</p>
-        <p><b>Prototype handoff:</b> I packaged 13 screens for the front-end team. Whether this approach reduces calls or helps customers launch safely is still an open question.</p>
+        <p>I used the existing product to map 4 decisions: which business the agent represents, how it writes, whom it contacts and what it can do alone. I assumed a customer can recognize a bad prospect more easily than describe a perfect one.</p>
+        <p>I kept the sample prospects and replies even though they add steps before launch. Correcting a suggestion is easier than taking back a message. The business goal was to free up specialist time for customers who need help. Customers can still schedule a call at the end.</p>
+        <p><b>Prototype handoff:</b> I packaged 13 screens for the front-end team. I don’t know yet whether this approach reduces calls or helps customers launch safely.</p>
       </div>
     </section>
     <section id="screens" aria-label="Storybook screen gallery">
@@ -74,42 +139,66 @@
         </div>
         <button class="theme" aria-pressed="false">Dark theme</button>
       </div>
-      <p>Open a screen to inspect it at full size. These are captures of the prototype with sample data.</p>
+      <p>Open a screen to see it at full size. The screens are prototype captures with sample data.</p>
       <section class="phase" id="business">
         <small>01 / Business</small>
-        <h2>Start with what the customer already has.</h2>
-        <p>A website gives the agent a starting point. I added a choice for people who manage only part of a site or work under a parent brand. Someone without a website can continue, too.</p>
+        <h2>Setup starts with the company website.</h2>
+        <p>A website gives the agent a starting point. I added a choice for customers who manage only part of a site or work under a parent brand. A customer without a website can still continue.</p>
         <div class="shots" data-start="0" data-count="1"></div>
       </section>
       <section class="phase" id="identity">
         <small>02 / Identity</small>
-        <h2>Read a message before trusting the voice.</h2>
-        <p>A setting like “friendly” means something different to everyone. I put the writing instructions beside a sample exchange. Customers can edit the instructions, regenerate the message and judge the result in context.</p>
+        <h2>A sample message shows the tone of voice.</h2>
+        <p>I put the writing instructions beside a sample exchange. A setting like “friendly” means something different to each person. Customers can edit the instructions, regenerate the message and judge the result in context.</p>
         <div class="shots" data-start="1" data-count="4"></div>
       </section>
       <section class="phase" id="audience">
         <small>03 / Audience</small>
-        <h2>Would you contact this person?</h2>
-        <p>A job title alone can describe hundreds of different people. I paired the persona editor with a review of ten example profiles. Seeing a specific role and work history makes it easier to spot a mismatch before anyone gets a message.</p>
+        <h2>Customers review 10 sample profiles first.</h2>
+        <p>I paired the persona editor with a review of 10 sample profiles. A job title alone can describe hundreds of different people. A specific role and work history make a mismatch easier to spot before anyone gets a message.</p>
         <div class="shots" data-start="5" data-count="3"></div>
       </section>
       <section class="phase" id="launch">
         <small>04 / Launch</small>
-        <h2>Decide what the AI can do on its own.</h2>
-        <p>I separated the campaign goal from the permissions for individual activities. A customer can automate monitoring while keeping replies under review. The recap brings those choices together before launch.</p>
+        <h2>The customer decides what the agent does alone.</h2>
+        <p>I separated the campaign goal from the permissions for individual activities. A customer can automate monitoring while keeping replies under review. The recap shows those choices together before launch.</p>
         <div class="shots" data-start="8" data-count="5"></div>
       </section>
+    </section>
+    <section class="kit" id="build" aria-labelledby="build-title">
+      <small>What I built</small>
+      <h2 id="build-title">One prototype, checked in 2 themes</h2>
+      <ul class="tally-row">
+        <li><b data-count="13">13</b>screens in 4 phases</li>
+        <li><b data-count="41">41</b>Storybook files for components and tokens</li>
+        <li><b data-count="130">130</b>examples checked for accessibility</li>
+        <li><b data-count="6">6</b>campaign goals, each with its own settings</li>
+        <li><b data-count="2">2</b>themes, light and dark</li>
+      </ul>
+      <h3>Skills I used</h3>
+      <ul class="chips">
+        <li>AI permission design</li><li>Interaction design</li><li>Prototyping in code</li><li>React and TypeScript</li><li>Storybook</li><li>Design tokens</li><li>Light and dark themes</li><li>Motion</li><li>Accessibility checks</li><li>Developer handoff</li>
+      </ul>
     </section>
     <section class="essay" id="evaluation">
       <h2>Why I built it in Storybook</h2>
       <div>
-        <p>Changing a persona affects what appears later in the campaign. I wanted the app team to be able to make that change, go back and check it. I built the prototype around shared state, then documented the controls and their light and dark themes.</p>
-        <p>I ran automated accessibility checks across 130 Storybook examples and packaged the screens in the design system for the front-end team.</p>
+        <p>I built the prototype around shared state so the app team could change a persona, go back and check the result. Changing a persona affects what appears later in the campaign. I also documented the controls and their light and dark themes.</p>
+        <p>I ran automated accessibility checks across 130 Storybook examples. I packaged the screens in the design system for the front-end team.</p>
         <h3>How I’d measure it</h3>
-        <p>I’d give a new customer a campaign with one unsuitable prospect and a reply that needs approval. Before launch, I’d ask them to remove the prospect and predict which messages would go out automatically. If they can’t tell, I’d revise the recap before trying to shorten setup.</p>
-        <p>In a pilot, I’d compare the share of new accounts launching without a call within their first week against the current process. I’d check specialist minutes per account, abandoned setups and audience corrections after launch. A drop in calls could also mean people gave up.</p>
-        <a class="text-link" href="salesmind.html">Related work: the SalesMind website ↗</a>
+        <p>I’d give a new customer a campaign with 1 unsuitable prospect and a reply that needs approval. Before launch, I’d ask them to remove the prospect and predict which messages would go out automatically. If they can’t tell, I’d revise the recap before trying to shorten setup.</p>
+        <p>In a pilot, I’d compare the share of new accounts that launch without a call in their first week against the current process. I’d track specialist minutes per account, abandoned setups and audience corrections after launch. A drop in calls could also mean customers gave up.</p>
+        <a class="text-link" href="salesmind.html">See the SalesMind website project ↗</a>
       </div>
+    </section>
+    <section class="ask" id="questions" aria-labelledby="questions-title">
+      <small>For your interview</small>
+      <h2 id="questions-title">Ask me about this project</h2>
+      <ol>
+        <li>Why did you split monitoring and replying into separate permissions?</li>
+        <li>What happens if a customer approves the wrong audience?</li>
+        <li>How would you know customers can launch safely without a call?</li>
+      </ol>
     </section>
     <a class="next" href="snowflake.html"><small>Next project</small>Snowflake Playground →</a>
   </main>

@@ -89,7 +89,7 @@ if(study){
     if(event.relatedTarget&&!menu.contains(event.relatedTarget))menu.open=false;
   });
   const names={
-    'page-start':'Overview',decision:'Key decision',brief:study.classList.contains('sales-study')?'My role':'The problem',story:journey?'Project context':'Homepage',
+    'page-start':'Overview',summary:'Short version',before:'Before and after',try:'Try the permissions',build:'What I built',decision:'Key decision',questions:'Interview questions',brief:study.classList.contains('sales-study')?'My role':'The problem',story:journey?'Project context':'Homepage',
     'design-process':'Design decisions','user-flows':'User flows',lessons:journey?'Reflection':'Next test',
     process:study.classList.contains('toway')?'Next test':'Design details',
     evaluation:journey?'Evaluation':'Handoff & evaluation','full-flow':journey?'Interactive walkthrough':'Booking flow',
@@ -136,9 +136,7 @@ if(study){
 const motion = document.querySelector('#motion');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const art = document.querySelector('.art');
-const aura = document.querySelector('.aura') || document.createElement('div');
-aura.className = 'aura';
-if (!stage) document.body.prepend(aura);
+const glow = [document.body,stage,...document.querySelectorAll('footer,.case-front')].filter(Boolean);
 const ring = document.createElement('div');
 ring.className = 'pointer-ring';
 ring.setAttribute('aria-hidden', 'true');
@@ -146,9 +144,10 @@ document.body.append(ring);
 function resetPointer() {
   art?.style.removeProperty('--dx');
   art?.style.removeProperty('--dy');
-  aura.classList.remove('tracking');
-  aura.style.removeProperty('transform');
   ring.classList.remove('tracking');
+}
+function clearGlow() {
+  for (const surface of glow) surface.style.removeProperty('--mx'),surface.style.removeProperty('--my');
 }
 function setMotion() {
   const paused = reduced.matches || sessionStorage.getItem('pauseMotion') === 'yes';
@@ -159,6 +158,7 @@ function setMotion() {
     motion.hidden = reduced.matches;
   }
   resetPointer();
+  if (paused) clearGlow();
 }
 setMotion();
 reduced.addEventListener('change', setMotion);
@@ -170,8 +170,8 @@ window.addEventListener('pointermove', event => {
   if (event.pointerType !== 'mouse' || document.body.classList.contains('paused')) return;
   const {clientX:x, clientY:y} = event;
   const position = `translate3d(${x}px,${y}px,0)`;
-  aura.style.transform = ring.style.transform = position;
-  aura.classList.add('tracking');
+  ring.style.transform = position;
+  for (const surface of glow) surface.style.setProperty('--mx',x+'px'),surface.style.setProperty('--my',y+'px');
   ring.classList.toggle('tracking',!event.target.closest('.device,.capture,.setup-grid,.tracking-demo'));
   ring.classList.toggle('over', !!event.target.closest('a,button'));
   art?.style.setProperty('--dx', x / innerWidth - .5);
@@ -203,7 +203,7 @@ if ('IntersectionObserver' in window) {
     }
   });
   Promise.resolve(journey).then(()=>{
-    document.querySelectorAll('.card,.facts,.bio,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.card,.facts,.bio,.lanes,.kit,.toolkit,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
   });
 }
 const localClock=document.querySelector('#bangkok');
