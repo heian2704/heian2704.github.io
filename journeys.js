@@ -61,7 +61,7 @@ function quest() {
       <button class="notification" data-activity="1"><i aria-hidden="true">✦</i><span><b>Chapter 2 unlocked</b>Explore your 2023 courses</span>${chevron}</button>
       <button class="notification" data-activity="0"><i aria-hidden="true">✓</i><span><b>Chapter 1 completed</b>Review your 2022 grades</span>${chevron}</button></div>`,'Students can pick a year, jump straight to a recent result or open their profile. Each chapter shows how much of the year is complete.'],
     [`Chapter ${chapter+1} · ${chapter?'Hard':'Normal'}`,'View profile',back(0,'Back to chapters')+tabs('chapter',['2022 · Year 1','2023 · Year 2'])+
-      [term,1-term].map(period=>`<div class="subjects"><div class="term-heading"><b>Term ${period+1} · ${2022+chapter}</b>${chapter && period?'<span>In progress</span>':'<span>Grade</span><span>XP</span>'}</div>${courses(period)}</div>`).join(''),'Both terms share the same columns. Only unfinished courses use progress bars, so a percentage can’t be mistaken for a final grade.'],
+      [term,1-term].map(period=>`<div class="subjects"><div class="term-heading"><b>Term ${period+1} · ${2022+chapter}${chapter && period?'':`<i>${chapter||period?270:265} XP total</i>`}</b>${chapter && period?'<span>In progress</span>':'<span>Grade</span><span>XP</span>'}</div>${courses(period)}</div>`).join('')+'<div class="grade-key"><span><b>W</b>Withdrawn · 0 XP</span><span><b class="fail">F</b>Failed · 0 XP</span></div>','Both terms share the same columns. Only unfinished courses use progress bars. The key shows that a withdrawal and a failure both earn 0 XP but use different badges.'],
     ['Profile','Edit avatar',back(1,'Return to grades')+stage(equipped)+`
       <div class="student-name">Hein Thant<span>Chapter 2 · Sophomore</span></div>
       <div class="level">${row('Level 2','270 / 540 XP')}<progress aria-label="Level progress" max="540" value="270"></progress><span>270 XP to level 3</span></div>
@@ -89,28 +89,31 @@ function tow() {
   const driver = retry?'Nok':'Mai';
   const truck = retry?'TW 508':'TW 117';
   const car = photo('mustang','Red Mustang Shelby GT');
-  const route = `<div class="route"><b>${gate} · Sukhumvit Rd.</b><b>Silom Garage · Bangkok</b></div>`;
-  const job = row('Request #234','฿500');
-  const details = `<div class="report">${art('location')}${car}<b>Mustang Shelby GT</b>${route}${row('License plate','M-12345')}${row('Issue','Engine failure')}${job}</div>`;
-  const truckRow = `<div class="driver"><b>${driver}</b>${truck}<span>8 min</span></div>`;
+  const route = `<div class="route"><div><span>Pickup</span><b>${gate} · Sukhumvit Rd.</b></div><div><span>Drop-off</span><b>Silom Garage · Bangkok</b></div></div>`;
+  const job = `<div class="line job"><span>Request <b>#234</b></span><b><span>Tow fee</span>฿500</b></div>`;
+  const facts = (...rows)=>`<div class="facts">${rows.join('')}</div>`;
+  const stages = at=>`<ol class="stages" aria-label="Request status">${['Requested','Assigned','On the way','Arrived'].map((name,i)=>`<li${i<at?' class="done"':i===at?' aria-current="step"':''}>${name}</li>`).join('')}</ol>`;
+  const back = (i,label)=>`<button class="tow-back" aria-label="${label}" data-go="${i}">${chevron}</button>`;
+  const details = `<div class="report">${art('location')}${car}<b>Mustang Shelby GT</b>${route}${facts(row('License plate','M-12345'),row('Issue','Engine failure'),job)}</div>`;
+  const truckRow = `<div class="driver"><span><b>${driver}</b><i>Truck ${truck}</i></span><em>8 min away</em></div>`;
   return [
     ['Car info','Save vehicle','<strong>Mustang Shelby GT</strong>'+car+'<b>Specifications</b><div class="specs">GT500 <span>760 hp</span><span>Automatic</span></div><b>Car features</b>'+row('Color','Red')+row('License plate','M-12345'),'A photo and plate help the customer check the car before a truck is dispatched.'],
-    ['Request a tow','Request tow',route+`<div class="gate">${choice('pickup','main','Main entrance')}${choice('pickup','east','East gate')}</div><div class="issue">Engine failure. Tow my car to Silom Garage.${job}</div>`,'A named entrance gives the operator a more precise meeting point than the street address alone.'],
-    ['Finding a truck','View dispatch',route+`<div class="sheet"><strong>${retry?'Reassigning':'Searching…'}</strong>${job}Request received. No need to send another.</div>`+
-      (retry?'<b>First operator unavailable.</b>':'<button class="choice" data-retry>Simulate unavailable operator</button>'),'The customer gets a request number immediately, even while the request is waiting for an operator.'],
-    ['Dispatch queue','Offer job',job+`<strong>${retry?'Reassign':'New request'}</strong>`+route+row('Issue','Engine failure')+'<b>Available operator</b>'+truckRow,'A declined job goes back to dispatch with the pickup, fee and request number intact.'],
+    ['Request a tow','Request tow',back(0,'Back to car info')+route+`<div class="meet"><b>Meeting point</b><div class="gate">${choice('pickup','main','Main entrance')}${choice('pickup','east','East gate')}</div></div><div class="issue">Engine failure. Tow my car to Silom Garage.${job}</div>`,'Pickup and drop-off carry labels. A named entrance gives the operator a more precise meeting point than the street address alone.'],
+    ['Finding a truck','View dispatch',route+`<div class="sheet">${stages(0)}<strong>${retry?'Reassigning':'Searching…'}</strong>${job}Request received. No need to send another.</div>`+
+      (retry?'<b>First operator unavailable.</b>':'<button class="choice" data-retry>Simulate unavailable operator</button>'),'The customer gets a request number immediately. The status bar shows the 4 steps of a request, even while it waits for an operator.'],
+    ['Dispatch queue','Offer job',back(8,'Back to service desk')+`<strong>${retry?'Reassign':'New request'}</strong>`+route+facts(job,row('Issue','Engine failure'))+'<b>Available operator</b>'+truckRow,'A declined job goes back to dispatch with the pickup, fee and request number intact.'],
     ['Job report','Accept job',details+(retry?'<b>Reassigned offer</b>':'<button class="choice" data-decline>Decline job</button>'),'The operator checks the vehicle, problem and route before accepting the offer.'],
-    ['Truck tracking','Simulate arrival',`<div class="sheet"><strong>Truck tracking</strong>${job}${truckRow}${route}</div>`,'The customer sees the assigned operator, plate and arrival estimate together with the pickup point.'],
+    ['Truck tracking','Simulate arrival',`<div class="sheet">${stages(2)}<strong>${driver} is on the way</strong>${truckRow}${route}${job}</div>`,'The customer sees the status, the assigned operator, the truck and the arrival estimate together with the pickup point.'],
     ['Trip feedback',rating?'Submit rating':'Skip rating',`<div class="sheet"><b>Completed · ${driver}</b>${job}<strong>How was your service?</strong>
       <div class="trip-stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} star${i>1?'s':''}" data-rate="${i}" aria-pressed="${rating===i}">${i<=rating?'★':'☆'}</button>`).join('')}</div>
       <textarea aria-label="Trip feedback" maxlength="90" placeholder="Optional feedback"></textarea></div>`,'A rating belongs to a specific service. The customer can also skip it and open the record.'],
     ['History','New request',`<div class="history">${['Upcoming','Completed','Canceled'].map(status=>choice('history',status,status)).join('')}</div>`+
-      (history==='Completed'?route+job+row('Operator',`${driver} · ${truck}`)+row('Vehicle','M-12345')+row('Rating',rating?`${rating} / 5`:'Not rated')+'<div class="trip-note"></div>':`No ${history.toLowerCase()} services.`),'The completed trip keeps its request number, route, operator and fee for future questions.'],
+      (history==='Completed'?route+facts(job,row('Operator',`${driver} · ${truck}`),row('Vehicle','M-12345'),row('Rating',rating?`${rating} / 5`:'Not rated'))+'<div class="trip-note"></div>':`<div class="empty-trips">No ${history.toLowerCase()} services.</div>`),'The completed trip keeps its request number, route, operator and fee for future questions.'],
     ['Service desk','Find available truck',details,'Dispatch can check the vehicle and entrance on the existing request instead of calling the customer for the same details.'],
-    ['Assignment','View customer ETA',job+'<strong>Accepted</strong>'+truckRow+route+row('Job',retry?'Reassigned':'First offer')+
+    ['Assignment','View customer ETA',back(3,'Back to dispatch queue')+stages(1)+'<strong>Accepted</strong>'+truckRow+route+facts(job,row('Job',retry?'Reassigned':'First offer'))+
       (retry?'<b>Original request retained.</b>':'<button class="choice" data-decline>Truck unavailable · Reassign</button>'),'The dispatcher can see which truck accepted. If it becomes unavailable, the replacement receives the same request number.'],
-    ['At pickup','Confirm vehicle',`<div class="sheet"><b>${driver} · Request #234</b><strong>${gate}</strong>${car}${row('Mustang','M-12345')}Check the plate before towing.</div>`,'The operator checks the entrance and plate together. A map pin alone cannot identify the right car.'],
-    ['At destination','Complete service',art('location')+`<strong>Silom Garage</strong>`+job+row('Operator',`${driver} · ${truck}`)+row('Vehicle','M-12345'),'Confirming the destination closes this job and opens the customer’s feedback screen.'],
+    ['At pickup','Confirm vehicle',`<div class="sheet">${stages(3)}<b>${driver} · Request #234</b><strong>${gate}</strong>${car}${row('Mustang','M-12345')}Check the plate before towing.</div>`,'The operator checks the entrance and plate together. A map pin alone cannot identify the right car.'],
+    ['At destination','Complete service',art('location')+`<strong>Silom Garage</strong>`+facts(job,row('Operator',`${driver} · ${truck}`),row('Vehicle','M-12345')),'Confirming the destination closes this job and opens the customer’s feedback screen.'],
   ];
 }
 
@@ -126,6 +129,7 @@ function kelapa() {
   const [name,image,price,description] = products[product];
   const fee = delivery==='fast'?20000:10000;
   const total = qty*price+fee;
+  const days = delivery==='fast'?'1 day':'3 days';
   const tile = i=>{
     const [title,src,cost] = products[i];
     return `<div class="shop-tile" data-name="${title.toLowerCase()}">
@@ -134,22 +138,22 @@ function kelapa() {
     </div>`;
   };
   const materials = [['shell','Coconut shell'],['shells','Raw coconuts'],...(product===0?[['bulb','Light bulb']]:[])];
-  const item = `<div class="bag-item">${photo(image,'')}<div>${name}${quantity(5)}</div></div>`;
+  const item = `<div class="bag-item">${photo(image,'')}<div>${name}<span>${money(price)} each</span>${quantity(5)}</div></div>`;
   const summary = `<div class="shop-summary"><b>Summary</b>${row(`Items × ${qty}`,money(qty*price))}${row('Delivery fee',money(fee))}${row('Total',money(total))}</div>`;
   return [
     ['Collection','View product',`<input type="search" class="shop-search" aria-label="Search collection" placeholder="Search here…">
       <div class="shop-catalog"><div><em>Recycle<br>the products</em>${tile(0)}${tile(2)}</div><div>${tile(1)}${tile(3)}</div></div>
       <span hidden role="status" class="empty-shop">No products found. Try “lamp” or “bowl”.</span>`,'Search the collection, save a favorite or select a product to see the details.'],
     [name,'Buy',`${photo(product===0?'kelapa-room':image,name)}
-      <em>Material</em><div class="materials">${materials.map(([src,alt])=>photo(src,alt)).join('')}</div>
-      <div class="shop-about"><em>About</em>${description}</div>
-      <b class="shop-name">${name}</b><span class="shop-price">${money(price)}</span>`,'The room photo shows the pattern of light. The materials, description and price sit directly below it.'],
-    ['Shopping bag','Review delivery',item+summary,'One quantity control replaces duplicate rows. The subtotal changes before the shopper goes to checkout.'],
-    ['Checkout','Place order',`${item}<div class="ship-card">${row('KELAPA STUDIO',delivery==='fast'?'1 day':'3 days')}
+      <b class="shop-name">${name}</b><div class="shop-about">${description}</div>
+      <em>Material</em><div class="materials">${materials.map(([src,label])=>`<div>${photo(src,'')}<span>${label}</span></div>`).join('')}</div>
+      <span class="shop-price">${money(price)}</span>`,'The room photo shows the pattern of light. The name, description, labelled materials and price follow in that order.'],
+    ['Shopping bag','Review delivery',item+summary,'One quantity control replaces duplicate rows. The unit price stays visible and the subtotal changes before checkout.'],
+    ['Checkout','Place order',`${item}<div class="ship-card">${row('Deliver to',`Arrives in ${days}`)}
       <div>${photo('kelapa-map','Bangkok map')}<span>Your location<br>Bangkok, Thailand</span></div></div>
-      <div class="delivery-options">${choice('delivery','standard','Standard')}${choice('delivery','fast','Express')}</div>
-      <div class="pay-card">${row('VISA','•••• 0326')}Sample payment</div>${summary}`,'Compare delivery speed and cost before committing. The total includes the selected delivery fee. No payment is taken.'],
-    ['Order receipt','Shop again',card(`${photo(image,name)}<small>Order confirmed · Sample</small>${row(`${name} × ${qty}`,money(qty*price))}${row('Delivery fee',money(fee))}${row('Total',money(total))}`)+
+      <div class="delivery-options">${choice('delivery','standard',`<b>Standard</b><span>3 days · ${money(10000)}</span>`)}${choice('delivery','fast',`<b>Express</b><span>1 day · ${money(20000)}</span>`)}</div>
+      <div class="pay-card">${row('VISA','•••• 0326')}Sample payment</div>${summary}`,'Each delivery option shows its time and fee before the shopper commits. The total includes the selected delivery fee. No payment is taken.'],
+    ['Order receipt','Shop again',card(`${photo(image,name)}<span class="order-state">✓ Order confirmed · Sample</span><span class="order-eta">Arrives in ${days} · ${delivery==='fast'?'Express':'Standard'} delivery</span>${row(`${name} × ${qty}`,money(qty*price))}${row('Delivery fee',money(fee))}${row('Total',money(total))}`)+
       card('<b>Our pledge</b>5% of profit would support sustainable development. No extra charge.'),'The proposed contribution comes from profit. It’s explained separately from what the shopper pays.']
   ];
 }

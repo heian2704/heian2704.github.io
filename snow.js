@@ -76,7 +76,7 @@ function clock(s,k,host) {
     <div class="minute">Adjust by one minute</div>
     <label class="send-note">Message to teams<span><input data-draft="${k}" maxlength="36" placeholder="${s.notes[k]?'Message sent':'Write a message'}">${btn(`send:${k}`,'Send')}</span></label>
     ${!k && s.confirm?btn('cancel','Keep crafting'):''}`:
-    `<div class="callout" aria-live="polite">${message}</div><div class="phase">${!s.seconds[k]?'Time’s up':active?'Timer running':'Waiting for host'}</div>`}`;
+    `<div class="callout" aria-live="polite">${message}</div><div class="phase" data-state="${!s.seconds[k]?'done':active?'running':'waiting'}">${!s.seconds[k]?'Time’s up':active?'Timer running':'Waiting for host'}</div>`}`;
 }
 function pending(order) {
   return !!(order && (pendingPhotos(order)||(order.spent&&!order.collected)));
@@ -243,7 +243,9 @@ function run(s,k,grid) {
       run(s,-1,grid);
       grid.querySelector(`[data-snow="pause:${k}"]`).textContent='Restart';
       grid.querySelector(`[data-dial="${k}"]`).closest('.app-content').setAttribute('aria-label','Time’s up');
-      grid.querySelector(`#screen-${12+k} .phase`).textContent='Time’s up';
+      const phase=grid.querySelector(`#screen-${12+k} .phase`);
+      phase.textContent='Time’s up';
+      phase.dataset.state='done';
     }
   },250);
 }

@@ -44,9 +44,9 @@ const studies = {
     title:'The request number carries the pickup details',
     example:'I followed request #234 through the flow. The request survives a declined offer. When dispatch finds a replacement, only the operator and truck change.',
     details:[
-      ['Location','An address can have 2 entrances','I paired a map pin with a named entrance. The pin shows the location and the name makes it easier to check. Customers can correct the pickup point before sending the request.','Open the pickup screen',1,'The pickup screen shows a map and named pickup choices on Sukhumvit Road.'],
+      ['Location','An address can have 2 entrances','I paired a map pin with a named entrance. The pin shows the location and the name makes it easier to check. Customers can correct the pickup point before sending the request.','Open the pickup screen',1,'The pickup screen shows a map pin and a labelled choice of meeting point.'],
       ['Assignment','A declined job returns to dispatch','The operator sees the vehicle, issue, route and fee together. Declining returns the same job to dispatch with the customer’s details, so the customer does not submit again.','Open the job report screen',4,'The operator’s job report shows the vehicle, route and tow fee.'],
-      ['Tracking','Truck details lead after acceptance','After a truck accepts, the arrival estimate, operator and truck plate move to the top. The entrance and fee stay below for reference. The customer no longer needs to decide which service to request.','Open the tracking screen',5,'The tracking screen shows the truck plate, an 8-minute arrival estimate and the selected entrance.']
+      ['Tracking','Truck details lead after acceptance','After a truck accepts, the request status, the operator and the arrival estimate move to the top. The route and fee stay below for reference. The customer no longer needs to decide which service to request.','Open the tracking screen',5,'The tracking screen shows the request status, the operator, the truck number, an 8-minute arrival estimate and the route.']
     ]
   },
   kelapa: {
@@ -59,8 +59,8 @@ const studies = {
     example:'I used the lamp to work out the order of information. Before checkout, a shopper should know what creates the pattern of light, how many lamps are in the bag and the order total.',
     details:[
       ['Art direction','Show the light, then the shell','The room photo shows the pattern cast by the shade, which a product name can’t convey. I kept the cream surfaces and olive labels quiet so the material stays in focus.','Open the lamp screen',1,'The lamp screen shows patterned pendant lights and a description of the reclaimed coconut material.'],
-      ['Shopping bag','Identical lamps share a single row','I combined 2 identical line items into a single adjustable row, because 2 rows can look like an accidental duplicate. A shopper can check the quantity and subtotal in the same place.','Open the shopping bag screen',2,'The shopping bag shows a single lamp quantity control and an itemized subtotal.'],
-      ['Checkout','Keep delivery out of the item price','1 lamp costs IDR 50,000. Switching delivery changes the total from IDR 60,000 to IDR 70,000. The receipt keeps the proposed 5% contribution outside the list of charges.','Open the delivery screen',3,'The delivery screen shows delivery choices and separate item, delivery and total amounts.']
+      ['Shopping bag','Identical lamps share a single row','I combined 2 identical line items into a single adjustable row, because 2 rows can look like an accidental duplicate. A shopper can check the quantity and subtotal in the same place.','Open the shopping bag screen',2,'The shopping bag shows a single lamp row with its unit price and a quantity control.'],
+      ['Checkout','Keep delivery out of the item price','1 lamp costs IDR 50,000. Switching delivery changes the total from IDR 60,000 to IDR 70,000. The receipt keeps the proposed 5% contribution outside the list of charges.','Open the delivery screen',3,'The delivery screen shows 2 delivery choices, the sample payment card and separate item, delivery and total amounts.']
     ]
   },
 };

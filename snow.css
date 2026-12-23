@@ -215,3 +215,13 @@
 .sample-upload,.send-success{display:grid;text-align:center;gap:3cqw;padding:4cqw;border:1px solid var(--divider);border-radius:var(--radius)}
 .sample-upload img{height:50cqw}
 .send-success{background:#e0f6ee;color:#09634a;gap:1cqw}
+
+/* Player timer status: a pill with a state dot. */
+.callout+.phase{align-self:center;display:inline-flex;align-items:center;gap:2cqw;padding:1.6cqw 4cqw;border:1px solid #cfe0e8;border-radius:99px;background:white;color:var(--text);font-weight:700}
+.callout+.phase:before{content:"";width:2.4cqw;height:2.4cqw;border-radius:50%;background:#c77d00}
+.callout+.phase[data-state=running]:before{background:#0f9a58}
+.callout+.phase[data-state=done]:before{background:#c93a2b}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.still) .callout+.phase[data-state=running]:before{animation:live 1.6s ease-out infinite}
+}
+@keyframes live{from{box-shadow:0 0 0 0 #0f9a5866}to{box-shadow:0 0 0 2.4cqw #0f9a5800}}

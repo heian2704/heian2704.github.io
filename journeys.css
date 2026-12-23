@@ -195,8 +195,6 @@
 .tow :is(#screen-6,#screen-7,#screen-11) .app-title{display:none}
 .route,.sheet,.report{display:grid;gap:4cqw;background:white}
 .route{padding:4cqw;border-radius:4cqw;box-shadow:0 1cqw 4cqw #2222;font-size:4cqw}
-.route b:before{content:"●";color:#1877aa;margin-right:2cqw}
-.route b+b{border-top:1px dashed #ced6db;padding-top:3cqw}
 .gate{margin-top:auto;position:relative}
 .gate button{flex:1;font-size:4cqw}
 .tow :is(#screen-2,#screen-3) .app.east{background-position:0 26%}
@@ -207,7 +205,6 @@
 .sheet:before{content:"";justify-self:center;background:#c7ced4;width:15cqw;height:1cqw;border-radius:1cqw}
 .driver{padding:3cqw 0;border-block:1px solid #e4e8ed}
 .driver:before{content:"";width:10cqw;height:10cqw;background:#e4f4ff url(screens/tracking.webp) 5.8% 77.8%/730% auto;border-radius:50%}
-.driver span{margin-left:auto;color:var(--primary)}
 .report{grid-template-columns:1fr auto;align-items:center}
 .report>*{grid-column:1/-1}
 .report .product-photo{grid-column:2;grid-row:2;width:30cqw;height:15cqw}
@@ -276,3 +273,49 @@
 .tow .street{height:44cqw}
 
 .app .choice:focus-visible,.app .app-next:focus-visible{outline:3px solid #cc5211}
+
+/* TOWAY: labelled stops, request status and grouped facts. */
+.tow .route{gap:0;padding:3cqw 4cqw}
+.route>div{position:relative;display:grid;gap:.4cqw;padding:1.6cqw 0 1.6cqw 7.5cqw}
+.route>div>span,.meet>b,.tow .job>b span,.driver i{font-size:3.5cqw;font-weight:700;font-style:normal;color:#56616c}
+.route>div>b{font-size:4.1cqw;line-height:1.3}
+.route>div:before{content:"";position:absolute;left:.6cqw;top:3.3cqw;width:3.2cqw;height:3.2cqw;box-sizing:border-box;border:.8cqw solid #1877aa;border-radius:50%;background:white}
+.route>div+div:before{border-radius:.7cqw;background:#1877aa}
+.route>div:first-child:after{content:"";position:absolute;left:2.2cqw;top:7.3cqw;bottom:-2.9cqw;border-left:1px dashed #8ea3b1}
+.tow .report .route,.tow .sheet .route{padding:0}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;list-style:none;margin:0;padding:0;font-size:3.4cqw;font-weight:700;line-height:1.25;color:#66717c}
+.stages li{padding-top:1.8cqw;border-top:1cqw solid #d9e0e6}
+.stages .done{border-color:#1877aa}
+.stages [aria-current]{border-color:var(--primary);color:var(--primary)}
+.tow .job>span{color:#56616c}
+.tow .job>span b{color:var(--text)}
+.tow .job>b span{margin-right:2cqw}
+.facts{display:grid;padding:0 3.5cqw;background:white;border:1px solid #e1e6ea;border-radius:3cqw}
+.facts .line{padding:2.6cqw 0}
+.facts .line+.line{border-top:1px solid #e9edf0}
+.tow .driver>span{display:grid;line-height:1.3}
+.driver em{margin-left:auto;padding:1.4cqw 3cqw;border-radius:99px;background:#e4f4ff;color:#0e5279;font-size:3.6cqw;font-weight:700;font-style:normal;white-space:nowrap}
+.meet{display:grid;gap:2cqw;margin-top:auto}
+.meet .gate{margin-top:0}
+.tow .app .report .product-photo{height:16cqw}
+.empty-trips{padding:8cqw 4cqw;border:1px dashed #cfd6dc;border-radius:3cqw;color:#56616c;text-align:center}
+.tow .app .tow-back{position:absolute;left:1.5cqw;top:calc(11.6cqw - 22px);display:grid;place-items:center;width:44px;background:none;color:inherit;transform:rotate(180deg)}
+
+/* Kelapa: name first, labelled materials and delivery options that show time and fee. */
+.kelapa #screen-2 .shop-name{border:0;padding-top:1cqw}
+.kelapa #screen-2 .shop-about{border:0;padding-top:0}
+.kelapa #screen-2 em{border-top:1px solid #bdbb9d;padding-top:2.5cqw}
+.materials>div{display:grid;justify-items:center;gap:1cqw;font-size:3.5cqw;font-weight:600;color:#59563a}
+.bag-item>div>span{font-size:3.8cqw;font-weight:500;color:#59563a}
+.kelapa .delivery-options button{position:relative;display:grid;gap:.4cqw;padding:2.2cqw 3cqw;text-align:left}
+.kelapa .delivery-options button span{font-size:3.5cqw;font-weight:500}
+.kelapa .delivery-options .choice:after{position:absolute;top:2cqw;right:3cqw;float:none}
+.order-state{align-self:flex-start;padding:1.2cqw 3cqw;border-radius:99px;background:#e4efd9;color:#2c5627;font-size:3.6cqw;font-weight:700}
+.order-eta{font-size:3.9cqw;color:#59563a}
+
+/* AU Quest: term totals and a key for grades that earn no XP. */
+.term-heading i{margin-left:2cqw;padding:.6cqw 2cqw;border-radius:99px;background:var(--tint);color:var(--primary);font-size:3.3cqw;font-weight:700;font-style:normal;white-space:nowrap;vertical-align:middle}
+.grade-key{display:flex;flex-wrap:wrap;gap:1.5cqw 4cqw;font-size:3.5cqw;font-weight:600;color:var(--q-muted)}
+.grade-key span{display:flex;align-items:center;gap:1.6cqw}
+.grade-key b{display:grid;place-items:center;width:6cqw;height:6cqw;border:1px dashed #8d8799;border-radius:var(--u);color:#4d4759;font-size:3.6cqw}
+.grade-key .fail{border:0;background:#fde3e0;color:#a32a1c}
