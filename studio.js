@@ -78,6 +78,42 @@ if(study){
     label.innerHTML=label.textContent.split(/\s*[·|]\s*|\s{2,}/).filter(Boolean)
       .map((part,i)=>`<span class="tag ${colours[i%4]}">${part}</span>`).join('');
   }
+  // App projects: one phone in front at a time. The front phone opens its screen in the walkthrough.
+  const plates=study.querySelector('.plates');
+  if(plates){
+    const links=[...plates.children];
+    const tabs=document.createElement('div');
+    tabs.className='plate-tabs';
+    tabs.setAttribute('role','group');
+    tabs.setAttribute('aria-label','Choose a screen');
+    let front=0,turns;
+    const show=to=>{
+      front=to;
+      links.forEach((link,i)=>{
+        link.dataset.pos=(i-to+links.length)%links.length;
+        link.tabIndex=i===to?0:-1;
+        tabs.children[i].setAttribute('aria-pressed',i===to);
+      });
+    };
+    const stop=()=>clearInterval(turns);
+    links.forEach((link,i)=>{
+      tabs.insertAdjacentHTML('beforeend',`<button type="button" aria-label="${link.dataset.label}"><i>0${i+1}</i><span>${link.dataset.label}</span></button>`);
+      tabs.lastChild.onclick=()=>{stop();show(i)};
+      link.addEventListener('click',event=>{
+        if(i===front)return;
+        event.preventDefault();
+        stop();
+        show(i);
+      });
+    });
+    plates.classList.add('deck');
+    plates.after(tabs);
+    show(0);
+    turns=setInterval(()=>{
+      if(document.body.classList.contains('paused')||plates.parentElement.matches(':hover,:focus-within'))return;
+      show((front+1)%links.length);
+    },3800);
+  }
   document.addEventListener('click',event=>{
     if(!menu.contains(event.target)||event.target.closest('a'))menu.open=false;
   });
@@ -202,7 +238,7 @@ if ('IntersectionObserver' in window) {
     }
   });
   Promise.resolve(journey).then(()=>{
-    document.querySelectorAll('.feature,.tile,.facts,.bring article,.fast-path li,.timeline li,.slide,.snapshot,.ask,.lanes,.kit,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.feature,.tile,.bring article,.fast-path li,.timeline li,.slide,.snapshot,.ask,.lanes,.kit,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
   });
 }
 const localClock=document.querySelector('#bangkok');

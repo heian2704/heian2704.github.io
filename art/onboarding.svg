@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" role="img" aria-label="An AI agent draft waits for approval before it is sent" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-family="DM Mono,ui-monospace,Menlo,monospace" font-weight="500">
+<g stroke="none" fill="#1e1e1e" opacity=".1" transform="translate(7 9)"><rect x="48" y="58" width="290" height="170" rx="18"/></g>
+<rect x="48" y="58" width="290" height="170" rx="18" fill="#fff"/>
+<circle cx="88" cy="98" r="20" fill="#cfc3ef"/>
+<path d="M88 86v24M76 98h24M80 90l16 16M96 90l-16 16" stroke-width="2"/>
+<path d="M122 92h92" stroke="#1e1e1e" stroke-width="8"/>
+<rect x="252" y="82" width="64" height="24" rx="6" fill="#f6e3a6" stroke-width="1.5"/>
+<text x="284" y="98.500" text-anchor="middle" font-size="11" letter-spacing=".6" fill="#1e1e1e" stroke="none">DRAFT</text>
+<path d="M72 144h236" stroke="#ebe6e6" stroke-width="7"/><path d="M72 164h210" stroke="#ebe6e6" stroke-width="7"/><path d="M72 184h150" stroke="#ebe6e6" stroke-width="7"/>
+<path d="M352 120c46-10 78-34 100-66" stroke-dasharray="3 9"/>
+<g transform="translate(456 28) rotate(8)"><path d="M0 34 78 0 54 74 36 46z" fill="#ffb9ad"/><path d="M36 46 78 0"/></g>
+<g stroke="none" fill="#1e1e1e" opacity=".1" transform="translate(7 9)"><rect x="282" y="190" width="290" height="160" rx="18"/></g>
+<rect x="282" y="190" width="290" height="160" rx="18" fill="#fff"/>
+<path d="M308 226h104" stroke="#1e1e1e" stroke-width="8"/><path d="M308 246h70" stroke="#ebe6e6" stroke-width="7"/>
+<rect x="486" y="218" width="62" height="34" rx="17" fill="#b7e0c5"/><circle cx="531" cy="235" r="11" fill="#fff"/>
+<path d="M308 276h240" stroke="#ebe6e6"/>
+<path d="M308 304h86" stroke="#1e1e1e" stroke-width="8"/><path d="M308 324h120" stroke="#ebe6e6" stroke-width="7"/>
+<rect x="486" y="296" width="62" height="34" rx="17" fill="#ebe6e6"/><circle cx="503" cy="313" r="11" fill="#fff"/>
+<path d="M536 244l4 30 8-9 12-2z" fill="#fff"/>
+<circle cx="296" cy="204" r="26" fill="#b7e0c5"/><path d="M286.2 206l7.0 7.0 12.6-14.0"/>
+</svg>

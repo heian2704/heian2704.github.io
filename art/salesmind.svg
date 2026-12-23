@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" role="img" aria-label="A booking form with the calendar beside it and one time confirmed" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-family="DM Mono,ui-monospace,Menlo,monospace" font-weight="500">
+<g stroke="none" fill="#1e1e1e" opacity=".1" transform="translate(7 9)"><rect x="56" y="48" width="508" height="312" rx="18"/></g>
+<rect x="56" y="48" width="508" height="312" rx="18" fill="#fff"/>
+<path d="M56 90h508"/>
+<g stroke="none"><circle cx="82" cy="69" r="6" fill="#ffb9ad"/><circle cx="102" cy="69" r="6" fill="#f6e3a6"/><circle cx="122" cy="69" r="6" fill="#b7e0c5"/></g>
+<rect x="210" y="59" width="200" height="20" rx="10" stroke-width="1.5" stroke="#cfcac8"/>
+<path d="M88 128h96" stroke="#1e1e1e" stroke-width="8"/>
+<path d="M88 152h150" stroke="#ebe6e6" stroke-width="7"/><path d="M88 166h118" stroke="#ebe6e6" stroke-width="7"/>
+<rect x="88" y="190" width="196" height="36" rx="10"/>
+<rect x="88" y="238" width="196" height="36" rx="10"/>
+<path d="M102 208h84" stroke="#ebe6e6" stroke-width="7"/><path d="M102 256h110" stroke="#ebe6e6" stroke-width="7"/>
+<rect x="88" y="292" width="196" height="40" rx="20" fill="#ffb9ad"/>
+<path d="M150 312h64" stroke-width="6"/>
+<path d="M306 110v230" stroke="#ebe6e6"/>
+<rect x="330" y="112" width="190" height="40" rx="10" fill="#cfc3ef"/>
+<path d="M346 132h70" stroke-width="6"/><path d="M488 126l-6 6 6 6M502 126l6 6-6 6"/>
+<rect x="330" y="168" width="30" height="30" rx="8" fill="#ebe6e6"/><rect x="370" y="168" width="30" height="30" rx="8" fill="#ebe6e6"/><rect x="410" y="168" width="30" height="30" rx="8" fill="#fff"/><rect x="450" y="168" width="30" height="30" rx="8" fill="#fff"/><rect x="490" y="168" width="30" height="30" rx="8" fill="#fff"/><rect x="330" y="208" width="30" height="30" rx="8" fill="#fff"/><rect x="370" y="208" width="30" height="30" rx="8" fill="#fff"/><rect x="410" y="208" width="30" height="30" rx="8" fill="#fff"/><rect x="450" y="208" width="30" height="30" rx="8" fill="#b7e0c5"/><rect x="490" y="208" width="30" height="30" rx="8" fill="#fff"/><rect x="330" y="248" width="30" height="30" rx="8" fill="#fff"/><rect x="370" y="248" width="30" height="30" rx="8" fill="#fff"/><rect x="410" y="248" width="30" height="30" rx="8" fill="#fff"/><rect x="450" y="248" width="30" height="30" rx="8" fill="#fff"/><rect x="490" y="248" width="30" height="30" rx="8" fill="#ebe6e6"/><rect x="330" y="288" width="30" height="30" rx="8" fill="#ebe6e6"/><rect x="370" y="288" width="30" height="30" rx="8" fill="#fff"/><rect x="410" y="288" width="30" height="30" rx="8" fill="#fff"/><rect x="450" y="288" width="30" height="30" rx="8" fill="#fff"/><rect x="490" y="288" width="30" height="30" rx="8" fill="#fff"/>
+<path d="M458 224l5 5 9-10"/>
+<path d="M478 236l4 30 8-9 12-2z" fill="#fff"/>
+<circle cx="552" cy="60" r="34" fill="#b7e0c5"/><path d="M540.1 62l8.5 8.5 15.299999999999999-17.0"/>
+</svg>

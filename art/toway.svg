@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" role="img" aria-label="A tow truck pulling a car along a route between two map pins" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-family="DM Mono,ui-monospace,Menlo,monospace" font-weight="500">
+<path d="M96 96c70-66 150 50 232-8s120-30 170 16" stroke-dasharray="3 10"/>
+<g transform="translate(96 96)"><path d="M0 0c-22-24-26-34-26-44a26 26 0 0 1 52 0c0 10-4 20-26 44Z" fill="#ffb9ad"/><circle cy="-44" r="9" fill="#fff"/></g>
+<g transform="translate(512 110)"><path d="M0 0c-22-24-26-34-26-44a26 26 0 0 1 52 0c0 10-4 20-26 44Z" fill="#b7e0c5"/><path d="M-9-45l6 6 11-12" stroke-width="2.200"/></g>
+<path d="M30 326h560" stroke-width="3"/><path d="M60 344h56M170 344h34M420 344h80" stroke="#ebe6e6" stroke-width="6"/>
+<g transform="translate(0 6)">
+<path d="M330 300V236h72l48-56h74a14 14 0 0 1 14 14v106Z" fill="#f6e3a6"/>
+<path d="M466 196h44v42h-78Z" fill="#fff"/>
+<path d="M330 252h72" /><path d="M538 262h-20" />
+<path d="M344 236 262 150" stroke-width="9"/><path d="M344 236 262 150" stroke="#f6e3a6" stroke-width="4"/>
+<path d="M262 150v54"/><path d="M262 204a10 10 0 1 0 10 10"/>
+<circle cx="376" cy="300" r="27" fill="#1e1e1e"/><circle cx="376" cy="300" r="11" fill="#fff"/>
+<circle cx="494" cy="300" r="27" fill="#1e1e1e"/><circle cx="494" cy="300" r="11" fill="#fff"/>
+<g transform="rotate(-9 262 300)">
+<path d="M84 300v-34c0-8 5-14 13-15l33-5 32-36h66l34 38h20a12 12 0 0 1 12 12v40Z" fill="#bcdcf6"/>
+<path d="M172 220h50l22 26h-94Z" fill="#fff"/><path d="M198 220v26"/>
+<circle cx="132" cy="300" r="23" fill="#1e1e1e"/><circle cx="132" cy="300" r="9" fill="#fff"/>
+<circle cx="246" cy="300" r="23" fill="#1e1e1e"/><circle cx="246" cy="300" r="9" fill="#fff"/>
+</g></g>
+</svg>
