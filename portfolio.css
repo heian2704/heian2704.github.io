@@ -81,7 +81,7 @@ nav .button{padding:10px 19px}
 .gallery{margin-top:60px;gap:clamp(48px,6vw,84px) 4%;scroll-margin-top:32px}
 .gallery .visual{aspect-ratio:45/29;margin-bottom:18px}
 .gallery a{align-self:start}
-.gallery small{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:clamp(10px,1vw,12px);letter-spacing:.045em}
+.gallery small{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:clamp(11.5px,1vw,12px);letter-spacing:.045em}
 .gallery small span{color:var(--muted)}
 .gallery p{max-width:52ch;font-size:clamp(16px,1.25vw,18px);line-height:1.55}
 .gallery .visual img{position:absolute;width:100%;height:100%;object-fit:cover;transition:transform .45s}
@@ -329,7 +329,7 @@ dt{margin-bottom:7px}
   #top nav a:nth-child(4){justify-self:end}
   nav{gap:12px}
   .button,.controls .button{font-size:13px;padding:12px 14px}
-  small{font-size:11px}
+  small{font-size:12px}
   .case nav .button{font-size:12px}
 }
 @media(max-width:375px){
@@ -443,7 +443,7 @@ html:has(.reading){scroll-padding-top:74px}
   .reading nav{gap:14px;font-size:13px}
   .reading .brand{font-size:16px}
   .reading .brand img{width:21px}
-  .case .role{gap:10px;font-size:10.8px}
+  .case .role{gap:10px;font-size:12px}
   .stage #motion{font-size:11px;padding:5px 10px}
 }
 @media(max-width:360px){

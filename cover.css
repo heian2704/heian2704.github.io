@@ -54,7 +54,7 @@ body footer :focus-visible{outline-color:white}
 #work:not(.compact) .visual{height:auto;aspect-ratio:1.54;width:100%;border-radius:0;border:0;box-shadow:none;outline:0;margin:0 0 20px}
 #work .site-art{background:#cbc2d8}
 #work .voice-art{background:#f6cdb9}
-#work:not(.compact) [data-type] small{display:flex;justify-content:space-between;gap:8px;font-size:clamp(10px,1vw,12px);border:0;padding:0;color:#615c55}
+#work:not(.compact) [data-type] small{display:flex;justify-content:space-between;gap:8px;font-size:clamp(11.5px,1vw,12px);border:0;padding:0;color:#615c55}
 #work:not(.compact) [data-type] small span{color:inherit}
 #work:not(.compact) h3{display:flex;align-items:center;justify-content:space-between;margin:9px 0;font-size:clamp(26px,2.55vw,40px);line-height:1.15;text-wrap:pretty}
 #work:not(.compact) h3:after{content:"↗";margin-left:8px;font-size:25px;font-weight:500;transition:translate .25s}
@@ -104,7 +104,7 @@ body footer a:hover,body footer h2 span{color:#ffab81}
 }
 @media(max-width:400px){
   #top .byline{gap:15px 5px}
-  #top .hero small,#work .filters button{font-size:11px}
+  #top .hero small,#work .filters button{font-size:12px}
   #work .filters{justify-content:space-between;gap:4px}
 }
 
