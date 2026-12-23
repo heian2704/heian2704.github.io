@@ -88,16 +88,16 @@ function tow() {
   const gate = pickup==='east'?'East gate':'Main entrance';
   const driver = retry?'Nok':'Mai';
   const truck = retry?'TW 508':'TW 117';
-  const car = photo('mustang','Red Mustang Shelby GT');
+  const car = photo('honda-city','Silver Honda City sedan');
   const route = `<div class="route"><div><span>Pickup</span><b>${gate} · Sukhumvit Rd.</b></div><div><span>Drop-off</span><b>Silom Garage · Bangkok</b></div></div>`;
   const job = `<div class="line job"><span>Request <b>#234</b></span><b><span>Tow fee</span>฿500</b></div>`;
   const facts = (...rows)=>`<div class="facts">${rows.join('')}</div>`;
   const stages = at=>`<ol class="stages" aria-label="Request status">${['Requested','Assigned','On the way','Arrived'].map((name,i)=>`<li${i<at?' class="done"':i===at?' aria-current="step"':''}>${name}</li>`).join('')}</ol>`;
   const back = (i,label)=>`<button class="tow-back" aria-label="${label}" data-go="${i}">${chevron}</button>`;
-  const details = `<div class="report">${art('location')}${car}<b>Mustang Shelby GT</b>${route}${facts(row('License plate','M-12345'),row('Issue','Engine failure'),job)}</div>`;
+  const details = `<div class="report">${art('location')}${car}<b>Honda City</b>${route}${facts(row('License plate','M-12345'),row('Issue','Engine failure'),job)}</div>`;
   const truckRow = `<div class="driver"><span><b>${driver}</b><i>Truck ${truck}</i></span><em>8 min away</em></div>`;
   return [
-    ['Car info','Save vehicle','<strong>Mustang Shelby GT</strong>'+car+'<b>Specifications</b><div class="specs">GT500 <span>760 hp</span><span>Automatic</span></div><b>Car features</b>'+row('Color','Red')+row('License plate','M-12345'),'A photo and plate help the customer check the car before a truck is dispatched.'],
+    ['Car info','Save vehicle','<strong>Honda City</strong>'+car+'<b>Specifications</b><div class="specs">Sedan <span>1.0 L turbo</span><span>Automatic</span></div><b>Car features</b>'+row('Color','Silver')+row('License plate','M-12345'),'A photo and plate help the customer check the car before a truck is dispatched.'],
     ['Request a tow','Request tow',back(0,'Back to car info')+route+`<div class="meet"><b>Meeting point</b><div class="gate">${choice('pickup','main','Main entrance')}${choice('pickup','east','East gate')}</div></div><div class="issue">Engine failure. Tow my car to Silom Garage.${job}</div>`,'Pickup and drop-off carry labels. A named entrance gives the operator a more precise meeting point than the street address alone.'],
     ['Finding a truck','View dispatch',route+`<div class="sheet">${stages(0)}<strong>${retry?'Reassigning':'Searching…'}</strong>${job}Request received. No need to send another.</div>`+
       (retry?'<b>First operator unavailable.</b>':'<button class="choice" data-retry>Simulate unavailable operator</button>'),'The customer gets a request number immediately. The status bar shows the 4 steps of a request, even while it waits for an operator.'],
@@ -112,7 +112,7 @@ function tow() {
     ['Service desk','Find available truck',details,'Dispatch can check the vehicle and entrance on the existing request instead of calling the customer for the same details.'],
     ['Assignment','View customer ETA',back(3,'Back to dispatch queue')+stages(1)+'<strong>Accepted</strong>'+truckRow+route+facts(job,row('Job',retry?'Reassigned':'First offer'))+
       (retry?'<b>Original request retained.</b>':'<button class="choice" data-decline>Truck unavailable · Reassign</button>'),'The dispatcher can see which truck accepted. If it becomes unavailable, the replacement receives the same request number.'],
-    ['At pickup','Confirm vehicle',`<div class="sheet">${stages(3)}<b>${driver} · Request #234</b><strong>${gate}</strong>${car}${row('Mustang','M-12345')}Check the plate before towing.</div>`,'The operator checks the entrance and plate together. A map pin alone cannot identify the right car.'],
+    ['At pickup','Confirm vehicle',`<div class="sheet">${stages(3)}<b>${driver} · Request #234</b><strong>${gate}</strong>${car}${row('Honda City','M-12345')}Check the plate before towing.</div>`,'The operator checks the entrance and plate together. A map pin alone cannot identify the right car.'],
     ['At destination','Complete service',art('location')+`<strong>Silom Garage</strong>`+facts(job,row('Operator',`${driver} · ${truck}`),row('Vehicle','M-12345')),'Confirming the destination closes this job and opens the customer’s feedback screen.'],
   ];
 }
