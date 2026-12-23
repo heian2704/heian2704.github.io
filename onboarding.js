@@ -71,35 +71,3 @@ viewer.onkeydown = event => {
   if (event.key === 'ArrowLeft') display(current-1);
   if (event.key === 'ArrowRight') display(current+1);
 };
-
-// Permission demo: mirrors the defaults on the Campaign activities screen.
-const demo = document.querySelector('.try');
-if (demo) {
-  const picked = {reply:'copilot',nurture:'autopilot',fit:false};
-  const notes = {
-    reply:{copilot:'The agent drafts a reply. You review or edit it before it sends.',autopilot:'The agent drafts and sends the reply on its own.'},
-    nurture:{copilot:'You approve each follow-up before it sends.',autopilot:'The agent sends follow-ups on its own.'}
-  };
-  const show = () => {
-    for (const name of ['reply','nurture']) {
-      const row = demo.querySelector(`[data-case=${name}]`);
-      row.classList.toggle('auto',picked[name]==='autopilot');
-      row.querySelector('p').textContent = notes[name][picked[name]];
-      demo.querySelectorAll(`[data-set=${name}]`).forEach(button=>button.setAttribute('aria-pressed',button.dataset.mode===picked[name]));
-    }
-    const fit = demo.querySelector('[data-case=fit]');
-    fit.classList.toggle('auto',picked.fit);
-    fit.querySelector('p').textContent = picked.fit ? 'The lead is left out of the campaign.' : 'The lead stays in the campaign.';
-    demo.querySelector('.fit').setAttribute('aria-checked',picked.fit);
-    const approvals = ['reply','nurture'].filter(name=>picked[name]==='copilot').length;
-    demo.querySelector('.tally').textContent = ['The agent sends both message types on its own.','You approve 1 of 2 message types.','You approve both message types.'][approvals];
-  };
-  demo.addEventListener('click',event=>{
-    const button = event.target.closest('[data-set]');
-    if (!button) return;
-    const name = button.dataset.set;
-    picked[name] = name==='fit' ? !picked.fit : button.dataset.mode;
-    show();
-  });
-  show();
-}

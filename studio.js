@@ -198,7 +198,7 @@ if(study){
     if(event.relatedTarget&&!menu.contains(event.relatedTarget))menu.open=false;
   });
   const names={
-    'page-start':'Overview',summary:'Short version',before:'Before and after',try:'Try the permissions',build:'What I built',decision:'Key decision',questions:'Interview questions',brief:study.classList.contains('sales-study')?'My role':'The problem',story:journey?'Project context':'Homepage',
+    'page-start':'Overview',summary:'Short version',before:'Before and after',build:'What I built',decision:'Key decision',questions:'Interview questions',brief:study.classList.contains('sales-study')?'My role':'The problem',story:journey?'Project context':'Homepage',
     'design-process':'Design decisions','user-flows':'User flows',lessons:journey?'Reflection':'Next test',
     process:study.classList.contains('toway')?'Next test':'Design details',
     evaluation:journey?'Evaluation':'Handoff & evaluation','full-flow':journey?'Interactive walkthrough':'Booking flow',
