@@ -38,7 +38,7 @@ const studies = {
     challenge:'If a tow operator declines a job, a generic error could prompt the customer to call again. Dispatch might then send 2 trucks to the same pickup.',
     paths:[
       ['Customer','Get help without describing the breakdown twice','Choose the entrance, then follow the same request number through search, assignment and delivery. A confirmed request and a confirmed truck show different messages.',[['Save vehicle',0],['Set pickup',1],['Wait for truck',2],['Track truck',5],['Rate service',6],['View history',7]]],
-      ['Dispatcher','Keep a single open job until a truck accepts','Review the request, offer it to an available truck and monitor the assignment. If the first operator declines, keep the route and fee attached to the same job.',[['Review request',8],['Offer job',3],['Monitor assignment',9]]],
+      ['Dispatcher','Keep a single open job until a truck accepts','Review the request, offer it to an available truck and monitor the assignment. If an operator declines, offer the same job to the next one. After 3 refusals, call a partner garage.',[['Review request',8],['Offer job',3],['Monitor assignment',9]]],
       ['Tow operator','Decide whether to take the job','Check the vehicle, route and fee before committing. After accepting, verify the entrance and vehicle plate at pickup. Confirm the destination before completing the service.',[['Accept or decline',4],['Check pickup',10],['Confirm delivery',11]]]
     ],
     title:'The request number carries the pickup details',
@@ -54,13 +54,13 @@ const studies = {
     focus:'Product details come before the brand story',
     scope:'For the storefront, I show the finished object first, explain the material beside the price and keep the profit contribution for the receipt. This reverses the path I mapped from collection and production to sale and reinvestment.',
     challenge:'A lamp shopper needs to judge the light, understand the material and check the total. Leading with the recycling process could hide the product. A contribution percentage in the cost breakdown could look like a surcharge.',
-    paths:[['Shopper','Browse the collection and check the total','A shopper can save a favorite while browsing, inspect the materials and change the quantity before choosing delivery. The receipt explains what the brand proposes to contribute.',[['Browse',0],['Inspect material',1],['Check bag',2],['Pick delivery',3],['Read receipt',4]]]],
+    paths:[['Shopper','Browse the collection and check the total','A shopper can save a favorite while browsing, inspect the materials and change each quantity before choosing delivery. The receipt explains what the brand proposes to contribute, and the order stays in a list afterward.',[['Browse',0],['Inspect material',1],['Check bag',2],['Pick delivery',3],['Read receipt',4],['Track orders',5]]]],
     title:'What a shopper should know before checkout',
-    example:'I used the lamp to work out the order of information. Before checkout, a shopper should know what creates the pattern of light, how many lamps are in the bag and the order total.',
+    example:'I used the lamp to work out the order of information. Before checkout, a shopper should know what creates the pattern of light, what is in the bag and the order total.',
     details:[
       ['Art direction','Show the light, then the shell','The room photo shows the pattern cast by the shade, which a product name can’t convey. I kept the cream surfaces and olive labels quiet so the material stays in focus.','Open the lamp screen',1,'The lamp screen shows patterned pendant lights and a description of the reclaimed coconut material.'],
-      ['Shopping bag','Identical lamps share a single row','I combined 2 identical line items into a single adjustable row, because 2 rows can look like an accidental duplicate. A shopper can check the quantity and subtotal in the same place.','Open the shopping bag screen',2,'The shopping bag shows a single lamp row with its unit price and a quantity control.'],
-      ['Checkout','Keep delivery out of the item price','1 lamp costs IDR 50,000. Switching delivery changes the total from IDR 60,000 to IDR 70,000. The receipt keeps the proposed 5% contribution outside the list of charges.','Open the delivery screen',3,'The delivery screen shows 2 delivery choices, the sample payment card and separate item, delivery and total amounts.']
+      ['Shopping bag','Each product gets its own row','Identical items share 1 row with a quantity, because 2 rows can look like an accidental duplicate. Different products get separate rows. At quantity 1, the minus button removes the row.','Open the shopping bag screen',2,'The shopping bag shows a lamp row and a bowl row, each with a unit price and a quantity control.'],
+      ['Checkout','Keep delivery out of the item price','The sample items cost IDR 90,000. Switching delivery changes the total from IDR 100,000 to IDR 110,000. The receipt keeps the proposed 5% contribution outside the list of charges.','Open the delivery screen',3,'The delivery screen shows 2 delivery choices, the sample payment card and separate item, delivery and total amounts.']
     ]
   },
 };

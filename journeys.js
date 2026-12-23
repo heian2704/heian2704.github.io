@@ -7,10 +7,6 @@ const key = board.dataset.journey;
 const row = (label,value) => `<div class="line"><span>${label}</span><b>${value}</b></div>`;
 const card = content => `<div class="slab">${content}</div>`;
 const choice = (field,value,label) => `<button class="choice" data-field="${field}" data-value="${value}" aria-pressed="${state[field]===value}">${label}</button>`;
-const quantity = max => `<div class="stepper">
-  <button data-change="-1" aria-label="Decrease quantity" ${state.qty===1?'disabled':''}>−</button>
-  <b>${state.qty}</b>
-  <button data-change="1" aria-label="Increase quantity" ${state.qty===max?'disabled':''}>+</button></div>`;
 const photo = (name,alt) => `<img class="product-photo" src="screens/${name}.webp" alt="${alt}">`;
 const art = name=>`<img src="screens/${name}.webp" alt="">`;
 
@@ -56,10 +52,11 @@ function quest() {
     ['AU Quest',`View ${2022+chapter} grades`,`
       <button class="identity" data-go="2">${avatar(equipped)}<span><b>Hein Thant</b> Level 2 · 270 XP<span class="sr">, view profile</span></span>${chevron}</button>
       <div class="q-group"><b>My chapters</b>
-      <div class="years">${['Freshman','Sophomore'].map((year,i)=>choice('chapter',i,`<div class="chapter-art">${art(year.toLowerCase()+'-cutout')}</div><b>Chapter ${i+1}</b><span>${year} · ${2022+i}</span><progress aria-label="Chapter ${i+1} progress" max="100" value="${i?80:100}"></progress><span>${i?'80% complete':'Completed'}</span>`)).join('')}</div></div>
+      <div class="years">${['Freshman','Sophomore'].map((year,i)=>choice('chapter',i,`<div class="chapter-art">${art(year.toLowerCase()+'-cutout')}</div><b>Chapter ${i+1}</b><span>${year} · ${2022+i}</span><progress aria-label="Chapter ${i+1} progress" max="100" value="${i?80:100}"></progress><span>${i?'80% complete':'Completed'}</span>`)).join('')}</div>
+      <div class="locked"><b>Locked</b><span>Chapter 3 · 2024</span><span>Chapter 4 · 2025</span></div></div>
       <div class="q-group"><b>Recent activity</b>
       <button class="notification" data-activity="1"><i aria-hidden="true">✦</i><span><b>Chapter 2 unlocked</b>Explore your 2023 courses</span>${chevron}</button>
-      <button class="notification" data-activity="0"><i aria-hidden="true">✓</i><span><b>Chapter 1 completed</b>Review your 2022 grades</span>${chevron}</button></div>`,'Students can pick a year, jump straight to a recent result or open their profile. Each chapter shows how much of the year is complete.'],
+      <button class="notification" data-activity="0"><i aria-hidden="true">✓</i><span><b>Chapter 1 completed</b>Review your 2022 grades</span>${chevron}</button></div>`,'Students can pick a year, jump straight to a recent result or open their profile. Each chapter shows how much of the year is complete. Later years stay locked until they start.'],
     [`Chapter ${chapter+1} · ${chapter?'Hard':'Normal'}`,'View profile',back(0,'Back to chapters')+tabs('chapter',['2022 · Year 1','2023 · Year 2'])+
       [term,1-term].map(period=>`<div class="subjects"><div class="term-heading"><b>Term ${period+1} · ${2022+chapter}${chapter && period?'':`<i>${chapter||period?270:265} XP total</i>`}</b>${chapter && period?'<span>In progress</span>':'<span>Grade</span><span>XP</span>'}</div>${courses(period)}</div>`).join('')+'<div class="grade-key"><span><b>W</b>Withdrawn · 0 XP</span><span><b class="fail">F</b>Failed · 0 XP</span></div>','Both terms share the same columns. Only unfinished courses use progress bars. The key shows that a withdrawal and a failure both earn 0 XP but use different badges.'],
     ['Profile','Edit avatar',back(1,'Return to grades')+stage(equipped)+`
@@ -83,35 +80,61 @@ function quest() {
   ];
 }
 
+const operators = [['Mai','TW 117',8],['Nok','TW 508',12],['Preecha','TW 342',15],['Somchai','PG 21',25]];
+const trips = [
+  ['241','Upcoming','Sat 2 Jan · 09:00','Scheduled service','Home · Ari Soi 4','Honda Service · Rama 9','฿450','Operator assigned the day before'],
+  ['198','Completed','12 Oct 2026','Flat tire','Office · Sathorn Rd.','Tire shop · Silom','฿350','Nok · TW 508','5 / 5'],
+  ['151','Completed','3 Jul 2026','Dead battery','Home · Ari Soi 4','Battery jump on site','฿300','Mai · TW 117','4 / 5'],
+  ['207','Canceled','2 Nov 2026','Flat tire','Mall parking · Rama 4','Tire shop · Silom','No fee','Canceled before a truck was assigned']
+];
 function tow() {
-  const {pickup,retry,rating,history='Completed'} = state;
+  const {pickup,rating,history='Completed',declined,offline} = state;
+  const retry = declined.length>0;
+  const partner = declined.length>2;
+  const op = partner?3:declined.includes(state.op)?[0,1,2].find(n=>!declined.includes(n)):state.op;
   const gate = pickup==='east'?'East gate':'Main entrance';
-  const driver = retry?'Nok':'Mai';
-  const truck = retry?'TW 508':'TW 117';
+  const [driver,truck,eta] = operators[op];
   const car = photo('honda-city','Silver Honda City sedan');
-  const route = `<div class="route"><div><span>Pickup</span><b>${gate} · Sukhumvit Rd.</b></div><div><span>Drop-off</span><b>Silom Garage · Bangkok</b></div></div>`;
+  const stops = (from,to)=>`<div class="route"><div><span>Pickup</span><b>${from}</b></div><div><span>Drop-off</span><b>${to}</b></div></div>`;
+  const route = stops(`${gate} · Sukhumvit Rd.`,'Silom Garage · Bangkok');
   const job = `<div class="line job"><span>Request <b>#234</b></span><b><span>Tow fee</span>฿500</b></div>`;
   const facts = (...rows)=>`<div class="facts">${rows.join('')}</div>`;
   const stages = at=>`<ol class="stages" aria-label="Request status">${['Requested','Assigned','On the way','Arrived'].map((name,i)=>`<li${i<at?' class="done"':i===at?' aria-current="step"':''}>${name}</li>`).join('')}</ol>`;
   const back = (i,label)=>`<button class="tow-back" aria-label="${label}" data-go="${i}">${chevron}</button>`;
+  const open = `<div class="open-jobs"><b>Open requests · 3</b>
+    <div class="open-job current"><span><b>#234</b> Engine failure</span><em>${retry?'Reassign':'New'} · 2 min</em></div>
+    <div class="open-job"><span><b>#233</b> Flat tire</span><i>Assigned · Lek</i></div>
+    <div class="open-job"><span><b>#231</b> Dead battery</span><i>On the way · Chai</i></div></div>`;
   const details = `<div class="report">${art('location')}${car}<b>Honda City</b>${route}${facts(row('License plate','M-12345'),row('Issue','Engine failure'),job)}</div>`;
-  const truckRow = `<div class="driver"><span><b>${driver}</b><i>Truck ${truck}</i></span><em>8 min away</em></div>`;
+  const desk = `${open}<div class="report">${car}<b>Honda City</b>${route}${facts(row('License plate','M-12345'),job)}</div>`;
+  const truckRow = `<div class="driver"><span><b>${driver}</b><i>${partner?'Partner garage · ':'Truck '}${truck}</i></span><em>${offline?`Last known · ${eta} min`:`${eta} min away`}</em></div>`;
+  const pool = partner
+    ? `<b>No TOWAY truck available</b><div class="escalate">3 operators declined. Dispatch calls a partner garage and tells the customer about the longer wait.</div>${truckRow}`
+    : `<b>Available operators · ${3-declined.length}</b><div class="pool">${operators.slice(0,3).map(([name,plate,min],i)=>declined.includes(i)
+        ? `<button class="choice" disabled><span><b>${name}</b><i>Truck ${plate}</i></span><em class="no">Declined</em></button>`
+        : choice('op',i,`<span><b>${name}</b><i>Truck ${plate}</i></span><em>${min} min</em>`).replace('aria-pressed="false"',`aria-pressed="${i===op}"`).replace('aria-pressed="true"',`aria-pressed="${i===op}"`)).join('')}</div>`;
+  const mine = ['234','Completed','Today','Engine failure',`${gate} · Sukhumvit Rd.`,'Silom Garage · Bangkok','฿500',`${driver} · ${truck}`,rating?`${rating} / 5`:'Not rated'];
+  const list = [mine,...trips].filter(trip=>trip[1]===history);
+  const count = status=>[mine,...trips].filter(trip=>trip[1]===status).length;
+  const shown = list.some(trip=>trip[0]===state.trip)?state.trip:list[0][0];
+  const record = ([id,status,date,issue,from,to,fee,who,stars])=>`<div class="trip${id===shown?' open':''}">
+    <button data-trip="${id}" aria-expanded="${id===shown}"><span><b>#${id}</b> ${issue}</span><b>${fee}</b><i>${date}</i></button>
+    ${id===shown?stops(from,to)+facts(row(status==='Completed'?'Operator':'Status',who),...(stars?[row('Rating',stars)]:[]))+(id==='234'?'<div class="trip-note"></div>':''):''}</div>`;
   return [
     ['Car info','Save vehicle','<strong>Honda City</strong>'+car+'<b>Specifications</b><div class="specs">Sedan <span>1.0 L turbo</span><span>Automatic</span></div><b>Car features</b>'+row('Color','Silver')+row('License plate','M-12345'),'A photo and plate help the customer check the car before a truck is dispatched.'],
     ['Request a tow','Request tow',back(0,'Back to car info')+route+`<div class="meet"><b>Meeting point</b><div class="gate">${choice('pickup','main','Main entrance')}${choice('pickup','east','East gate')}</div></div><div class="issue">Engine failure. Tow my car to Silom Garage.${job}</div>`,'Pickup and drop-off carry labels. A named entrance gives the operator a more precise meeting point than the street address alone.'],
-    ['Finding a truck','View dispatch',route+`<div class="sheet">${stages(0)}<strong>${retry?'Reassigning':'Searching…'}</strong>${job}Request received. No need to send another.</div>`+
-      (retry?'<b>First operator unavailable.</b>':'<button class="choice" data-retry>Simulate unavailable operator</button>'),'The customer gets a request number immediately. The status bar shows the 4 steps of a request, even while it waits for an operator.'],
-    ['Dispatch queue','Offer job',back(8,'Back to service desk')+`<strong>${retry?'Reassign':'New request'}</strong>`+route+facts(job,row('Issue','Engine failure'))+'<b>Available operator</b>'+truckRow,'A declined job goes back to dispatch with the pickup, fee and request number intact.'],
-    ['Job report','Accept job',details+(retry?'<b>Reassigned offer</b>':'<button class="choice" data-decline>Decline job</button>'),'The operator checks the vehicle, problem and route before accepting the offer.'],
-    ['Truck tracking','Simulate arrival',`<div class="sheet">${stages(2)}<strong>${driver} is on the way</strong>${truckRow}${route}${job}</div>`,'The customer sees the status, the assigned operator, the truck and the arrival estimate together with the pickup point.'],
+    ['Finding a truck','View dispatch',route+`<div class="sheet">${stages(0)}<strong>${partner?'Calling a partner garage':retry?'Reassigning':'Searching…'}</strong>${job}${partner?'No TOWAY truck is free nearby. The wait will be longer. You can cancel at no charge.':'Request received. No need to send another.'}</div>`+
+      (retry?`<b>${declined.length} operator${declined.length>1?'s':''} unavailable so far.</b>`:'')+(partner?'':`<button class="choice" data-retry>Simulate ${retry?'another':'an'} unavailable operator</button>`),'The customer gets a request number immediately. After each refusal the same request stays open. After 3 refusals the customer is told about the longer wait and can cancel for free.'],
+    ['Dispatch queue',partner?'Offer to partner':'Offer job',back(8,'Back to service desk')+`<strong>${retry?'Reassign':'New request'} · #234</strong>`+route+facts(job,row('Issue','Engine failure'),...(retry?[row('Declined by',declined.map(n=>operators[n][0]).join(', '))]:[]))+pool,'Dispatch picks from every free operator, sorted by arrival time. Operators who declined are marked, so the job is never offered to them twice.'],
+    ['Job report','Accept job',details+(partner?'<b>Partner garage offer</b>':`<button class="choice" data-decline>Decline job</button>`),'The operator checks the vehicle, problem and route before accepting the offer.'],
+    ['Truck tracking','Simulate arrival',`<div class="sheet">${stages(2)}<strong>${driver} is on the way</strong>${offline?'<div class="offline" role="status"><b>No connection</b>Last update 2 min ago. Request #234 is still active. The operator has your entrance and plate.</div>':''}${truckRow}${offline?'':route}${job}<button class="choice" data-offline aria-pressed="${!!offline}">${offline?'Back online':'Simulate lost connection'}</button></div>`,'The customer sees the status, the assigned operator, the truck and the arrival estimate. Without a connection, the screen keeps the last known estimate and says so.'],
     ['Trip feedback',rating?'Submit rating':'Skip rating',`<div class="sheet"><b>Completed · ${driver}</b>${job}<strong>How was your service?</strong>
       <div class="trip-stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} star${i>1?'s':''}" data-rate="${i}" aria-pressed="${rating===i}">${i<=rating?'★':'☆'}</button>`).join('')}</div>
       <textarea aria-label="Trip feedback" maxlength="90" placeholder="Optional feedback"></textarea></div>`,'A rating belongs to a specific service. The customer can also skip it and open the record.'],
-    ['History','New request',`<div class="history">${['Upcoming','Completed','Canceled'].map(status=>choice('history',status,status)).join('')}</div>`+
-      (history==='Completed'?route+facts(job,row('Operator',`${driver} · ${truck}`),row('Vehicle','M-12345'),row('Rating',rating?`${rating} / 5`:'Not rated'))+'<div class="trip-note"></div>':`<div class="empty-trips">No ${history.toLowerCase()} services.</div>`),'The completed trip keeps its request number, route, operator and fee for future questions.'],
-    ['Service desk','Find available truck',details,'Dispatch can check the vehicle and entrance on the existing request instead of calling the customer for the same details.'],
-    ['Assignment','View customer ETA',back(3,'Back to dispatch queue')+stages(1)+'<strong>Accepted</strong>'+truckRow+route+facts(job,row('Job',retry?'Reassigned':'First offer'))+
-      (retry?'<b>Original request retained.</b>':'<button class="choice" data-decline>Truck unavailable · Reassign</button>'),'The dispatcher can see which truck accepted. If it becomes unavailable, the replacement receives the same request number.'],
+    ['History','New request',`<div class="history">${['Upcoming','Completed','Canceled'].map(status=>choice('history',status,`${status} <i>${count(status)}</i>`)).join('')}</div><div class="trips">${list.map(record).join('')}</div>`,'Each tab shows its count. A service opens to show its route, operator, fee and rating, so an older request is as easy to check as today’s.'],
+    ['Service desk','Find available truck',desk,'Dispatch sees every open request with its status. The new request shows the vehicle and entrance, so nobody calls the customer for the same details.'],
+    ['Assignment','View customer ETA',back(3,'Back to dispatch queue')+stages(1)+'<strong>Accepted</strong>'+truckRow+route+facts(job,row('Job',partner?'Partner garage':retry?`Reassigned · offer ${declined.length+1}`:'First offer'))+
+      (partner?'<b>Original request retained.</b>':'<button class="choice" data-decline>Truck unavailable · Reassign</button>'),'The dispatcher can see which truck accepted. If it becomes unavailable, the replacement receives the same request number.'],
     ['At pickup','Confirm vehicle',`<div class="sheet">${stages(3)}<b>${driver} · Request #234</b><strong>${gate}</strong>${car}${row('Honda City','M-12345')}Check the plate before towing.</div>`,'The operator checks the entrance and plate together. A map pin alone cannot identify the right car.'],
     ['At destination','Complete service',art('location')+`<strong>Silom Garage</strong>`+facts(job,row('Operator',`${driver} · ${truck}`),row('Vehicle','M-12345')),'Confirming the destination closes this job and opens the customer’s feedback screen.'],
   ];
@@ -125,11 +148,20 @@ const products = [
 ];
 const money = n=>`IDR ${n.toLocaleString('en-US')}`;
 function kelapa() {
-  const {product,qty,delivery} = state;
+  const {product,delivery,bag} = state;
   const [name,image,price,description] = products[product];
+  const lines = Object.entries(bag).map(([id,qty])=>[Number(id),qty]);
+  const units = lines.reduce((sum,[,qty])=>sum+qty,0);
+  const subtotal = lines.reduce((sum,[id,qty])=>sum+qty*products[id][2],0);
   const fee = delivery==='fast'?20000:10000;
-  const total = qty*price+fee;
+  const total = subtotal+fee;
   const days = delivery==='fast'?'1 day':'3 days';
+  // The receipt and the order list keep the last order placed, even after the bag changes.
+  const placed = Object.entries(state.order.bag).map(([id,qty])=>[Number(id),qty]);
+  const placedFee = state.order.delivery==='fast'?20000:10000;
+  const placedTotal = placed.reduce((sum,[id,qty])=>sum+qty*products[id][2],0)+placedFee;
+  const placedDays = state.order.delivery==='fast'?'1 day':'3 days';
+  const placedRows = placed.map(([id,qty])=>row(`${products[id][0]} × ${qty}`,money(qty*products[id][2]))).join('');
   const tile = i=>{
     const [title,src,cost] = products[i];
     return `<div class="shop-tile" data-name="${title.toLowerCase()}">
@@ -138,28 +170,36 @@ function kelapa() {
     </div>`;
   };
   const materials = [['shell','Coconut shell'],['shells','Raw coconuts'],...(product===0?[['bulb','Light bulb']]:[])];
-  const item = `<div class="bag-item">${photo(image,'')}<div>${name}<span>${money(price)} each</span>${quantity(5)}</div></div>`;
-  const summary = `<div class="shop-summary"><b>Summary</b>${row(`Items × ${qty}`,money(qty*price))}${row('Delivery fee',money(fee))}${row('Total',money(total))}</div>`;
+  const items = lines.length?lines.map(([id,qty])=>{
+    const [title,src,cost] = products[id];
+    return `<div class="bag-item${lines.length>2?' compact':''}">${photo(src,'')}<div>${title}<span>${money(cost)} each</span>
+      <div class="stepper"><button data-bag="${id}" data-change="-1" aria-label="${qty>1?`Decrease ${title}`:`Remove ${title}`}">${qty>1?'−':'×'}</button><b>${qty}</b><button data-bag="${id}" data-change="1" aria-label="Increase ${title}" ${qty===5?'disabled':''}>+</button></div></div><b>${money(cost*qty)}</b></div>`;
+  }).join(''):'<div class="empty-bag">Your bag is empty.</div>';
+  const rows = lines.map(([id,qty])=>row(`${products[id][0]} × ${qty}`,money(qty*products[id][2]))).join('');
+  const summary = `<div class="shop-summary"><b>Summary</b>${row(`${units} item${units===1?'':'s'}`,money(subtotal))}${row('Delivery fee',money(fee))}${row('Total',money(total))}</div>`;
+  const past = (id,status,date,what,sum)=>`<div class="order${status==='Preparing'?' live':''}"><span><b>${id}</b><em>${status}</em></span>${what}<span><i>${date}</i><b>${sum}</b></span></div>`;
   return [
     ['Collection','View product',`<input type="search" class="shop-search" aria-label="Search collection" placeholder="Search here…">
       <div class="shop-catalog"><div><em>Recycle<br>the products</em>${tile(0)}${tile(2)}</div><div>${tile(1)}${tile(3)}</div></div>
       <span hidden role="status" class="empty-shop">No products found. Try “lamp” or “bowl”.</span>`,'Search the collection, save a favorite or select a product to see the details.'],
-    [name,'Buy',`${photo(product===0?'kelapa-room':image,name)}
+    [name,bag[product]?'View bag':'Add to bag',`${photo(product===0?'kelapa-room':image,name)}
       <b class="shop-name">${name}</b><div class="shop-about">${description}</div>
       <em>Material</em><div class="materials">${materials.map(([src,label])=>`<div>${photo(src,'')}<span>${label}</span></div>`).join('')}</div>
       <span class="shop-price">${money(price)}</span>`,'The room photo shows the pattern of light. The name, description, labelled materials and price follow in that order.'],
-    ['Shopping bag','Review delivery',item+summary,'One quantity control replaces duplicate rows. The unit price stays visible and the subtotal changes before checkout.'],
-    ['Checkout','Place order',`${item}<div class="ship-card">${row('Deliver to',`Arrives in ${days}`)}
+    ['Shopping bag',lines.length?'Review delivery':'Browse the collection',items+(lines.length?summary:''),'Each product has its own row, quantity and line total. Lowering a quantity of 1 removes the row, and an empty bag points back to the collection.'],
+    ['Checkout',lines.length?'Place order':'Browse the collection',!lines.length?'<div class="empty-bag">Add a product before checkout.</div>':`<div class="order-lines"><b>${units} item${units===1?'':'s'}</b>${rows}</div><div class="ship-card">${row('Deliver to',`Arrives in ${days}`)}
       <div>${photo('kelapa-map','Bangkok map')}<span>Your location<br>Bangkok, Thailand</span></div></div>
       <div class="delivery-options">${choice('delivery','standard',`<b>Standard</b><span>3 days · ${money(10000)}</span>`)}${choice('delivery','fast',`<b>Express</b><span>1 day · ${money(20000)}</span>`)}</div>
-      <div class="pay-card">${row('VISA','•••• 0326')}Sample payment</div>${summary}`,'Each delivery option shows its time and fee before the shopper commits. The total includes the selected delivery fee. No payment is taken.'],
-    ['Order receipt','Shop again',card(`${photo(image,name)}<span class="order-state">✓ Order confirmed · Sample</span><span class="order-eta">Arrives in ${days} · ${delivery==='fast'?'Express':'Standard'} delivery</span>${row(`${name} × ${qty}`,money(qty*price))}${row('Delivery fee',money(fee))}${row('Total',money(total))}`)+
-      card('<b>Our pledge</b>5% of profit would support sustainable development. No extra charge.'),'The proposed contribution comes from profit. It’s explained separately from what the shopper pays.']
+      <div class="pay-card">${row('VISA','•••• 0326')}Sample payment</div>${summary}`,'Every item is listed before payment, however many the bag holds. Each delivery option shows its time and fee, and the total includes the selected fee. No payment is taken.'],
+    ['Order receipt','View orders',card(`<div class="thumbs">${placed.map(([id])=>photo(products[id][1],products[id][0])).join('')}</div><span class="order-state">✓ Order KS-1042 confirmed · Sample</span><span class="order-eta">Arrives in ${placedDays} · ${state.order.delivery==='fast'?'Express':'Standard'} delivery</span>${placedRows}${row('Delivery fee',money(placedFee))}${row('Total',money(placedTotal))}`)+
+      card('<b>Our pledge</b>5% of profit would support sustainable development. No extra charge.'),'The receipt carries an order number and every line. The proposed contribution comes from profit and sits apart from what the shopper pays.'],
+    ['Orders','Shop again',`<div class="orders">${past('KS-1042','Preparing',`Arrives in ${placedDays}`,placed.map(([id,qty])=>`${products[id][0]} × ${qty}`).join(', '),money(placedTotal))}
+      ${past('KS-1017','Delivered','12 Nov 2026','Coconut bowl × 2',money(50000))}${past('KS-0986','Delivered','3 Oct 2026','Plant hanger × 1',money(70000))}</div>`,'A returning shopper finds the new order first, then earlier ones with their status, date and total.']
   ];
 }
 
 const [brand,build] = {snow:['❄ Snowflake',snow],quest:['✦ AU Quest',quest],tow:['↗ TOWAY',tow],kelapa:['KELAPA',kelapa]}[key];
-const initial = ()=>key==='snow'?snowState():({qty:1,chapter:0,term:1,history:'Completed',item:'glasses',equipped:'classic',owned:[],gems:200,pickup:'main',rating:0,retry:false,product:0,delivery:'standard',saved:[],query:''});
+const initial = ()=>key==='snow'?snowState():({chapter:0,term:1,history:'Completed',item:'glasses',equipped:'classic',owned:[],gems:200,pickup:'main',rating:0,op:0,declined:[],trip:'',offline:false,bag:{0:1,2:2},order:{bag:{0:1,2:2},delivery:'standard'},product:0,delivery:'standard',saved:[],query:''});
 let state = initial();
 const grid = document.createElement('div');
 grid.className = 'flow-groups';
@@ -253,7 +293,14 @@ function render() {
     phone.querySelector('.app-next').textContent=action;
     phone.querySelector('p').textContent=note;
   });
-  if (key==='kelapa') filterCollection();
+  if (key==='kelapa') {
+    filterCollection();
+    const units=Object.values(state.bag).reduce((a,b)=>a+b,0);
+    grid.querySelectorAll('.app-bar [data-go="2"]:last-child').forEach(button=>{
+      button.dataset.count=units||'';
+      button.setAttribute('aria-label',`Shopping bag, ${units} item${units===1?'':'s'}`);
+    });
+  }
   if (key==='snow') snowFields(grid,state,render);
   if (key==='tow') {
     for (const i of [1,2]) phones[i].querySelector('.app').classList.toggle('east',state.pickup==='east');
@@ -311,15 +358,23 @@ grid.addEventListener('click',event=>{
     return visit(0);
   }
   if (button.matches('.app-next')) {
-    if (key==='kelapa' && !i && state.product!==Number(data.product)) {
-      state.product=Number(data.product);
-      state.qty=1;
+    if (key==='kelapa' && !i && state.product!==Number(data.product)) state.product=Number(data.product);
+    if (key==='kelapa' && i===1 && !state.bag[state.product]) state.bag[state.product]=1;
+    if (key==='kelapa' && (i===2 || i===3) && !Object.keys(state.bag).length) return visit(0);
+    if (key==='kelapa' && i===3) {
+      state.order={bag:{...state.bag},delivery:state.delivery};
+      state.bag={};
     }
     return advance(i);
   }
   if ('go' in data) return visit(Number(data.go));
+  const refuse = ()=>{
+    const free=[0,1,2].filter(n=>!state.declined.includes(n));
+    const now=free.includes(state.op)?state.op:free[0];
+    if (now!==undefined) state.declined=[...state.declined,now];
+  };
   if ('decline' in data) {
-    state.retry=true;
+    refuse();
     return visit(3);
   }
   const index = [...phone.querySelectorAll('button')].indexOf(button);
@@ -332,14 +387,18 @@ grid.addEventListener('click',event=>{
   }
   if (data.field) {
     state[data.field]=typeof state[data.field]==='number'?Number(data.value):data.value;
-    if (data.field==='product') state.qty=1;
   }
-  if (data.change) state.qty+=Number(data.change);
+  if (data.bag) {
+    const qty=state.bag[data.bag]+Number(data.change);
+    if (qty) state.bag[data.bag]=qty; else delete state.bag[data.bag];
+  }
+  if (data.trip) state.trip=state.trip===data.trip?'':data.trip;
+  if ('offline' in data) state.offline=!state.offline;
   if (data.rate) {
     state.rating=Number(data.rate);
     state.history='Completed';
   }
-  if ('retry' in data) state.retry=true;
+  if ('retry' in data) refuse();
   render();
   if (key==='quest' && (data.field==='item'||'zoomLook' in data) && !document.documentElement.classList.contains('still')) {
     phone.querySelector('.try-on .student').animate([{opacity:.65,translate:'0 5px'},{opacity:1,translate:'0 0'}],{duration:200});

@@ -74,6 +74,19 @@
         <details><summary>Could rewards make a difficult term worse?</summary><p>I’d test this risk first. I’d compare the grade report with and without rewards after a hypothetical disappointing term. I’d check whether students can explain what happened and name a next step.</p></details>
       </div>
     </section>
+    <section class="solve" id="solution" aria-labelledby="solution-title">
+      <small>Problem to solution</small>
+      <h2 id="solution-title">4 problems, solved one step at a time</h2>
+      <ol class="solve-steps"><li><div><small>Problem</small><p>A withdrawal and a failing grade both earn 0 XP.</p></div><div><small>What I decided</small><p>The grade letter stays beside the XP on every row.</p></div><div><small>On screen</small><p>W has a dashed badge and F has a red one. A key under the report explains both.</p><a class="text-link" href="#screen-2">Open the grade report ↓</a></div></li><li><div><small>Problem</small><p>1 XP total can hide a difficult term.</p></div><div><small>What I decided</small><p>Each term shows its own total.</p></div><div><small>On screen</small><p>A student can compare terms without adding up the rows.</p><a class="text-link" href="#screen-2">Open the grade report ↓</a></div></li><li><div><small>Problem</small><p>Game rewards can pull attention away from grades.</p></div><div><small>What I decided</small><p>XP tracks grades and gems pay for avatar items. The 2 never mix.</p></div><div><small>On screen</small><p>The grade report opens from the home screen. A student can skip the wardrobe.</p><a class="text-link" href="#screen-1">Open the home screen ↓</a></div></li><li><div><small>Problem</small><p>Buying an avatar item says nothing about learning.</p></div><div><small>What I decided</small><p>I don’t count purchases as a sign of progress.</p></div><div><small>On screen</small><p>I’d measure what a student does after a difficult term, such as retaking a course.</p><a class="text-link" href="#screen-4">Open the wardrobe ↓</a></div></li></ol>
+      <figure class="hard-term">
+        <figcaption><small>Sample · A difficult term</small><b>How the grade report would show it</b></figcaption>
+        <table><thead><tr><th scope="col">Course</th><th scope="col">Grade</th><th scope="col">XP</th></tr></thead>
+        <tbody><tr><th scope="row">Database Systems</th><td><i>B</i></td><td>30</td></tr><tr><th scope="row">Statistics</th><td><i>C+</i></td><td>20</td></tr><tr><th scope="row">Data Structures</th><td><i class="w">W</i></td><td>0</td></tr><tr><th scope="row">Calculus 2</th><td><i class="f">F</i></td><td>0</td></tr></tbody>
+        <tfoot><tr><th scope="row">Term total</th><td></td><td>50 XP</td></tr></tfoot></table>
+        <p>Both bottom rows earn 0 XP. The grade column shows that 1 course was withdrawn and 1 was failed.</p>
+      </figure>
+      <p class="sheet-note">The difficult term is sample data, not a real record. The walkthrough shows a strong record, so it never reaches a W or an F. I haven’t tested what students do after a disappointing term.</p>
+    </section>
     <section class="project-story" id="story">
       <small>VMS D’Code Hackathon / 2 to 3 September 2023</small>
       <h2>I organized grades by academic year</h2>

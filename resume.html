@@ -47,6 +47,10 @@
       nav a:first-child:is(:hover,:focus-visible) b{max-width:2.7em}
       nav a:first-child:is(:hover,:focus-visible) span+span{margin-left:.24em}
       nav a:first-child i{font-style:normal;color:#9683d6}
+      nav a:first-child{margin-right:auto}
+      nav a.site{padding:0 10px;font-weight:500}
+      nav a.site:hover{text-decoration:underline;text-underline-offset:5px}
+      @media(max-width:560px){nav a.site{display:none}}
       nav a:last-child{background:#ffb9ad;border:1px solid #1e1e1e;padding:0 20px;border-radius:100px;transition:background .2s}
       nav a:last-child:hover{background:#ff9d8d}
       a{text-underline-offset:4px;text-decoration-thickness:1px}
@@ -70,7 +74,7 @@
   </style>
 </head>
 <body>
-  <nav><a href="./"><img src="hein.webp" alt="" width="60" height="68"><span>h<b>ein</b></span> <span>t<b>hant</b></span><i aria-hidden="true">.</i><span class="sr">, home</span></a><a href="Hein-Thant-Resume.pdf" download>Download PDF ↓</a></nav>
+  <nav><a href="./"><img src="hein.webp" alt="" width="60" height="68"><span>h<b>ein</b></span> <span>t<b>hant</b></span><i aria-hidden="true">.</i><span class="sr">, home</span></a><a class="site" href="./#work">Work</a><a class="site" href="./#skills">Skills</a><a class="site" href="./#about">About</a><a href="Hein-Thant-Resume.pdf" download>Download PDF ↓</a></nav>
   <main>
   <h1>Hein Thant</h1>
   <strong>AI UX UI Designer</strong>
