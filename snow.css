@@ -112,8 +112,8 @@
 .rank-hint{font-weight:600;color:#526778;font-size:4cqw}
 .rank-hint span:last-child,.rank-list b{text-align:right}
 .snow .rank-list button{width:100%;background:white;border-radius:0;border-top:1px solid #e4ebef;color:#112c39;font-size:4.65cqw;min-height:15cqw;font-weight:600}
-.rank-list button span:first-child{color:#526778;padding-left:3cqw}
-.rank-list button span:last-child{text-align:right;font:6cqw Arial;color:#668190}
+.rank-list button>span:first-child{color:#526778;padding-left:3cqw}
+.rank-list button>span:last-child{text-align:right;font:6cqw Arial;color:#668190}
 .snow .rank-list .mine,.snow .rank-list button:hover{background:#e3f6fc;border-radius:2cqw}
 .snow .rank-list .found:not(.mine){background:#e3f6fc;box-shadow:inset 3px 0 #12597a}
 .snow .rank-list+.paging{color:#456174;font-size:4cqw}

@@ -7,6 +7,7 @@
   <link rel="canonical" href="https://heian2704.github.io/au-quest.html">
   <meta name="description" content="I led interface and reward design for AU Quest, our winning 2-day hackathon project. Students read grades by term and can ignore the game rewards.">
   <meta property="og:title" content="AU Quest | Hein Thant">
+  <meta property="og:site_name" content="Hein Thant">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://heian2704.github.io/au-quest.html">
   <meta property="og:description" content="I led interface and reward design for AU Quest, our winning 2-day hackathon project. Students read grades by term and can ignore the game rewards.">
@@ -21,7 +22,7 @@
 </head>
 <body>
   <header><nav class="wrap">
-    <a class="brand" href="./" aria-label="Hein Thant, home"><img src="hein.webp" alt="" width="52" height="66"><span>h<b>ein</b></span><span>t<b>hant</b></span><i aria-hidden="true">.</i></a>
+    <a class="brand" href="./"><img src="hein.webp" alt="" width="52" height="66"><span>h<b>ein</b></span> <span>t<b>hant</b></span><i aria-hidden="true">.</i><span class="sr">, home</span></a>
     <a href="./#work">All work</a>
     <a class="button" href="mailto:heinthant2704@gmail.com">Email me</a>
   </nav></header>
@@ -30,15 +31,15 @@
       <div class="front-copy">
     <small>04 / 06 · Higher education · Student motivation</small>
     <h1>AU Quest<span>.</span></h1>
-    <p>I led interface and reward design for our winning 2-day hackathon project. Students can read their grades by term and ignore the game rewards.</p>
+    <p>I led interface and reward design for our winning 2-day hackathon project. In the prototype, students read their grades by term and can ignore the game rewards.</p>
     <div class="role"><b>VMS D’Code Hackathon winner</b> Lead UX/UI and game system design · September 2023</div>
     <div class="story-links"><a class="button" href="#full-flow">Try the walkthrough ↓</a><a href="#grades">See all 4 terms ↓</a><a href="#evaluation">Read the result and next test ↓</a></div>
       </div>
       <div class="front-art">
         <div class="plates">
-          <a data-label="Home" href="#screen-1"><img src="screens/plate-au-quest-1.webp" alt="AU Quest home screen with a chapter for each year."></a>
-          <a data-label="Edit avatar" href="#screen-4"><img src="screens/plate-au-quest-4.webp" alt="Edit avatar screen with glasses selected and the gem balance shown."></a>
-          <a data-label="Review look" href="#screen-5"><img src="screens/plate-au-quest-5.webp" alt="Review look screen showing the price of the glasses and the remaining gem balance."></a>
+          <a data-label="Home" href="#screen-1"><img src="screens/plate-au-quest-1.webp" alt="AU Quest home screen with a chapter for each year." width="540" height="1193"></a>
+          <a data-label="Edit avatar" href="#screen-4"><img src="screens/plate-au-quest-4.webp" alt="Edit avatar screen with glasses selected and the gem balance shown." width="540" height="1193"></a>
+          <a data-label="Review look" href="#screen-5"><img src="screens/plate-au-quest-5.webp" alt="Review look screen showing the price of the glasses and the remaining gem balance." width="540" height="1193"></a>
         </div>
       </div>
     </div>
@@ -46,21 +47,21 @@
       <h2 id="summary-title">The short version <span>30-second read</span></h2>
       <div><h3>Problem</h3><p>At a 2-day hackathon on student motivation, I focused on one moment: the day grades come out.</p></div>
       <div><h3>My role</h3><p>Lead UX/UI and game system design, September 2023.</p></div>
-      <div><h3>What I did</h3><p>I designed the grade report and the rules that turn grades into XP. Grades stay beside XP, so a failure and a withdrawal don’t look the same.</p></div>
+      <div><h3>What I did</h3><p>I designed the grade report and the rules that turn grades into experience points (XP). Each grade stays visible beside its XP, so a failure and a withdrawal don’t look the same.</p></div>
       <div><h3>Result</h3><p>We won the VMS D’Code Hackathon. We still don’t know whether XP helps students reflect or makes a disappointing grade feel worse.</p></div>
     </section>
     <section class="dossier" id="details" aria-labelledby="details-title">
       <small>Project details</small>
       <h2 id="details-title">How 2 days at a hackathon ran</h2>
       <dl class="sheet-facts"><div><dt>Role</dt><dd>Lead UX/UI and game system design</dd></div><div><dt>Time</dt><dd>2 days, 2 to 3 September 2023</dd></div><div><dt>Tools</dt><dd>Figma</dd></div><div><dt>Status</dt><dd>Hackathon winner, prototype only</dd></div><div><dt>Evidence</dt><dd>Not tested with students</dd></div></dl>
-      <ol class="sheet-steps"><li><b>Pick one moment</b><p>The theme was student motivation. I picked the day grades come out.</p></li><li><b>Look at references</b><p>I took cues from AU Spark and from Snapchat avatars.</p></li><li><b>Write the rules</b><p>I wrote how grades turn into XP and how gems pay for avatar items.</p></li><li><b>Design the screens</b><p>I designed the grade report, the avatar and the shop in Figma.</p></li><li><b>Present</b><p>We presented the prototype and won the VMS D’Code Hackathon.</p></li></ol>
+      <ol class="sheet-steps"><li><b>Pick one moment</b><p>The theme was student motivation. I picked the day grades come out.</p></li><li><b>Look at references</b><p>I took cues from AU Spark, the university’s app, and from Snapchat avatars.</p></li><li><b>Write the rules</b><p>I wrote how grades turn into XP and how gems pay for avatar items.</p></li><li><b>Design the screens</b><p>I designed the grade report, the avatar and the shop in Figma.</p></li><li><b>Present</b><p>We presented the prototype and won the VMS D’Code Hackathon.</p></li></ol>
       <p class="sheet-note">The walkthrough on this page is a later rebuild with a sample student record.</p>
     </section>
     <section class="decision" id="decision">
       <div>
-        <small>Decision</small>
-        <h2>Grades stay separate from XP</h2>
-        <p>I kept a grade column beside the experience points (XP). XP makes progress easy to compare, but it hides why a course earned 0 XP. The game never replaces the academic record.</p>
+        <small>Key decision</small>
+        <h2>Each grade stays visible beside its XP</h2>
+        <p>I kept a grade column beside the XP column. XP makes progress easy to compare, but it hides why a course earned 0 XP. The game never replaces the academic record.</p>
         <a class="text-link" href="#process">See the scoring rules ↓</a>
       </div>
       <div class="trace">
@@ -76,11 +77,11 @@
     <section class="project-story" id="story">
       <small>VMS D’Code Hackathon / 2 to 3 September 2023</small>
       <h2>I organized grades by academic year</h2>
-      <p>We had 2 days to explore student motivation. I narrowed the task to the moment grades come out: a student compares 2 terms and picks a subject to work on next.</p>
-      <p>I mapped the path from the grade report to a course and designed the rules that turn grades into XP. The walkthrough below extends our hackathon prototype with a sample academic record and a wardrobe checkout.</p>
+      <p>We had 2 days to explore student motivation. I narrowed the task to the moment grades come out: a student compares 2 terms and decides what to work on next.</p>
+      <p>I designed the grade report and wrote the rules that turn grades into XP. The walkthrough below extends our hackathon prototype with a sample academic record and a wardrobe checkout.</p>
       <h3>The year stays beside the chapter number</h3>
-      <p>We called each year a chapter to fit the game. With the year next to the chapter number, students can find a familiar term, such as the second semester of 2022, without learning our naming system first.</p>
-      <a class="text-link" href="#lessons">See how I separated grades from rewards ↓</a>
+      <p>We called each year a chapter to fit the game. With the year next to the chapter number, students can find a familiar term, such as Term 2 of 2022, without learning our naming system first.</p>
+      <a class="text-link" href="#lessons">See how students can skip the rewards ↓</a>
     </section>
     <section class="design-evidence" aria-label="Hackathon design strategy">
       <div><small>Hackathon pitch / Game design</small>
@@ -92,7 +93,7 @@
     </section>
     <section class="brief" id="process">
       <div><small>Game system / Scoring rules</small><h2>I inferred the sample grades from XP</h2>
-        <p>For the walkthrough, I worked backward from the available XP. That works for 40 XP, which maps only to A−. A real integration would need the university’s grade for every course, especially when the XP is 0.</p>
+        <p>For the walkthrough, I worked backward from each course’s XP. That works for every value except 0 XP, which can mean an F or a W. A real integration would need the university’s grade for every course.</p>
       </div>
       <div><table class="points"><caption>Grade to XP conversion</caption>
         <thead><tr><th>Grade</th><th>XP</th><th>Grade</th><th>XP</th></tr></thead>
@@ -108,14 +109,14 @@
       <p>A return visit to the wardrobe only tells me a student opened it again. It can’t tell me whether they understood a grade, enjoyed the game or changed how they studied.</p>
     </section>
     <section class="verdict" id="evaluation"><small>Result / Next test</small><h2>Can a student act on a difficult result?</h2>
-      <p>The hackathon win recognized our concept. We still don’t know whether XP helps students reflect or makes a disappointing grade feel worse.</p>
+      <p>The hackathon win recognized our concept. It doesn’t show whether students would use the grade report the way I intended.</p>
       <p>I’d compare the same grades in AU Quest and in a plain report. I’d check whether students can find a change between terms, tell a withdrawal from a failure and explain a next step without help. If XP hides the grade, I’d try hiding XP by default.</p>
-      <p>For longer-term value, I’d follow up on the study plans students chose. Comparing later grades would also need to account for earlier performance and course difficulty.</p>
+      <p>For longer-term value, I’d ask students later what they changed in how they study. Comparing later grades would also need to account for earlier performance and course difficulty.</p>
     </section>
     <section class="flow-board quest" id="full-flow" data-journey="quest">
       <small>Interactive walkthrough · Sample student</small>
       <h2>Follow one student across 4 terms</h2>
-      <p>Compare English 1 and English 2 in the first year. Then open the second year to see which courses are still in progress. The profile and wardrobe show how the rewards work.</p>
+      <p>Compare English 1 and English 2 in the first year. Then open the second year to see which courses are still in progress. The profile and wardrobe show how the rewards work. This is a later rebuild. It hasn’t been tested with students.</p>
     </section>
     <section class="ask" id="questions" aria-labelledby="questions-title">
       <small>For your interview</small>
@@ -195,9 +196,9 @@
     <div class="elsewhere"><small>Elsewhere</small>
       <a href="https://www.linkedin.com/in/hein-thant-8a1a3a262/"><i aria-hidden="true">in</i><b>LinkedIn</b><span aria-hidden="true">↗</span></a>
       <a href="https://github.com/heian2704"><i aria-hidden="true">gh</i><b>GitHub</b><span aria-hidden="true">↗</span></a>
-      <a href="resume.html"><i aria-hidden="true">cv</i><b>Résumé</b><span aria-hidden="true">→</span></a>
+      <a href="mailto:heinthant2704@gmail.com"><i aria-hidden="true">@</i><b>Email</b><span aria-hidden="true">↗</span></a>
     </div>
-    <p class="foot-end"><span>© 2026 Hein Thant</span><span class="sign">thanks for stopping by</span><span>Designed and built in Bangkok · <time id="bangkok"></time></span></p>
+    <p class="foot-end"><span>© 2026 Hein Thant</span><span class="sign">thanks for stopping by</span><span>Designed and built in Bangkok<time id="bangkok"></time></span></p>
   </div></footer>
 </body>
 </html>

@@ -69,14 +69,14 @@ const roleTabs=role=>`<div class="roles">${['Host','Player'].map(r=>btn(`role:${
 function clock(s,k,host) {
   const active=s.running===k;
   const message=s.notes[k]||`It’s time to <em>${k?'sell':'create'}</em> a snowflake.`;
-  return `<div class="clock-head"><span>${k?'Shop round':`Round ${s.round} / ${s.rounds}`}</span>${link(14,'Ranks')}${k?link(host?6:13,'Shop'):link(host?3:10,'Teams')}</div>
-    <div class="dial" role="timer" data-dial="${k}"><b>${time(s.seconds[k])}</b><span>Min</span><span>Sec</span></div>
+  return `<div class="clock-head"><span>${k?'Shop round':`Round ${s.round} of ${s.rounds}`}</span>${link(14,'Ranks')}${k?link(host?6:13,'Shop'):link(host?3:10,'Teams')}</div>
+    <div class="dial" role="timer" data-dial="${k}"><b>${time(s.seconds[k])}</b><span aria-hidden="true">Min</span><span aria-hidden="true">Sec</span></div>
     ${image(k?'booth':'snowman')}
     ${host?`<div class="adjust">${btn(`less:${k}`,'−','aria-label="Subtract one minute"')}${btn(`pause:${k}`,active?'Ⅱ Pause':s.seconds[k]?'▶ Start':'Restart')}${btn(`more:${k}`,'+','aria-label="Add one minute"')}</div>
     <div class="minute">Adjust by one minute</div>
     <label class="send-note">Message to teams<span><input data-draft="${k}" maxlength="36" placeholder="${s.notes[k]?'Message sent':'Write a message'}">${btn(`send:${k}`,'Send')}</span></label>
     ${!k && s.confirm?btn('cancel','Keep crafting'):''}`:
-    `<div class="callout" aria-live="polite">${message}</div><div class="phase">${!s.seconds[k]?'Time’s up':active?'Clock running':'Waiting for host'}</div>`}`;
+    `<div class="callout" aria-live="polite">${message}</div><div class="phase">${!s.seconds[k]?'Time’s up':active?'Timer running':'Waiting for host'}</div>`}`;
 }
 function pending(order) {
   return !!(order && (pendingPhotos(order)||(order.spent&&!order.collected)));
@@ -99,7 +99,7 @@ function transfer(s) {
     const ids=all?Array.from({length:s.count},(_,i)=>i+1):waiting;
     const rows=ids.map(n=>{
       const o=s.orders[n],count=pendingPhotos(o),pickup=o?.spent&&!o.collected;
-      const status=count?`${count} photo${count===1?'':'s'}${pickup?' + pickup':''}`:pickup?'Pickup ready':o?.paid?'Paid':'No requests';
+      const status=count?`${count} photo${count===1?'':'s'}${pickup?' + pickup':''}`:pickup?'Ready for pickup':o?.paid?'Paid':'No requests';
       const first=count?selectedPhoto(o,-1):0;
       return btn(`recipient:${n}`,`${count?picture(o.photos[first],first):image('room-logo')}<span>${team(n)}<small>${status}</small></span><b>›</b>`,`data-queue-id="${n}"`);
     }).join('');
@@ -111,7 +111,7 @@ function transfer(s) {
   const pickup=order.spent&&!order.collected;
   const items=(order.pickup||order.items).map((n,i)=>n?`${supplies[i][0]} × ${n}`:'').filter(Boolean).join(' · ');
   const head=`<div class="transfer-head"><div><b>${team(id)}</b><span>${money(wallet)}</span></div>
-    ${btn('history','History')}${btn('queue',`Queue <b>${waiting.length}</b>`, 'aria-label="Open team queue"')}</div>`;
+    ${btn('history','History')}${btn('queue',`Queue <b>${waiting.length}</b>`,`aria-label="Queue ${waiting.length}, open team queue"`)}</div>`;
   const photo=current?btn('inspect',`${flake}<span>${index+1} / ${order.photos.length} · Enlarge</span>`,'class="flake-photo"')+strip(order,index):'';
   const notice=`<div class="pickup-note" role="status">${pickup?`<div><b>Ready for pickup</b><span>${items}</span></div>${btn('collect','Confirm pickup')}`:
     order.spent?`<div><b>✓ Collected</b><span>${items}</span></div>`:'No supplies to collect'}</div>`;
@@ -129,7 +129,7 @@ function roster(s,mode) {
   return `<div class="line"><b>Team list</b><select data-jump aria-label="Find team">${ids.map(n=>`<option value="${n}" ${n===s.team?'selected':''}>${team(n)}</option>`).join('')}</select></div>
     <div class="teams ${mode}">${ids.slice(start,start+size).map(id=>{
       const selected=id===s.team && (mode!=='join'||s.joined);
-      const title=mode==='join'?(selected?'Leave':'Join'):mode==='shop'?(pending(s.orders[id])?'<i class="queue-dot" aria-label="Waiting"></i>':''):`Code ${pad(id)}`;
+      const title=mode==='join'?(selected?'Leave':'Join'):mode==='shop'?(pending(s.orders[id])?'<i class="queue-dot" role="img" aria-label="Waiting"></i>':''):`Code ${pad(id)}`;
       return btn(`${mode}:${id}`,`<span>${team(id)}<b>${title}</b></span><span>${mode==='shop'?'':mode==='join'&&selected?text(s.player||'Player'):'Wallet'}<b>${money(balance(s,id))}</b></span>`,`aria-pressed="${selected}"`);
     }).join('')}</div>
     ${s.count>size?`<div class="paging">${btn(`page:${start-size}`,'←',`aria-label="Previous teams" ${start?'':'disabled'}`)}${start+1} to ${Math.min(start+size,s.count)} of ${s.count}${btn(`page:${start+size}`,'→',`aria-label="Next teams" ${start+size>=s.count?'disabled':''}`)}</div>`:''}`;
@@ -139,8 +139,8 @@ function ranking(s) {
   const {list,mine,position,waiting}=standings(s),order=account(s);
   const pages=Math.ceil(s.count/rankSize),start=s.rankPage*rankSize;
   const tile=({id,rank,total})=>btn(`gallery:${id}`,
-    `<span>${waiting?'·':rank}</span><span>${team(id)}</span><b>${total}</b><span aria-hidden="true">›</span>`,
-    `class="${id===s.team?'mine':''} ${id===s.rankTarget?'found':''}" aria-label="Open ${team(id)} gallery, ${waiting?'unranked':'rank '+rank}, ${money(total)}${id===s.team?', your team':''}"`);
+    `<span>${waiting?'<span class="sr">Unranked</span>·':'<span class="sr">Rank </span>'+rank}</span> <span>${team(id)}</span> <b>${total}<span class="sr"> ${total===1?'token':'tokens'}${id===s.team?', your team':''}, open gallery</span></b><span aria-hidden="true">›</span>`,
+    `class="${id===s.team?'mine':''} ${id===s.rankTarget?'found':''}"`);
   return `<details class="rank-summary">
       <summary><span>${team(s.team)}<small>${position}</small></span><b>${money(mine.total)}</b></summary>
       <div>${s.budget} start − ${order.spent} spent + ${order.paid} earned</div>
@@ -165,7 +165,7 @@ function results(s) {
   const {mine,position}=standings(s),order=account(s);
   return `<div class="round-hero">${image('room-logo')}<span>Round ${s.round} of ${s.rounds}</span><b>${money(mine.total)}</b><span>${team(s.team)} · ${position}</span></div>
     <div class="round-ledger">${line('Starting balance',s.budget)}${line('Supplies',order.spent?'−'+order.spent:0)}${line('Snowflake awards',order.paid?'+'+order.paid:0)}</div>
-    ${link(14,'View leaderboard ›')}`;
+    ${link(14,'View leaderboard')}`;
 }
 function uploadScreen(s,order) {
   const draft=order.draft??=[],sent=order.sent;
@@ -195,7 +195,7 @@ export function snow(s) {
   const room=`<div class="room-fields"><label>Room code<input data-room="code" inputmode="numeric" maxlength="4" placeholder="0123"></label>
     <label>Your name<input data-room="player" maxlength="18" placeholder="Enter your name"></label><span role="status">${s.error||'Sample code: 0123'}</span></div>`;
   const inventory=host=>`<div class="inventory">${supplies.map(([name,icon,price],i)=>`<div>${image(icon+'-cutout')}<b>${name}</b>${s.stock[i]} left
-    ${host?`<input aria-label="${name} stock" type="number" data-setting="stock${i}" min="0" max="999" value="${s.stock[i]}">`:btn(`buy:${i}`,`Buy · ${price}`,`${!s.stock[i]||wallet<price?'disabled':''} aria-label="Buy ${name} for ${money(price)}"`)}</div>`).join('')}</div>`;
+    ${host?`<input aria-label="${name} stock" type="number" data-setting="stock${i}" min="0" max="999" value="${s.stock[i]}">`:btn(`buy:${i}`,`Buy · ${price}`,`${!s.stock[i]||wallet<price?'disabled':''} aria-label="Buy · ${money(price)}, ${name}"`)}</div>`).join('')}</div>`;
   const receipt=(order.pickup||order.items).map((n,i)=>n?`${supplies[i][0]} × ${n}`:'').filter(Boolean).join(' · ');
   const summary=line(team(s.team),money(wallet));
   const flake=image('paper-flake','Paper snowflake held up for review');
@@ -205,26 +205,26 @@ export function snow(s) {
     ['Choose a role',s.role?`Join as ${s.role.toLowerCase()}`:'Select a role',logo+roleTabs(s.role),'Choosing a role determines which controls appear after joining.'],
     ['Settings','Confirm',`<div class="setup">
       <div class="setup-heading"><b>Playground</b><span>Room code: 0123</span></div>
-      ${field('Playground Round','rounds',s.rounds,1,9)}
+      ${field('Playground round','rounds',s.rounds,1,9)}
       <b>Duration</b>
       ${field('Craft (min)','craft',s.duration[0]/60,1,60)}${field('Shop (min)','shop',s.duration[1]/60,1,60)}
-      <b>Team</b>${field('Team Number','count',s.count,2,100)}${field('Team Token','budget',s.budget,1,100)}
-      <b>Shop</b>${['Scissor','Paper','Pen'].map((name,i)=>field(name,'stock'+i,s.stock[i],0,999)).join('')}</div>`,'Use − or + for small changes, or tap a number to type it. Confirm to apply the settings or go back to discard them.'],
-    ['Room 0123',s.running===1?'Return to shop timer':s.running===0?'Return to craft timer':'Start playground',roster(s,'host')+link(2,'Edit settings'),'A team code and balance sit together. The number selector lets the host find any of 100 teams.'],
-    ['Snowflake',s.confirm?'Confirm shop round':'Switch to shop ›',clock(s,0,true),'The host can pause the clock, adjust time and send instructions. A second tap confirms the switch to trading.'],
+      <b>Team</b>${field('Team number','count',s.count,2,100)}${field('Team token','budget',s.budget,1,100)}
+      <b>Shop</b>${['Scissors','Paper','Pencil'].map((name,i)=>field(name,'stock'+i,s.stock[i],0,999)).join('')}</div>`,'Use − or + for small changes, or tap a number to type it. Confirm to apply the settings or go back to discard them.'],
+    ['Room 0123',s.running===1?'Return to shop timer':s.running===0?'Return to craft timer':'Start playground',roster(s,'host')+link(2,'Edit settings'),'Each team shows its code and balance. The team selector jumps to any team in the room.'],
+    ['Snowflake',s.confirm?'Confirm shop round':'Switch to shop ›',clock(s,0,true),'The host can pause the timer, adjust time and send instructions. A second tap confirms the switch to trading.'],
     ['Snowflake','Open shop',clock(s,1,true),'The shop illustration replaces the snowman when trading starts. The host can still adjust time and send a message.'],
     ['Shop',`View ${team(s.team)}`,'<b>Items</b>'+inventory(true)+roster(s,'shop'),'The host checks stock against physical supplies and picks the team at the counter.'],
     transfer(s),
     ['Join a room','Join a room',logo+roleTabs('Player')+room,'A player enters a room code and a name. The sample details can be edited.'],
     ['Enter room','Join a room',logo+roleTabs('Player')+room.replaceAll('data-room="','data-room="blank'),'A missing code or name is flagged before the player enters the lobby.'],
     ['Room 0123',s.joined?`Continue as ${team(s.team)}`:'Choose a team',roster(s,'join')+'<div class="phase">Waiting for the host to start</div>','Join or leave a team before the timer begins. The selected team follows the player into the shop.'],
-    ['Snowflake','View shop round',clock(s,0,false),'A large countdown and the snowman tell players when to fold. The host’s message appears below.'],
+    ['Snowflake','View shop round',clock(s,0,false),'A large timer and the snowman tell players when to fold. The host’s message appears below.'],
     ['Snowflake','Open shop',clock(s,1,false),'Players see the same shop timer as the host. A different illustration signals the new task.'],
     s.playerHistory?['Transactions','Back to shop',ledger(s,s.team,order),'Check the balance after every purchase and award.']:
     ['Team shop','Upload photos',summary+'<b>Buy supplies · tokens</b>'+inventory(false)+`<div class="line"><b>Snowflakes</b>${link(15,'Gallery')}</div>`+(order.photos.length?picture(order.photos.at(-1),order.photos.length-1):flake)+`<div class="line"><b>Notifications</b>${btn('history','History')}</div>`+banner,'Buy supplies, then open Upload photos to send finished snowflakes to the host.'],
     ['Leaderboard','View my gallery',ranking(s),'Tap your balance to see the calculation. Select any row to open the team’s gallery. Equal balances share a rank.'],
     ['Gallery',s.zoom?'Close photo':'View my results',gallery(s,flake),'Enlarge the sample photo or switch teams to check submission status without changing your wallet.'],
-    ['Round results',s.confirmRound?'Confirm reset':s.round<s.rounds?'Start next round':'Restart game',s.confirmRound?`<div class="round-check"><b>Reset team balances?</b>Starting ${s.round<s.rounds?'the next round':'a new game'} resets balances. Previous transactions remain in History until the game restarts.${btn('cancelReset','Keep results')}</div>`:results(s),'Check your balance against supply costs and the host’s award before moving on.'],
+    ['Round results',s.confirmRound?'Confirm reset':s.round<s.rounds?'Start next round':'Restart game',s.confirmRound?`<div class="round-check"><b>Reset team balances?</b>Starting ${s.round<s.rounds?'the next round':'a new game'} resets balances. Previous transactions remain in History until the game restarts.${btn('cancelReset','Keep results')}</div>`:results(s),'Check your balance against supply costs and the host’s awards before moving on.'],
     uploadScreen(s,order)
   ];
 }
@@ -420,7 +420,7 @@ export function snowAction({button,i,state:s,grid,visit:show,render}) {
         const values=Object.fromEntries([...button.closest('.app').querySelectorAll('[data-setting]')].map(input=>[input.dataset.setting,Number(input.value)]));
         if(values.budget!==s.budget && s.traded){
           const budget=grid.querySelector('[data-setting=budget]');
-          budget.setCustomValidity('Start a new round before changing the budget after a trade.');
+          budget.setCustomValidity('A trade is already recorded. Start a new round to change the budget.');
           budget.reportValidity();
           return;
         }

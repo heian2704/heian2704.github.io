@@ -7,6 +7,7 @@
   <link rel="canonical" href="https://heian2704.github.io/onboarding.html">
   <meta name="description" content="I designed and built a 13-screen Storybook prototype that guides SalesMind customers through their first AI sales campaign.">
   <meta property="og:title" content="SalesMind onboarding | Hein Thant">
+  <meta property="og:site_name" content="Hein Thant">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://heian2704.github.io/onboarding.html">
   <meta property="og:description" content="I designed and built a 13-screen Storybook prototype that guides SalesMind customers through their first AI sales campaign.">
@@ -23,7 +24,7 @@
 </head>
 <body>
   <header><nav class="wrap">
-    <a class="brand" href="./" aria-label="Hein Thant, home"><img src="hein.webp" alt="" width="52" height="66"><span>h<b>ein</b></span><span>t<b>hant</b></span><i aria-hidden="true">.</i></a>
+    <a class="brand" href="./"><img src="hein.webp" alt="" width="52" height="66"><span>h<b>ein</b></span> <span>t<b>hant</b></span><i aria-hidden="true">.</i><span class="sr">, home</span></a>
     <a href="./#work">All work</a>
     <a class="button" href="mailto:heinthant2704@gmail.com">Email me</a>
   </nav></header>
@@ -35,7 +36,7 @@
     <p>A team member used to set up each customer’s first AI sales campaign by asking questions on a call. I designed and built a 13-screen prototype so customers can set it up themselves and check the agent’s work before it acts.</p>
     <div class="project-meta">
       <span>My role: UX/UI design and front-end prototyping</span>
-      <a href="#before">See what changed ↓</a><a href="#screens">See all 13 screens ↓</a>
+      <a href="#before">Compare the call and the prototype ↓</a><a href="#screens">See all 13 screens ↓</a>
     </div>
       </div>
       <div class="front-art">
@@ -46,19 +47,19 @@
     <section class="snapshot" id="summary" aria-labelledby="summary-title">
       <h2 id="summary-title">The short version <span>30-second read</span></h2>
       <div><h3>Problem</h3><p>A team member set up each first campaign by asking the customer questions on a call. The business wanted customers to do it themselves.</p></div>
-      <div><h3>My role</h3><p>UX/UI design and front-end prototyping. I designed and built all 13 screens in Storybook.</p></div>
+      <div><h3>My role</h3><p>UX/UI design and front-end prototyping. I designed the flow and built all 13 screens in Storybook. The campaign activity settings are an existing feature.</p></div>
       <div><h3>What I did</h3><p>I turned the call’s questions into 13 screens. Customers read a sample message and review 10 sample profiles before launch.</p></div>
-      <div><h3>Result</h3><p>I handed 13 screens to the front-end team. It has not been tested with customers, so I can’t claim fewer calls yet.</p></div>
+      <div><h3>Result</h3><p>I handed 13 screens to the front-end team. The prototype has not been tested with customers, so I can’t claim fewer calls yet.</p></div>
     </section>
     <section class="dossier" id="details" aria-labelledby="details-title">
       <small>Project details</small>
       <h2 id="details-title">How I turned a call into a prototype</h2>
       <dl class="sheet-facts"><div><dt>Role</dt><dd>UX/UI design and front-end prototyping</dd></div><div><dt>Time</dt><dd>June 2026</dd></div><div><dt>Tools</dt><dd>Storybook, React, TypeScript</dd></div><div><dt>Status</dt><dd>Prototype, handed to the front-end team</dd></div><div><dt>Evidence</dt><dd>Not tested with customers yet</dd></div></dl>
-      <ol class="sheet-steps"><li><b>List the questions</b><p>I listed what a team member asked on the setup call: the business, the tone of voice and the audience.</p></li><li><b>Group them</b><p>I grouped the questions into 4 phases: Business, Identity, Audience and Launch.</p></li><li><b>Design and build</b><p>I designed 13 screens and built them as React components in Storybook, with one shared state.</p></li><li><b>Check</b><p>I checked each screen in light and dark themes and ran automated accessibility checks on 130 examples.</p></li><li><b>Hand off</b><p>I handed the screens to the front-end team and wrote down what to measure first.</p></li></ol>
+      <ol class="sheet-steps"><li><b>List the questions</b><p>I listed what a team member asked on the setup call: the business, the tone of voice and the audience.</p></li><li><b>Group them</b><p>I grouped the questions into 4 phases: Business, Identity, Audience and Launch.</p></li><li><b>Design and build</b><p>I designed 13 screens and built them as React components in Storybook, with 1 shared state.</p></li><li><b>Check</b><p>I checked each screen in light and dark themes and ran automated accessibility checks on 130 examples.</p></li><li><b>Hand off</b><p>I handed the screens to the front-end team and wrote down what to measure first.</p></li></ol>
     </section>
     <section class="shift" id="before" aria-labelledby="before-title">
       <small>Before and after</small>
-      <h2 id="before-title">The setup call became 13 screens</h2>
+      <h2 id="before-title">From a setup call to 13 screens</h2>
       <div class="lanes">
         <article>
           <h3><span>Before</span>A team member sets it up</h3>
@@ -88,7 +89,7 @@
         <small>Key decision</small>
         <h2>Customers check samples before launch</h2>
         <p>I kept the sample message and the 10 sample profiles, even though they add steps before launch. A setting like “friendly” means something different to each person. A sample shows what the agent would write and who it would contact.</p>
-        <a class="text-link" href="#identity">See the sample screens ↓</a>
+        <a class="text-link" href="#identity">See the sample message screens ↓</a>
       </div>
       <div class="trace">
         <small>Prototype / What the customer checks</small>
@@ -97,15 +98,15 @@
           <li><span>Audience</span><b>10 sample profiles</b></li>
           <li><span>Launch</span><b>Recap of every choice</b></li>
         </ol>
-        <details><summary>What if a customer approves the wrong audience?</summary><p>A polished draft can still go to the wrong person. I’d test whether a customer who spots a poor match in the recap can go back to the audience, correct it and check the fix before launch. A self-service launch alone wouldn’t prove that.</p></details>
+        <details><summary>What if a customer approves the wrong audience?</summary><p>A well-written message can still go to the wrong person. I’d test whether a customer who spots a poor match in the recap can go back to the audience, correct it and check the fix before launch. A self-service launch alone wouldn’t prove that.</p></details>
       </div>
     </section>
     <section class="essay" id="brief">
       <small>Setup flow / 4 decisions</small>
       <h2>The customer makes 4 decisions during setup</h2>
       <div>
-        <p>I used the existing product to map 4 decisions: which business the agent represents, how it writes, whom it contacts and what it can do alone. I assumed a customer can recognize a bad prospect more easily than describe a perfect one.</p>
-        <p>I kept the sample prospects and replies even though they add steps before launch. Correcting a suggestion is easier than taking back a message. The business goal was to free up specialist time for customers who need help. Customers can still schedule a call at the end.</p>
+        <p>I used the existing product to map 4 decisions: which business the agent represents, how it writes, who it contacts and what it can do alone. I assumed a customer can recognize a bad prospect more easily than describe a perfect one.</p>
+        <p>Correcting a suggestion is easier than taking back a message. The business goal was to free up team members’ time for customers who need help.</p>
         <p><b>Prototype handoff:</b> I packaged 13 screens for the front-end team. I don’t know yet whether this approach reduces calls or helps customers launch safely.</p>
       </div>
     </section>
@@ -119,54 +120,54 @@
       <p>Open a screen to see it at full size. The screens are prototype captures with sample data.</p>
       <section class="phase" id="business">
         <small>01 / Business</small>
-        <h2>Setup starts with the company website.</h2>
+        <h2>Setup starts with the company website</h2>
         <p>A website gives the agent a starting point. I added a choice for customers who manage only part of a site or work under a parent brand. A customer without a website can still continue.</p>
         <div class="shots" data-start="0" data-count="1"></div>
       </section>
       <section class="phase" id="identity">
         <small>02 / Identity</small>
-        <h2>A sample message shows the tone of voice.</h2>
-        <p>I put the writing instructions beside a sample exchange. A setting like “friendly” means something different to each person. Customers can edit the instructions, regenerate the message and judge the result in context.</p>
+        <h2>A sample message shows the tone of voice</h2>
+        <p>I put the writing instructions beside a sample message. Customers can edit the instructions, regenerate the message and judge the result in context.</p>
         <div class="shots" data-start="1" data-count="4"></div>
       </section>
       <section class="phase" id="audience">
         <small>03 / Audience</small>
-        <h2>Customers review 10 sample profiles first.</h2>
+        <h2>Customers review 10 sample profiles first</h2>
         <p>I paired the persona editor with a review of 10 sample profiles. A job title alone can describe hundreds of different people. A specific role and work history make a mismatch easier to spot before anyone gets a message.</p>
         <div class="shots" data-start="5" data-count="3"></div>
       </section>
       <section class="phase" id="launch">
         <small>04 / Launch</small>
-        <h2>A recap shows every choice before launch.</h2>
-        <p>The campaign activity settings are an existing SalesMind feature, so I fitted them into the flow as they are. The recap shows the goal, audience and activity choices together before the campaign starts. Customers can still book a call at the end.</p>
+        <h2>A recap shows every choice before launch</h2>
+        <p>The campaign activity settings are an existing SalesMind feature, so I fitted them into the flow as they are. The recap shows every choice together before the campaign starts: the goal, the audience and the activities. Customers can still book a call at the end.</p>
         <div class="shots" data-start="8" data-count="5"></div>
       </section>
     </section>
     <section class="kit" id="build" aria-labelledby="build-title">
       <small>What I built</small>
-      <h2 id="build-title">One prototype, checked in 2 themes</h2>
+      <h2 id="build-title">1 prototype, checked in 2 themes</h2>
       <ul class="tally-row">
         <li><b data-count="13">13</b>screens in 4 phases</li>
         <li><b data-count="41">41</b>Storybook files for components and tokens</li>
-        <li><b data-count="130">130</b>examples checked for accessibility</li>
+        <li><b data-count="130">130</b>examples with automated accessibility checks</li>
         <li><b data-count="6">6</b>campaign goals, each with its own settings</li>
         <li><b data-count="2">2</b>themes, light and dark</li>
       </ul>
       <h3>Skills I used</h3>
       <ul class="chips">
-        <li>AI onboarding design</li><li>Interaction design</li><li>Prototyping in code</li><li>React and TypeScript</li><li>Storybook</li><li>Design tokens</li><li>Light and dark themes</li><li>Motion</li><li>Accessibility checks</li><li>Developer handoff</li>
+        <li>AI onboarding design</li><li>Interaction design</li><li>Prototyping in code</li><li>React and TypeScript</li><li>Storybook</li><li>Design tokens</li><li>Light and dark themes</li><li>Accessibility checks</li><li>Developer handoff</li>
       </ul>
     </section>
     <section class="essay" id="evaluation">
       <small>Prototype / Build and measure</small>
-      <h2>Why I built it in Storybook</h2>
+      <h2>Why I built it in Storybook, and what I’d measure</h2>
       <div>
-        <p>I built the prototype around shared state so the app team could change a persona, go back and check the result. Changing a persona affects what appears later in the campaign. I also documented the controls and their light and dark themes.</p>
+        <p>I built the prototype around shared state so the front-end team could change a persona, go back and check the result. Changing a persona affects what appears later in the campaign. I also documented the controls and their light and dark themes.</p>
         <p>I ran automated accessibility checks across 130 Storybook examples. I packaged the screens in the design system for the front-end team.</p>
         <h3>How I’d measure it</h3>
         <p>I’d give a new customer a campaign with 1 unsuitable prospect and a reply that needs approval. Before launch, I’d ask them to remove the prospect and predict which messages would go out automatically. If they can’t tell, I’d revise the recap before trying to shorten setup.</p>
-        <p>In a pilot, I’d compare the share of new accounts that launch without a call in their first week against the current process. I’d track specialist minutes per account, abandoned setups and audience corrections after launch. A drop in calls could also mean customers gave up.</p>
-        <a class="text-link" href="salesmind.html">See the SalesMind website project ↗</a>
+        <p>In a pilot, I’d compare the share of new accounts that launch without a call in their first week against the current process. I’d track team member minutes per account, abandoned setups and audience corrections after launch. A drop in calls could also mean customers gave up.</p>
+        <a class="text-link" href="salesmind.html">See the SalesMind website project →</a>
       </div>
     </section>
     <section class="ask" id="questions" aria-labelledby="questions-title">
@@ -182,7 +183,7 @@
   </main>
   <dialog aria-label="Storybook screen viewer">
     <div class="tools"><button class="theme" aria-pressed="false">Dark theme</button><button id="zoom">Zoom in</button><button id="close" autofocus>Close ×</button></div>
-    <div class="canvas" tabindex="0"><img alt=""></div>
+    <div class="canvas" tabindex="0"><img src="screens/setup-light-0.webp" alt="" width="1980" height="1377"></div>
     <div class="tools"><button id="previous" aria-label="Previous screen">←</button><span role="status"></span><button id="next" aria-label="Next screen">→</button></div>
   </dialog>
   <footer id="contact"><div class="wrap">
@@ -252,9 +253,9 @@
     <div class="elsewhere"><small>Elsewhere</small>
       <a href="https://www.linkedin.com/in/hein-thant-8a1a3a262/"><i aria-hidden="true">in</i><b>LinkedIn</b><span aria-hidden="true">↗</span></a>
       <a href="https://github.com/heian2704"><i aria-hidden="true">gh</i><b>GitHub</b><span aria-hidden="true">↗</span></a>
-      <a href="resume.html"><i aria-hidden="true">cv</i><b>Résumé</b><span aria-hidden="true">→</span></a>
+      <a href="mailto:heinthant2704@gmail.com"><i aria-hidden="true">@</i><b>Email</b><span aria-hidden="true">↗</span></a>
     </div>
-    <p class="foot-end"><span>© 2026 Hein Thant</span><span class="sign">thanks for stopping by</span><span>Designed and built in Bangkok · <time id="bangkok"></time></span></p>
+    <p class="foot-end"><span>© 2026 Hein Thant</span><span class="sign">thanks for stopping by</span><span>Designed and built in Bangkok<time id="bangkok"></time></span></p>
   </div></footer>
 </body>
 </html>

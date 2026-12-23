@@ -18,7 +18,7 @@ const chapters = [
   [['English 1','Programming','Computer Network','Business System','Maths','Ethics'],
    ['English 2','Programming 2','Cloud Computing','Database System','Stats','ASEAN Way']],
   [['English 3','Programming 3','Cisco Networking','Business Planning','Software Engineering','Design Thinking'],
-   ['English 4','Operating System','Computer Architecture','Data Structure','Software Engineering','iOS Development']]
+   ['English 4','Operating System','Computer Architecture','Data Structure','Software Engineering 2','iOS Development']]
 ];
 function record(chapter,term) {
   const pending = chapter===1 && term===1;
@@ -54,7 +54,7 @@ function quest() {
   const outfit = equipped!=='classic'?gear(equipped):`<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#5094ce" d="M11 4q5 7 10 0l10 6-4 7-4-2v14H9V15l-4 2-4-7Z"/></svg>`;
   return [
     ['AU Quest',`View ${2022+chapter} grades`,`
-      <button class="identity" data-go="2" aria-label="View Hein Thant’s profile">${avatar(equipped)}<span><b>Hein Thant</b>Level 2 · 270 XP</span>${chevron}</button>
+      <button class="identity" data-go="2">${avatar(equipped)}<span><b>Hein Thant</b> Level 2 · 270 XP<span class="sr">, view profile</span></span>${chevron}</button>
       <div class="q-group"><b>My chapters</b>
       <div class="years">${['Freshman','Sophomore'].map((year,i)=>choice('chapter',i,`<div class="chapter-art">${art(year.toLowerCase()+'-cutout')}</div><b>Chapter ${i+1}</b><span>${year} · ${2022+i}</span><progress aria-label="Chapter ${i+1} progress" max="100" value="${i?80:100}"></progress><span>${i?'80% complete':'Completed'}</span>`)).join('')}</div></div>
       <div class="q-group"><b>Recent activity</b>
@@ -63,7 +63,7 @@ function quest() {
     [`Chapter ${chapter+1} · ${chapter?'Hard':'Normal'}`,'View profile',back(0,'Back to chapters')+tabs('chapter',['2022 · Year 1','2023 · Year 2'])+
       [term,1-term].map(period=>`<div class="subjects"><div class="term-heading"><b>Term ${period+1} · ${2022+chapter}</b>${chapter && period?'<span>In progress</span>':'<span>Grade</span><span>XP</span>'}</div>${courses(period)}</div>`).join(''),'Both terms share the same columns. Only unfinished courses use progress bars, so a percentage can’t be mistaken for a final grade.'],
     ['Profile','Edit avatar',back(1,'Return to grades')+stage(equipped)+`
-      <div class="student-name">Hein Thant<span>Chapter 2 · Elite</span></div>
+      <div class="student-name">Hein Thant<span>Chapter 2 · Sophomore</span></div>
       <div class="level">${row('Level 2','270 / 540 XP')}<progress aria-label="Level progress" max="540" value="270"></progress><span>270 XP to level 3</span></div>
       <div class="outfit"><div>${outfit}</div><span>Wearing<b>${look}</b></span>${wallet(gems)}</div>
       <button class="skip" data-go="1">View grades</button>`,'The profile separates academic progress from the gems available for accessories. Students can return directly to their grades.'],
@@ -87,30 +87,30 @@ function tow() {
   const {pickup,retry,rating,history='Completed'} = state;
   const gate = pickup==='east'?'East gate':'Main entrance';
   const driver = retry?'Nok':'Mai';
-  const truck = retry?'TW 508':'TW 234';
+  const truck = retry?'TW 508':'TW 117';
   const car = photo('mustang','Red Mustang Shelby GT');
   const route = `<div class="route"><b>${gate} · Sukhumvit Rd.</b><b>Silom Garage · Bangkok</b></div>`;
-  const job = row('Service #234','฿500');
+  const job = row('Request #234','฿500');
   const details = `<div class="report">${art('location')}${car}<b>Mustang Shelby GT</b>${route}${row('License plate','M-12345')}${row('Issue','Engine failure')}${job}</div>`;
   const truckRow = `<div class="driver"><b>${driver}</b>${truck}<span>8 min</span></div>`;
   return [
     ['Car info','Save vehicle','<strong>Mustang Shelby GT</strong>'+car+'<b>Specifications</b><div class="specs">GT500 <span>760 hp</span><span>Automatic</span></div><b>Car features</b>'+row('Color','Red')+row('License plate','M-12345'),'A photo and plate help the customer check the car before a truck is dispatched.'],
-    ['Request a tow','Request tow',route+`<div class="gate">${choice('pickup','main','Main entrance')}${choice('pickup','east','East gate')}</div><div class="issue">Engine failure. Tow my car to Silom Garage.${job}</div>`,'A named entrance gives the driver a more precise meeting point than the street address alone.'],
+    ['Request a tow','Request tow',route+`<div class="gate">${choice('pickup','main','Main entrance')}${choice('pickup','east','East gate')}</div><div class="issue">Engine failure. Tow my car to Silom Garage.${job}</div>`,'A named entrance gives the operator a more precise meeting point than the street address alone.'],
     ['Finding a truck','View dispatch',route+`<div class="sheet"><strong>${retry?'Reassigning':'Searching…'}</strong>${job}Request received. No need to send another.</div>`+
-      (retry?'<b>First operator unavailable.</b>':'<button class="choice" data-retry>Simulate unavailable driver</button>'),'The customer gets a reference number immediately, even while the request is waiting for a driver.'],
-    ['Dispatch queue','Offer job',job+`<strong>${retry?'Reassign':'New request'}</strong>`+route+row('Issue','Engine failure')+'<b>Available operator</b>'+truckRow,'A declined job goes back to dispatch with the pickup, fee and reference number intact.'],
-    ['Details of report','Accept job',details+(retry?'<b>Reassigned offer</b>':'<button class="choice" data-decline>Decline job</button>'),'The operator checks the vehicle, problem and route before accepting the offer.'],
-    ['Truck tracking','Simulate arrival',`<div class="sheet"><strong>Truck tracking</strong>${job}${truckRow}${route}</div>`,'The customer sees the assigned driver, plate and arrival estimate together with the pickup point.'],
+      (retry?'<b>First operator unavailable.</b>':'<button class="choice" data-retry>Simulate unavailable operator</button>'),'The customer gets a request number immediately, even while the request is waiting for an operator.'],
+    ['Dispatch queue','Offer job',job+`<strong>${retry?'Reassign':'New request'}</strong>`+route+row('Issue','Engine failure')+'<b>Available operator</b>'+truckRow,'A declined job goes back to dispatch with the pickup, fee and request number intact.'],
+    ['Job report','Accept job',details+(retry?'<b>Reassigned offer</b>':'<button class="choice" data-decline>Decline job</button>'),'The operator checks the vehicle, problem and route before accepting the offer.'],
+    ['Truck tracking','Simulate arrival',`<div class="sheet"><strong>Truck tracking</strong>${job}${truckRow}${route}</div>`,'The customer sees the assigned operator, plate and arrival estimate together with the pickup point.'],
     ['Trip feedback',rating?'Submit rating':'Skip rating',`<div class="sheet"><b>Completed · ${driver}</b>${job}<strong>How was your service?</strong>
-      <div class="trip-stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} stars" data-rate="${i}" aria-pressed="${rating===i}">${i<=rating?'★':'☆'}</button>`).join('')}</div>
+      <div class="trip-stars">${[1,2,3,4,5].map(i=>`<button aria-label="${i} star${i>1?'s':''}" data-rate="${i}" aria-pressed="${rating===i}">${i<=rating?'★':'☆'}</button>`).join('')}</div>
       <textarea aria-label="Trip feedback" maxlength="90" placeholder="Optional feedback"></textarea></div>`,'A rating belongs to a specific service. The customer can also skip it and open the record.'],
-    ['History','New request',`<div class="history">${['Upcoming','Completed','Cancelled'].map(status=>choice('history',status,status)).join('')}</div>`+
-      (history==='Completed'?route+job+row('Operator',`${driver} · ${truck}`)+row('Vehicle','M-12345')+row('Rating',rating?`${rating} / 5`:'Not rated')+'<div class="trip-note"></div>':`No ${history.toLowerCase()} services.`),'The completed trip keeps its service ID, route, driver and fee for future questions.'],
-    ['Service desk','Find available truck',details,'Dispatch can check the vehicle and entrance on the existing ticket instead of calling the customer for the same details.'],
+    ['History','New request',`<div class="history">${['Upcoming','Completed','Canceled'].map(status=>choice('history',status,status)).join('')}</div>`+
+      (history==='Completed'?route+job+row('Operator',`${driver} · ${truck}`)+row('Vehicle','M-12345')+row('Rating',rating?`${rating} / 5`:'Not rated')+'<div class="trip-note"></div>':`No ${history.toLowerCase()} services.`),'The completed trip keeps its request number, route, operator and fee for future questions.'],
+    ['Service desk','Find available truck',details,'Dispatch can check the vehicle and entrance on the existing request instead of calling the customer for the same details.'],
     ['Assignment','View customer ETA',job+'<strong>Accepted</strong>'+truckRow+route+row('Job',retry?'Reassigned':'First offer')+
-      (retry?'<b>Original request retained.</b>':'<button class="choice" data-decline>Truck unavailable · Reassign</button>'),'The dispatcher can see which truck accepted. If it becomes unavailable, the replacement receives the same job number.'],
-    ['At pickup','Confirm vehicle',`<div class="sheet"><b>${driver} · Service #234</b><strong>${gate}</strong>${car}${row('Mustang','M-12345')}Check the plate before towing.</div>`,'The operator checks the entrance and plate together. A map pin alone cannot identify the right car.'],
-    ['At destination','Complete service',art('location')+`<strong>Silom Garage</strong>`+job+row('Driver',`${driver} · ${truck}`)+row('Vehicle','M-12345'),'Confirming the destination closes this job and opens the customer’s feedback screen.'],
+      (retry?'<b>Original request retained.</b>':'<button class="choice" data-decline>Truck unavailable · Reassign</button>'),'The dispatcher can see which truck accepted. If it becomes unavailable, the replacement receives the same request number.'],
+    ['At pickup','Confirm vehicle',`<div class="sheet"><b>${driver} · Request #234</b><strong>${gate}</strong>${car}${row('Mustang','M-12345')}Check the plate before towing.</div>`,'The operator checks the entrance and plate together. A map pin alone cannot identify the right car.'],
+    ['At destination','Complete service',art('location')+`<strong>Silom Garage</strong>`+job+row('Operator',`${driver} · ${truck}`)+row('Vehicle','M-12345'),'Confirming the destination closes this job and opens the customer’s feedback screen.'],
   ];
 }
 
@@ -148,8 +148,8 @@ function kelapa() {
     ['Checkout','Place order',`${item}<div class="ship-card">${row('KELAPA STUDIO',delivery==='fast'?'1 day':'3 days')}
       <div>${photo('kelapa-map','Bangkok map')}<span>Your location<br>Bangkok, Thailand</span></div></div>
       <div class="delivery-options">${choice('delivery','standard','Standard')}${choice('delivery','fast','Express')}</div>
-      <div class="pay-card">${row('VISA','•••• 0326')}Sample payment</div>${summary}`,'Compare delivery speed and cost before committing. The total includes the selected shipping fee. No payment is taken.'],
-    ['Order receipt','Shop again',card(`${photo(image,name)}<small>Order confirmed · Sample</small>${row(`${name} × ${qty}`,money(total))}`)+
+      <div class="pay-card">${row('VISA','•••• 0326')}Sample payment</div>${summary}`,'Compare delivery speed and cost before committing. The total includes the selected delivery fee. No payment is taken.'],
+    ['Order receipt','Shop again',card(`${photo(image,name)}<small>Order confirmed · Sample</small>${row(`${name} × ${qty}`,money(qty*price))}${row('Delivery fee',money(fee))}${row('Total',money(total))}`)+
       card('<b>Our pledge</b>5% of profit would support sustainable development. No extra charge.'),'The proposed contribution comes from profit. It’s explained separately from what the shopper pays.']
   ];
 }
@@ -190,7 +190,7 @@ const phones = build(state).map((_,i)=>{
     <div class="app-bar"><b>${brand}</b><span></span></div>
     <div class="app-title"></div><div class="app-content"></div>
     <button class="app-next"></button></div></div>
-    <div class="screen-caption"><small>${role} / ${String(step).padStart(2,'0')}</small><h4>${label}</h4><p></p></div>`;
+    <div class="screen-caption"><small>${role} / ${String(step).padStart(2,'0')}</small><${paths.length>1?'h4':'h3'}>${label}</${paths.length>1?'h4':'h3'}><p></p></div>`;
   const next = positions[sequence[sequence.indexOf(i)+1]];
   if (key!=='snow' && next && next.role!==role) {
     const following = positions[i].following;
@@ -344,9 +344,9 @@ grid.addEventListener('click',event=>{
   (target && !target.disabled?target:phone.querySelector('.app-next')).focus({preventScroll:true});
 });
 if (key==='quest') {
-  board.insertAdjacentHTML('beforeend',`<h3 id="grades">All four terms</h3>
+  board.insertAdjacentHTML('beforeend',`<h3 id="grades">All 4 terms</h3>
     <div class="term-records">${chapters.map((terms,chapter)=>terms.map((_,term)=>
-      `<section><button data-year="${chapter}" data-period="${term}">${2022+chapter} · Term ${term+1} ↗</button>${record(chapter,term)}</section>`
+      `<section><button data-year="${chapter}" data-period="${term}">Term ${term+1} · ${2022+chapter} ↗</button>${record(chapter,term)}</section>`
     ).join('')).join('')}</div>`);
   board.querySelectorAll('[data-year]').forEach(btn=>btn.onclick=()=>{
     state.chapter=Number(btn.dataset.year);

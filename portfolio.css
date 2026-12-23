@@ -202,7 +202,7 @@ dt{margin-bottom:7px}
 .flow-grid article{width:min(322px,calc((100% - 44px)/3))}
 }
 .screen-caption{width:100%;padding-inline:3px}
-.screen-caption h4{font-size:22px;line-height:1.2;letter-spacing:-.035em;margin:6px 0 9px}
+.screen-caption :is(h3,h4){font-size:22px;line-height:1.2;letter-spacing:-.035em;margin:6px 0 9px}
 .screen-caption p{font-size:16px;line-height:1.55;color:var(--ink)}
 .screen-caption strong{display:block;font-size:14px;margin-top:14px;border-top:1px solid #19192045;padding-top:10px}
 .screen-caption a{font-size:14px;padding-block:8px}

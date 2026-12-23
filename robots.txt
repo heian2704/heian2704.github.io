@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
+Disallow: /05-bootstrap/
+Disallow: /05-quotation/
+Disallow: /accessory/
+Disallow: /accessory-shop/
+Disallow: /accessory-sp/
+Disallow: /midterm-quotationapp/
+Disallow: /react-vat-calculator/
+Disallow: /routing-app/
+Disallow: /vat.html
+Disallow: /vite-app.html
 
 Sitemap: https://heian2704.github.io/sitemap.xml

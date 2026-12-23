@@ -208,7 +208,7 @@ if(study){
     };
     const stop=()=>{clearInterval(turns);plates.parentElement.classList.add('played')};
     links.forEach((link,i)=>{
-      tabs.insertAdjacentHTML('beforeend',`<button type="button" aria-label="0${i+1} ${link.dataset.label}"><i>0${i+1}</i><span>${link.dataset.label}</span></button>`);
+      tabs.insertAdjacentHTML('beforeend',`<button type="button"><i>0${i+1}</i> <span>${link.dataset.label}</span></button>`);
       tabs.lastChild.onclick=()=>{stop();show(i)};
       link.addEventListener('click',event=>{
         if(i===front)return;
@@ -247,14 +247,14 @@ if(study){
     'page-start':'Overview',summary:'Short version',details:'Project details',cookies:'Cookies and consent',before:'Before and after',build:'What I built',decision:'Key decision',questions:'Interview questions',brief:study.classList.contains('sales-study')?'My role':'The problem',story:journey?'Project context':'Homepage',
     'design-process':'Design decisions','user-flows':'User flows',lessons:journey?'Reflection':'Next test',
     process:study.classList.contains('toway')?'Next test':'Design details',
-    evaluation:journey?'Evaluation':'Handoff & evaluation','full-flow':journey?'Interactive walkthrough':'Booking flow',
+    evaluation:journey?'Evaluation':'Handoff and evaluation','full-flow':journey?'Interactive walkthrough':'Booking flow',
     posthog:'PostHog',booking:'Experiments',tracking:'Staff exclusion',pricing:'Pricing',evidence:'Evidence',
     templates:'Website templates','design-system':'Design system',multica:'Reporting',discovery:'Search',
     business:'Business',identity:'Identity',audience:'Audience',launch:'Launch'
   };
   Promise.resolve(journey).then(()=>{
     if(journey){
-      names.grades='All four terms';
+      names.grades='All 4 terms';
       study.querySelectorAll('.role-section').forEach(group=>{
         names[group.id]=group.getAttribute('aria-label');
       });
@@ -384,7 +384,7 @@ document.body.insertAdjacentHTML('beforeend','<a class="to-top" href="#top" aria
 const localClock=document.querySelector('#bangkok');
 if(localClock){
   const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit'});
-  const update=()=>localClock.textContent=clock.format(new Date());
+  const update=()=>localClock.textContent=' · '+clock.format(new Date());
   update();
   setInterval(update,15000);
 }

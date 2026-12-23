@@ -36,7 +36,7 @@ export const picture=(photo,index)=>`<img src="${photo.src}" alt="Snowflake ${in
 export function strip(order,index) {
   if(order.photos.length<2)return '';
   return `<div class="snow-strip" aria-label="Snowflake submissions">${order.photos.map((photo,i)=>
-    `<button data-snow="slide:${i}" aria-pressed="${index===i}" aria-label="Snowflake ${i+1} of ${order.photos.length}, ${photo.award?'paid':'waiting'}">${picture(photo,i)}${photo.award?'<span>✓</span>':''}</button>`).join('')}</div>`;
+    `<button data-snow="slide:${i}" aria-pressed="${index===i}" aria-label="Snowflake ${i+1} of ${order.photos.length}, ${photo.award?'awarded':'awaiting review'}">${picture(photo,i)}${photo.award?'<span>✓</span>':''}</button>`).join('')}</div>`;
 }
 export function ledger(s,id,order) {
   const rounds=[...s.archive,{round:s.round,budget:s.budget,orders:s.orders}];

@@ -4,7 +4,7 @@ const screens = [
   ['Booking link','The screen asks for the calendar link prospects use to book a meeting.'],
   ['Tone of voice','The screen shows the writing instructions beside a generated message.'],
   ['Offer','The screen lists the services or products this campaign can promote.'],
-  ['Ideal customer','The screen shows suggested personas and a button to create one.'],
+  ['Ideal client','The screen shows suggested personas and a button to create one.'],
   ['Exclusions','The screen has a search for people and companies to keep out of the campaign.'],
   ['Match review','The screen shows a sample prospect profile with buttons to accept or reject it.'],
   ['Outreach settings','The screen has settings for language, goal and schedule.'],
@@ -27,7 +27,7 @@ for (const row of document.querySelectorAll('.shots')) {
     const index = start + offset;
     return `<a href="${src(index)}" data-screen="${index}" aria-haspopup="dialog">
       <img src="${src(index)}" alt="${note}" width="1980" height="1377" loading="lazy">
-      <strong>${String(index+1).padStart(2,'0')} / ${title} ↗</strong></a>`;
+      <strong>${String(index+1).padStart(2,'0')} / ${title}</strong></a>`;
   }).join('');
 }
 function setZoom(value) {
@@ -39,7 +39,7 @@ function display(index) {
   current = (index+screens.length)%screens.length;
   image.src = src(current);
   image.alt = screens[current][1];
-  viewer.querySelector('[role=status]').textContent = `${current+1} / 13 · ${screens[current][0]}`;
+  viewer.querySelector('[role=status]').textContent = `${String(current+1).padStart(2,'0')} / 13 · ${screens[current][0]}`;
   setZoom(false);
 }
 const links = document.querySelectorAll('[data-screen]');
