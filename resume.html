@@ -38,10 +38,14 @@
       body{padding:0 5vw 9vh;font:400 16px/1.65 Albert,Arial,sans-serif;max-width:820px;background:none;color:#1e1e1e;overflow-wrap:anywhere}
       nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0;border-bottom:1px solid #ebe6e6;margin-bottom:clamp(32px,6vw,72px)}
       nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;font-weight:600}
-      nav a:first-child{gap:.22em;font:400 29px/1 Hand,cursive}
-      nav a:first-child span:first-child{color:#ea7a68}
+      nav a:first-child{gap:0;font:400 31px/1 Hand,cursive;white-space:nowrap;overflow-wrap:normal}
+      nav a:first-child img{box-sizing:border-box;width:44px;height:44px;margin-right:10px;padding:3px;border-radius:50%;background:conic-gradient(#ffb9ad,#cfc3ef,#b7e0c5,#bcdcf6,#ffb9ad)}
+      nav a:first-child span:first-of-type{color:#ea7a68}
       nav a:first-child span+span{color:#58a67a}
-      nav a:first-child i{font-style:normal;color:#9683d6;margin-left:-.18em}
+      nav a:first-child b{display:inline-block;max-width:0;overflow:clip;font-weight:400;vertical-align:bottom;transition:max-width .5s}
+      nav a:first-child:is(:hover,:focus-visible) b{max-width:2.7em}
+      nav a:first-child:is(:hover,:focus-visible) span+span{margin-left:.24em}
+      nav a:first-child i{font-style:normal;color:#9683d6}
       nav a:last-child{background:#ffb9ad;border:1px solid #1e1e1e;padding:0 20px;border-radius:100px;transition:background .2s}
       nav a:last-child:hover{background:#ff9d8d}
       a{text-underline-offset:4px;text-decoration-thickness:1px}
@@ -64,7 +68,7 @@
   </style>
 </head>
 <body>
-  <nav><a href="./" aria-label="Hein Thant, portfolio home"><span>hein</span> <span>thant</span><i aria-hidden="true">.</i></a><a href="Hein-Thant-Resume.pdf" download>Download PDF ↓</a></nav>
+  <nav><a href="./" aria-label="Hein Thant, portfolio home"><img src="hein.webp" alt="" width="44" height="44"><span>h<b>ein</b></span><span>t<b>hant</b></span><i aria-hidden="true">.</i></a><a href="Hein-Thant-Resume.pdf" download>Download PDF ↓</a></nav>
   <h1>Hein Thant</h1>
   <strong>AI UX UI Designer</strong>
   <p class="links">Thailand &nbsp;·&nbsp; <a href="mailto:heinthant2704@gmail.com">heinthant2704@gmail.com</a> &nbsp;·&nbsp; <a href="https://heian2704.github.io/">Portfolio</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/hein-thant-8a1a3a262/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/heian2704">GitHub</a></p>
@@ -77,7 +81,7 @@
   <ul>
     <li>Redesigned the homepage and pricing page for an AI sales platform. Coded the changes, reviewed staging builds and shipped production releases.</li>
     <li>Built a 13-screen self-service onboarding prototype in Storybook to help customers set up campaigns without a required walkthrough. Packaged reusable screens for the front-end team.</li>
-    <li>Ran pricing A/B tests and built 3 intake form variants and 4 scheduling layouts. To compare them, linked PostHog exposure data to completed bookings, removed internal traffic and counted 53 confirmed demo bookings by appointment ID (29 Jul to 17 Nov 2026).</li>
+    <li>Ran pricing A/B tests and built 3 intake form variants and 4 scheduling layouts. To compare them, linked PostHog exposure data to completed bookings, removed internal traffic and matched each confirmed demo booking to an appointment ID (29 Jul to 17 Nov 2026).</li>
     <li>Scheduled PostHog refreshes with Multica Autopilot. Separated reservation and confirmation states and moved analytics and CRM updates out of the booking wait.</li>
     <li>Rewrote 144 localized integration titles using Google Search Console data (SEO). Built a weekly 15-prompt AI search check (GEO) and helped publish a meeting guarantee FAQ across 13 locales (AEO).</li>
   </ul>
@@ -94,6 +98,7 @@
   <p><b>Design:</b> Figma, user interviews, journey mapping, wireframing, prototyping, usability testing, design systems</p>
   <p><b>Analytics &amp; discovery:</b> PostHog, A/B testing, event tracking, Google Search Console, SEO, AEO, GEO</p>
   <p><b>Development:</b> Storybook, Next.js, HTML, CSS, SwiftUI, GitHub</p>
+  <p><b>AI workflow:</b> OpenCode and Cursor agents, rules files for agents, scheduled runs with Multica Autopilot, review on staging</p>
   <h2>Education &amp; languages</h2>
   <p><b>Assumption University of Thailand</b> · Bachelor of Information Technology · Graduated February 2026</p>
   <p>GPA: 3.25/4.00 · 132 credits &nbsp;|&nbsp; <b>Languages:</b> Burmese (native), English (proficient)</p>

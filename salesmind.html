@@ -23,7 +23,7 @@
 </head>
 <body>
   <header><nav class="wrap">
-    <a class="brand" href="./" aria-label="Hein Thant, home"><span>hein</span> <span>thant</span><i aria-hidden="true">.</i></a>
+    <a class="brand" href="./" aria-label="Hein Thant, home"><img src="hein.webp" alt="" width="44" height="44"><span>h<b>ein</b></span><span>t<b>hant</b></span><i aria-hidden="true">.</i></a>
     <a href="./#work">All work</a>
     <a class="button" href="mailto:heinthant2704@gmail.com">Email me</a>
   </nav></header>
@@ -55,7 +55,7 @@
       <div><h3>Problem</h3><p>Visitors chose a demo time on 1 screen and entered their details on the next. To compare times, they had to go back.</p></div>
       <div><h3>My role</h3><p>UX/UI Design Intern, then full-time Website and Application Designer and Developer. I took the redesign from Figma to production.</p></div>
       <div><h3>What I did</h3><p>I put the calendar beside the form, built the form versions for A/B tests and checked the PostHog events on staging and in production.</p></div>
-      <div><h3>Result</h3><p>I counted 53 confirmed demo bookings by appointment ID (29 Jul to 17 Nov 2026). This is a count, not a lift. I don’t have a winning version to report.</p></div>
+      <div><h3>Result</h3><p>I matched each confirmed demo booking to an appointment ID (29 Jul to 17 Nov 2026). Of the people who chose a time, 61% went on to book. This is a baseline, not a lift. I don’t have a winning version to report.</p></div>
     </section>
     <section class="decision" id="decision">
       <div>
@@ -129,7 +129,7 @@
     <p>When a visitor accepts cookies, PostHog uses a first-party cookie to connect visits. If they decline, it switches to cookieless measurement, which makes it harder to follow a person across visits. I checked the booking totals separately against confirmed booking IDs.</p>
     <p>I added tracking in steps from June 2026. I took a baseline month from 3 June, sent lead attribution to the CRM on 21 June and released the full booking events to production on 7 July. The dashboard counts bookings from 29 July.</p>
     <section class="ph-board" aria-label="PostHog booking dashboard, rebuilt">
-      <div class="ph-top"><b>PostHog / Booking Growth</b><span>Rebuilt from the dashboard · 29 Jul to 17 Nov 2026</span></div>
+      <div class="ph-top"><b>PostHog / Booking Growth</b><span>Rebuilt from the dashboard · 29 Jul to 17 Nov 2026 · Shares only, counts stay private</span></div>
       <div class="ph-switch" role="group" aria-label="Dashboard view">
         <button aria-pressed="true" aria-controls="ph-months">Bookings by month</button>
         <button aria-pressed="false" aria-controls="ph-funnel">Booking funnel</button>
@@ -137,26 +137,26 @@
         <button aria-pressed="false" aria-controls="ph-outcomes">CRM outcomes</button>
       </div>
       <div id="ph-months" class="ph-panel">
-        <b>Confirmed bookings · Distinct booking IDs</b>
-        <p class="ph-total"><strong data-count="53">53</strong> confirmed demo bookings</p>
-        <ol class="ph-bars" aria-label="Confirmed bookings by month">
-          <li style="--n:3"><span>29 to 31 Jul</span><b>3</b></li>
-          <li style="--n:18"><span>August</span><b>18</b></li>
-          <li style="--n:15"><span>September</span><b>15</b></li>
-          <li style="--n:11"><span>October</span><b>11</b></li>
-          <li style="--n:6"><span>1 to 17 Nov</span><b>6</b></li>
+        <b>Confirmed bookings · Share by month</b>
+        <p class="ph-total"><strong>34%</strong> of confirmed bookings came in August, the busiest month</p>
+        <ol class="ph-bars" aria-label="Share of confirmed bookings by month">
+          <li style="--n:6"><span>29 to 31 Jul</span><b>6%</b></li>
+          <li style="--n:34"><span>August</span><b>34%</b></li>
+          <li style="--n:28"><span>September</span><b>28%</b></li>
+          <li style="--n:21"><span>October</span><b>21%</b></li>
+          <li style="--n:11"><span>1 to 17 Nov</span><b>11%</b></li>
         </ol>
-        <div>These counts are a measurement, not a lift. There is no comparable count from before 29 July, and the monthly total fell from August to October. They show that each booking can be traced to a calendar confirmation.</div>
+        <div>These shares are a measurement, not a lift. There is no comparable period before 29 July, and the monthly share fell from August to October. July and November are part months. Each booking is counted once by its booking ID.</div>
       </div>
       <div id="ph-funnel" class="ph-panel" hidden>
-        <b>Email-only flow · Unique people · 7-day window</b>
+        <b>Email-only flow · Share of people who started · 7-day window</b>
         <ol class="ph-path ph-steps">
-          <li style="--n:221"><b>Booking started</b><code>booking_started</code><strong>221</strong></li>
-          <li style="--n:33"><b>Time chosen</b><code>slot_selected</code><strong>33</strong></li>
-          <li style="--n:22"><b>Details sent</b><code>intake_submitted</code><strong>22</strong></li>
-          <li style="--n:20"><b>Booking confirmed</b><code>booking_confirmed</code><strong>20</strong></li>
+          <li style="--n:100"><b>Booking started</b><code>booking_started</code><strong>100%</strong></li>
+          <li style="--n:15"><b>Time chosen</b><code>slot_selected</code><strong>15%</strong></li>
+          <li style="--n:10"><b>Details sent</b><code>intake_submitted</code><strong>10%</strong></li>
+          <li style="--n:9"><b>Booking confirmed</b><code>booking_confirmed</code><strong>9%</strong></li>
         </ol>
-        <div>The largest drop comes before anyone chooses a time. Part of it is a tracking artefact. For some of this period the demo page opened the form automatically, so a “start” was not always a click. Of the 33 people who chose a time, 20 went on to book. The funnel counts only people PostHog could link across steps, so 20 is lower than the 53 bookings.</div>
+        <div>The largest drop comes before anyone chooses a time. Part of it is a tracking artefact. For some of this period the demo page opened the form automatically, so a “start” was not always a click. Of the people who chose a time, 61% went on to book. The funnel counts only people PostHog could link across steps, so it covers fewer bookings than the monthly chart. The group is small, so I treat these shares as a baseline.</div>
       </div>
       <div id="ph-tests" class="ph-panel" hidden>
         <b>Traffic allocation · Assigned share, not conversion</b>
@@ -167,10 +167,10 @@
       <div id="ph-outcomes" class="ph-panel" hidden>
         <b>Meetings to revenue · Different ways to count</b>
         <ol class="ph-path">
-          <li><b>Bookings</b>Distinct booking IDs by booking month<strong>53</strong></li>
-          <li><b>Attendance</b>Show-ups among leads with a decision<strong>28 of 44</strong></li>
-          <li><b>Unresolved</b>Leads still missing an outcome<strong>7</strong></li>
-          <li><b>Won leads</b>Contacts with a recorded deal<strong>5</strong></li>
+          <li><b>Bookings</b>Distinct booking IDs by booking month</li>
+          <li><b>Attendance</b>Show-ups among leads with a decision<strong>64%</strong></li>
+          <li><b>Unresolved</b>Leads still missing an outcome, checked before reporting</li>
+          <li><b>Won leads</b>Contacts with a recorded deal, counted per contact</li>
         </ol>
         <div>One lead can book twice, so I counted bookings separately from leads. I checked missing CRM statuses before I treated unresolved meetings as upcoming. Attendance is 64%, and that figure counts cancellations as no-shows.</div>
       </div>
@@ -495,6 +495,7 @@
         </div>
         <div><small>Explore</small>
           <a href="./#skills"><b>Skills</b></a>
+          <a href="./#ai"><b>AI workflow</b></a>
           <a href="./#about"><b>About</b></a>
           <a href="resume.html"><b>Résumé</b></a>
           <a href="recommendation.html"><b>Recommendation</b></a>

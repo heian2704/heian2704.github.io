@@ -24,8 +24,8 @@
 </head>
 <body id="top">
   <header><nav class="wrap">
-    <a class="brand" href="#top" aria-label="Hein Thant, home"><span>hein</span> <span>thant</span><i aria-hidden="true">.</i></a>
-    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="resume.html">Résumé</a>
+    <a class="brand" href="#top" aria-label="Hein Thant, home"><img src="hein.webp" alt="" width="44" height="44"><span>h<b>ein</b></span><span>t<b>hant</b></span><i aria-hidden="true">.</i></a>
+    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#ai">AI</a><a href="#about">About</a><a href="resume.html">Résumé</a>
     <a class="button" href="mailto:heinthant2704@gmail.com">Email me</a>
   </nav></header>
   <main>
@@ -99,7 +99,7 @@
         <div class="feature-copy">
           <p class="tags"><span class="tag lav">Live website</span><span class="tag mint">Design and code</span><span class="tag ghost">2026</span></p>
           <h3>SalesMind AI website</h3>
-          <p>Buyers had to leave the form to compare demo times. I put the calendar beside the form, then counted 53 confirmed bookings in PostHog.</p>
+          <p>Buyers had to leave the form to compare demo times. I put the calendar beside the form, then tracked each confirmed booking in PostHog.</p>
           <a class="button" href="salesmind.html" aria-label="Read the case study: SalesMind AI">Read the case study</a>
           <figure class="quote">
             <blockquote>He proactively bridges the gap between design, engineering, and business outcomes.</blockquote>
@@ -200,6 +200,42 @@
       </div>
       <p class="tools-line"><small>Tools</small> Figma · Storybook · Next.js · React · TypeScript · HTML · CSS · SwiftUI · PostHog · GitHub · OpenCode</p>
     </section>
+    <section class="ai wrap" id="ai" aria-labelledby="ai-title">
+      <div class="ai-panel">
+        <div class="ai-head">
+          <span class="tag ghost">AI workflow</span>
+          <h2 id="ai-title">How I work with AI</h2>
+          <p class="sub">Agents help me move faster. I still decide what ships.</p>
+        </div>
+        <ol class="loop">
+        <li class="lav"><p class="step"><i>01</i><span>Brief</span></p>
+          <div class="loop-card"><svg class="glyph" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="5" fill="#fff"/><path class="w" pathLength="1" d="M17 16h14"/><path class="w" pathLength="1" d="M17 23h14"/><path class="w" pathLength="1" d="M17 30h8"/><circle cx="34" cy="36" r="7" fill="var(--c)"/><path d="m31 36 2 2 4-4"/></svg><h3>I set the rules before the agent starts.</h3><p>My rules file tells agents to read only what a task needs, run long builds in the background and keep outside connectors off until a task needs them.</p></div></li>
+        <li class="mint"><p class="step"><i>02</i><span>Build</span></p>
+          <div class="loop-card"><svg class="glyph" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="30" rx="6" fill="#fff"/><path d="M5 18h38"/><path class="w" pathLength="1" d="m16 25-4 4 4 4"/><path class="w" pathLength="1" d="m32 25 4 4-4 4"/><path class="w" pathLength="1" d="m26 24-4 10"/><circle cx="11" cy="13.5" r="1.4" fill="var(--c)" stroke="none"/><circle cx="16" cy="13.5" r="1.4" fill="var(--c)" stroke="none"/></svg><h3>I give the agent one small job at a time.</h3><p>In OpenCode, I ask an agent to trace how a component works or to draft an alternative. A small job is quicker to review than a large one.</p></div></li>
+        <li class="rose"><p class="step"><i>03</i><span>Check</span></p>
+          <div class="loop-card"><svg class="glyph" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 24s7-12 20-12 20 12 20 12-7 12-20 12S4 24 4 24Z" fill="#fff"/><circle class="iris" cx="24" cy="24" r="7" fill="var(--c)"/><circle cx="24" cy="24" r="2.4" fill="#1e1e1e" stroke="none"/></svg><h3>I review every change myself.</h3><p>I check each change in the browser and on staging. Unit and end-to-end tests run before a release goes to production.</p></div></li>
+        <li class="sky"><p class="step"><i>04</i><span>Learn</span></p>
+          <div class="loop-card"><svg class="glyph" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="6" width="26" height="36" rx="4" fill="#fff"/><path d="M15 6v36"/><path class="w" pathLength="1" d="M20 16h10"/><path class="w" pathLength="1" d="M20 23h10"/><path class="pen" d="m28 38 3-1 11-11-2-2-11 11Z" fill="var(--c)"/></svg><h3>I write down what went wrong.</h3><p>When an agent gets something wrong, I add the correction to a lessons file in the repo, so the same mistake is less likely to come back.</p></div></li>
+        </ol>
+        <p class="hint again" aria-hidden="true"><svg viewBox="0 0 64 30" width="64" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M60 6C44 30 18 30 5 12"/><path d="m4 21 1-9 9 2"/></svg>then round again</p>
+      </div>
+      <div class="ai-more">
+        <div>
+          <h3>AI in the product</h3>
+          <ul class="ai-proof">
+            <li><a href="onboarding.html#decision"><b>Customers check a sample reply before launch</b><span>SalesMind onboarding</span></a></li>
+            <li><a href="salesmind.html#geo"><b>A weekly check of what AI assistants recommend</b><span>15 questions, 2 engines</span></a></li>
+            <li><a href="salesmind.html#aeo"><b>An FAQ answer written for answer engines</b><span>Published in 13 locales</span></a></li>
+            <li><a href="salesmind.html#multica"><b>Dashboard refreshes scheduled with Multica Autopilot</b><span>Sales Label reporting</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>AI skills</h3>
+          <ul class="chips"><li style="--i:0">Rules files for agents</li><li style="--i:1">Small, reviewable tasks</li><li style="--i:2">Keeping context lean</li><li style="--i:3">MCP connectors</li><li style="--i:4">Scheduled agent runs</li><li style="--i:5">Question sets for testing AI answers</li><li style="--i:6">GEO and AEO</li><li style="--i:7">llms.txt and AI crawlers</li><li style="--i:8">Review on staging</li><li style="--i:9">Tests before release</li><li style="--i:10">AI onboarding design</li></ul>
+          <p class="tools-line"><small>AI tools</small> OpenCode · Cursor · Multica Autopilot · Perplexity API · OpenAI API</p>
+        </div>
+      </div>
+    </section>
     <section class="compare wrap" aria-labelledby="compare-title">
       <h2 id="compare-title">Before and after</h2>
       <p class="sub">Drag the handle to compare.</p>
@@ -234,7 +270,7 @@
       <p class="sub">3 places to start if you’re interviewing me.</p>
       <ol>
         <li><a class="rose" href="onboarding.html#before"><span class="tag ghost">1 min</span><b>See how a setup call became 13 screens</b><i aria-hidden="true">→</i></a></li>
-        <li><a class="lav" href="salesmind.html#posthog"><span class="tag ghost">3 min</span><b>Check the booking numbers from PostHog</b><i aria-hidden="true">→</i></a></li>
+        <li><a class="lav" href="salesmind.html#posthog"><span class="tag ghost">3 min</span><b>Check the booking funnel from PostHog</b><i aria-hidden="true">→</i></a></li>
         <li><a class="mint" href="Hein-Thant-Resume.pdf"><span class="tag ghost">PDF</span><b>Open my one-page résumé</b><i aria-hidden="true">→</i></a></li>
       </ol>
     </section>
@@ -272,6 +308,7 @@
         </div>
         <div><small>Explore</small>
           <a href="./#skills"><b>Skills</b></a>
+          <a href="./#ai"><b>AI workflow</b></a>
           <a href="./#about"><b>About</b></a>
           <a href="resume.html"><b>Résumé</b></a>
           <a href="recommendation.html"><b>Recommendation</b></a>

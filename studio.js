@@ -357,7 +357,7 @@ if ('IntersectionObserver' in window) {
     }
   });
   Promise.resolve(journey).then(()=>{
-    document.querySelectorAll('.feature,.tile,.bring article,.fast-path li,.timeline li,.slide,.snapshot,.ask,.lanes,.kit,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
+    document.querySelectorAll('.feature,.tile,.ai-panel,.ai-more,.bring article,.fast-path li,.timeline li,.slide,.snapshot,.ask,.lanes,.kit,.showcase,.cover,.sm-cover,.trace,.project-story h2,.decision-grid article,.essay h2,.shots a,.verdict h2,.system-study h2,.next').forEach(el=>observer.observe(el));
   });
 }
 const hello=document.querySelector('.lead .hello span');

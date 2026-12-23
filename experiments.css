@@ -210,7 +210,7 @@ html:has(#screen-viewer[open]){overflow:hidden}
 .ph-total strong{font:400 clamp(64px,8vw,104px)/.95 var(--sans);letter-spacing:-.04em}
 .ph-bars{display:grid;gap:8px;list-style:none;margin:20px 0 24px;padding:0}
 .ph-bars li{display:grid;grid-template-columns:clamp(92px,16%,130px) 1fr;align-items:center;gap:12px;font-size:14px;font-weight:650}
-.ph-bars b{display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;width:max(44px,calc(var(--n)/18*100%));min-height:38px;padding-right:12px;border-radius:8px;background:var(--orange);color:var(--ink);font-variant-numeric:tabular-nums;transform-origin:left}
+.ph-bars b{display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;width:max(44px,calc(var(--n)/34*100%));min-height:38px;padding-right:12px;border-radius:8px;background:var(--orange);color:var(--ink);font-variant-numeric:tabular-nums;transform-origin:left}
 .ph-board .ph-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:10px;list-style:none;margin:22px 0;padding:0;counter-reset:stage}
 .ph-board .ph-path li{display:flex;flex-direction:column;padding:16px;background:#f3f3f1;border-radius:12px;counter-increment:stage;font-size:15px}
 .ph-path li:before{content:counter(stage,decimal-leading-zero);display:block;color:var(--clay);font-weight:800;font-size:14px;margin-bottom:14px}
@@ -218,7 +218,7 @@ html:has(#screen-viewer[open]){overflow:hidden}
 .ph-path b{display:block;margin-bottom:5px}
 .ph-path code{font-size:13px;color:#4a4a52}
 .ph-path strong{margin-top:auto;padding-top:16px;font:400 clamp(30px,3.2vw,44px)/1 var(--sans);font-stretch:75%}
-.ph-steps li:after{content:"";height:6px;margin-top:10px;border-radius:6px;background:var(--orange);width:max(4%,calc(var(--n)/221*100%))}
+.ph-steps li:after{content:"";height:6px;margin-top:10px;border-radius:6px;background:var(--orange);width:max(4%,calc(var(--n)*1%))}
 .ph-split{margin:18px 0;font-size:14px}
 .ph-split>div{display:flex;margin-top:6px;border-radius:10px;overflow:hidden}
 .ph-split b{flex:1;text-align:center;padding:12px 1px;background:#e0dbff;overflow-wrap:anywhere}
