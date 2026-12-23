@@ -23,7 +23,7 @@
 </head>
 <body>
   <header><nav class="wrap">
-    <a class="brand" href="./" aria-label="Hein Thant, home"><img src="hein.webp" alt="" width="44" height="44"><span>h<b>ein</b></span><span>t<b>hant</b></span><i aria-hidden="true">.</i></a>
+    <a class="brand" href="./" aria-label="Hein Thant, home"><img src="hein.webp" alt="" width="52" height="66"><span>h<b>ein</b></span><span>t<b>hant</b></span><i aria-hidden="true">.</i></a>
     <a href="./#work">All work</a>
     <a class="button" href="mailto:heinthant2704@gmail.com">Email me</a>
   </nav></header>
@@ -57,6 +57,13 @@
       <div><h3>What I did</h3><p>I put the calendar beside the form, built the form versions for A/B tests and checked the PostHog events on staging and in production.</p></div>
       <div><h3>Result</h3><p>I matched each confirmed demo booking to an appointment ID (29 Jul to 17 Nov 2026). Of the people who chose a time, 61% went on to book. This is a baseline, not a lift. I don’t have a winning version to report.</p></div>
     </section>
+    <section class="dossier" id="details" aria-labelledby="details-title">
+      <small>Project details</small>
+      <h2 id="details-title">How the work ran, from Figma to PostHog</h2>
+      <dl class="sheet-facts"><div><dt>Role</dt><dd>UX/UI Design Intern, then Website and Application Designer and Developer</dd></div><div><dt>Time</dt><dd>June 2026 to January 2027</dd></div><div><dt>Tools</dt><dd>Figma, Next.js, React, TypeScript, Storybook, PostHog, Microsoft Clarity</dd></div><div><dt>Status</dt><dd>Live on sales-mind.ai</dd></div><div><dt>Evidence</dt><dd>Session recordings, heatmaps, PostHog funnels and A/B tests</dd></div></dl>
+      <ol class="sheet-steps"><li><b>Find the problem</b><p>I watched session recordings and heatmaps in Microsoft Clarity and PostHog, then read the booking funnel to see where visitors stopped.</p></li><li><b>Design</b><p>I designed the 7 page templates and the booking screen in Figma.</p></li><li><b>Build</b><p>I built the pages in Next.js and kept shared components in Storybook.</p></li><li><b>Check</b><p>I reviewed each change on staging and ran the tests before production.</p></li><li><b>Measure</b><p>I tracked booking events in PostHog and matched each confirmed booking to an appointment ID.</p></li></ol>
+      <p class="sheet-note">Recordings exist only for visitors who accepted cookies. I used them as examples, not as counts.</p>
+    </section>
     <section class="decision" id="decision">
       <div>
         <small>Key decision</small>
@@ -75,6 +82,7 @@
       </div>
     </section>
     <section class="sm-intro" id="brief">
+      <small>My role / Scope</small>
       <h2>What I owned</h2>
       <div>
         <p>I designed the mobile calendar, built the form versions and checked the PostHog events on staging and in production. I could trace a booking back to a page version. Choosing which version to keep also needs attendance data.</p>
@@ -124,10 +132,57 @@
     <h3>Success shows only after the calendar confirms</h3>
     <p>I split the feedback into 2 states, “Reserving” and “Confirming”, and tied the success message to the calendar’s response. An earlier version showed 1 static message while a sequence of tasks ran.</p>
     <p>I prepared contact details earlier and moved analytics and CRM notes out of the visitor’s wait. The booking still had to succeed before anyone saw “Confirmed”.</p>
+    <small>Measurement / PostHog</small>
     <h2 id="posthog">How I tracked bookings in PostHog</h2>
-    <p>I built cookie-based tracking and used PostHog to link the design a visitor saw to the demo they booked. I recorded 2 things separately: the version we assigned, and whether the visitor saw it.</p>
-    <p>When a visitor accepts cookies, PostHog uses a first-party cookie to connect visits. If they decline, it switches to cookieless measurement, which makes it harder to follow a person across visits. I checked the booking totals separately against confirmed booking IDs.</p>
+    <p>I used PostHog to link the design a visitor saw to the demo they booked. I recorded 2 things separately: the version we assigned, and whether the visitor saw it.</p>
     <p>I added tracking in steps from June 2026. I took a baseline month from 3 June, sent lead attribution to the CRM on 21 June and released the full booking events to production on 7 July. The dashboard counts bookings from 29 July.</p>
+    <section class="consent" id="cookies" aria-labelledby="cookies-title">
+      <small>Consent / Cookies and cookieless counting</small>
+      <h2 id="cookies-title">What the cookie banner changes</h2>
+      <p>A cookie is a small file the site saves in the browser. It lets PostHog recognize the same browser on the next visit. Without it, every visit looks new.</p>
+      <p>On 30 July 2026, I moved the site to PostHog’s cookieless mode for visitors who decline. It replaced an earlier custom setup with PostHog’s official mode. When I made the change, about 88% of visitors never clicked the banner.</p>
+      <div class="consent-demo" data-state="pending">
+        <div class="site-mock" aria-label="Sample page with a cookie banner">
+          <i aria-hidden="true"><b></b></i>
+          <div class="lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="banner">
+            <p>Can we use cookies to measure visits?</p>
+            <div role="group" aria-label="Choose an answer"><button type="button" data-consent="accept" aria-pressed="false">Accept</button><button type="button" data-consent="decline" aria-pressed="false">Decline</button><button type="button" class="wait" data-consent="ignore" aria-pressed="false">Or ignore the banner and keep scrolling</button></div>
+          </div>
+        </div>
+        <div class="consent-out" aria-live="polite">
+          <span class="consent-state">No answer yet</span>
+          <h4>Nothing is recorded</h4>
+          <dl>
+            <div><dt>On the device</dt><dd data-row="device">Nothing is saved.</dd></div>
+            <div><dt>How I count it</dt><dd data-row="count">The visit isn’t counted yet.</dd></div>
+            <div><dt>Across visits</dt><dd data-row="link">Not possible.</dd></div>
+            <div><dt>Other tools</dt><dd data-row="tools">Google Analytics, Tag Manager and Clarity stay off.</dd></div>
+            <div><dt>What I lose</dt><dd data-row="lose">Everything, until the visitor answers or scrolls.</dd></div>
+          </dl>
+          <button class="consent-reset" type="button" hidden>Show the banner again</button>
+        </div>
+      </div>
+      <p class="sheet-note">Rebuilt for this page. It shows the rules, not live tracking. Nothing here is saved or sent.</p>
+      <div class="consent-grid">
+        <article class="mint"><span class="tag">Accept</span><h4>A first-party cookie links visits</h4><p>PostHog saves 1 cookie on sales-mind.ai. I can follow a visitor from a first visit to a booking. A profile is created only when someone books.</p></article>
+        <article class="lav"><span class="tag">Decline</span><h4>Counted, never identified</h4><p>Nothing is saved in the browser. PostHog’s server builds an anonymous code from the visit that changes every day. I can count the visit. I can’t tell who it was.</p></article>
+        <article class="rose"><span class="tag">No answer</span><h4>Treated as a decline</h4><p>After the first scroll or 10 seconds, the visit is counted without a cookie. If the visitor accepts later, tracking upgrades from that point.</p></article>
+      </div>
+      <h3>What I protected</h3>
+      <ul class="limits">
+        <li>Typed details stay out of analytics. I marked the booking form fields and the phone field so PostHog never captures them.</li>
+        <li>Staff visits are dropped in the browser before anything is sent. In cookieless mode, a simple opt-out would still have counted staff.</li>
+        <li>Google Analytics, Tag Manager and Microsoft Clarity load only after Accept, and only after the first interaction or 8 seconds.</li>
+      </ul>
+      <h3>What cookieless counting can’t tell me</h3>
+      <ul class="limits">
+        <li>Weekly and monthly visitor counts run high. The same person counts as a new visitor each day.</li>
+        <li>There is no location for visitors without a cookie.</li>
+        <li>A test version isn’t saved for a visitor who hasn’t accepted. The site reuses the version it already assigned, or picks one at random and remembers it.</li>
+      </ul>
+      <p>That is why I checked booking totals against confirmed booking IDs, not against visitor counts.</p>
+    </section>
     <section class="ph-board" aria-label="PostHog booking dashboard, rebuilt">
       <div class="ph-top"><b>PostHog / Booking Growth</b><span>Rebuilt from the dashboard · 29 Jul to 17 Nov 2026 · Shares only, counts stay private</span></div>
       <div class="ph-switch" role="group" aria-label="Dashboard view">
@@ -176,6 +231,7 @@
       </div>
     </section>
     <p>I added the 7-day funnel and a monthly booking chart to the reporting view. The funnel counts people whose events I could link in order. The chart counts distinct bookings, including those without a complete browser trail. A gap between the two is a reason to investigate, not proof that the form failed.</p>
+    <small>Experiments / Booking form</small>
     <h2 id="booking">A/B tests: would fewer fields help?</h2>
     <p>I built 2 rounds of 3-way tests in PostHog. Round 1 varied how much a visitor saw and how much they had to type. Round 2 tested whether a required phone number was worth the risk of losing bookings.</p>
     <section class="design-evidence" aria-label="Test measurement plan">
@@ -200,6 +256,7 @@
     <h3>Earlier calendar tests</h3>
     <p>I built a single-day panel, a soonest-first list and a multi-day calendar alongside the original time picker. The 4-way test assigned visitors evenly and kept each visitor’s layout the same across visits. I pinned the day labels during scrolling and grouped times in the visitor’s timezone, so a late time wouldn’t appear under the wrong date.</p>
     </details>
+    <small>Data quality / Staff traffic</small>
     <h2 id="tracking">I kept staff activity out of analytics</h2>
     <p>I connected the website to SalesMind AI’s internal <b>Tracking Control</b> browser extension. Staff see the same randomized designs as visitors, and their test activity stays out of the reports. Without it, a teammate who opened the booking form to check a release could look like an interested visitor.</p>
     <section class="tracking-demo" aria-label="Tracking Control simulation">
@@ -231,11 +288,13 @@
     </ol>
     <p>On the website, I handled the staff signal in Chrome and Firefox and suppressed GA4, PostHog and Clarity tracking, including test exposure events. I verified that the versions still rendered and that staff test sessions sent no analytics events. This affects reporting only. A real booking still reaches the calendar.</p>
     </details>
+    <small>Experiments / Pricing page</small>
     <h2 id="pricing">Which pricing page led to a booking?</h2>
     <p>I also used PostHog to compare 3 pricing designs. In a second round, I split traffic <b>50% / 50%</b> between 2 versions. I logged the version each visitor saw and attached it to the booking events that followed.</p>
     <p>I excluded staff traffic and fixed the order of the identification and confirmation events, so each booking journey stayed connected. The team could then compare the share of visitors who completed a booking for each design.</p>
     <p>I recorded the trigger separately, so a page load and a click wouldn’t count as the same sign of interest. An embedded calendar could appear because a page loaded. The booking dialog needed a click.</p>
     <section class="sm-intro" id="evidence">
+      <small>Evidence / What I can show</small>
       <h2>What I could verify</h2>
       <div>
         <p>I could trace a pricing version to a confirmed booking and verify that staff checks stayed out of the counts. I don’t have a verified winner or a conversion lift to report.</p>
@@ -243,6 +302,7 @@
       </div>
     </section>
     <section class="sm-intro" id="lessons">
+      <small>Next step / Rescheduling</small>
       <h2>The screen I’d design next</h2>
       <div>
         <p>Next, I’d design the screen for a visitor who taps Confirm and loses the connection. The calendar might already have accepted the booking. An immediate retry could leave the visitor with 2 bookings.</p>
@@ -250,6 +310,7 @@
       </div>
     </section>
     <section class="sm-intro" id="story">
+      <small>Website / Homepage</small>
       <h2>The homepage shows what the agent does</h2>
       <div>
         <p>“AI sales agent” can mean many things. The agent might draft a reply for someone to approve, or it might carry on the conversation and arrange a meeting.</p>
@@ -353,6 +414,7 @@
     <p>A desktop audit of 737 English pages found 405 below a perfect accessibility score. I traced the failures back to shared components, because fixing pages one by one would have repeated the same work. These included a decorative reading indicator exposed to assistive technology and invalid markup around the pricing stars.</p>
     <p>The pricing issue affected 2 of the 3 layouts. The browser and React disagreed about the page structure, so the interface had to render again. Fixing the shared markup removed that difference between versions. I added regression checks, so a future change would flag the same issue before release.</p>
     </details>
+    <small>Automation / Reporting</small>
     <h2 id="multica">Sales Label reporting with Multica Autopilot</h2>
     <p>I used Multica Autopilot to schedule the PostHog dashboard refresh for Sales Label. The team needed to know whether visitors engaged with the website and where they stopped on the way to a booking. Once the schedule was in place, I removed the duplicate GitHub workflow, so only 1 job was responsible for the refresh.</p>
     <div class="process" aria-label="Sales Label reporting workflow">
@@ -505,7 +567,7 @@
     <div class="elsewhere"><small>Elsewhere</small>
       <a href="https://www.linkedin.com/in/hein-thant-8a1a3a262/"><i aria-hidden="true">in</i><b>LinkedIn</b><span aria-hidden="true">↗</span></a>
       <a href="https://github.com/heian2704"><i aria-hidden="true">gh</i><b>GitHub</b><span aria-hidden="true">↗</span></a>
-      <a href="Hein-Thant-Resume.pdf"><i aria-hidden="true">cv</i><b>Résumé (PDF)</b><span aria-hidden="true">↗</span></a>
+      <a href="resume.html"><i aria-hidden="true">cv</i><b>Résumé</b><span aria-hidden="true">→</span></a>
     </div>
     <p class="foot-end"><span>© 2026 Hein Thant</span><span class="sign">thanks for stopping by</span><span>Designed and built in Bangkok · <time id="bangkok"></time></span></p>
   </div></footer>

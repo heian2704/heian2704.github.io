@@ -88,3 +88,30 @@ for (const button of views) {
     }
   });
 }
+
+// Cookie banner explainer. It only swaps text on this page; nothing is stored or sent.
+const consent=document.querySelector('.consent-demo');
+if(consent){
+  const states={
+    pending:['No answer yet','Nothing is recorded','Nothing is saved.','The visit isn’t counted yet.','Not possible.','Google Analytics, Tag Manager and Clarity stay off.','Everything, until the visitor answers or scrolls.'],
+    accept:['Accepted','A cookie links this browser’s visits','<b>1 first-party cookie</b> from sales-mind.ai.','As a returning visitor, with every event.','Yes. A first visit can be linked to a later booking.','They load after the first interaction or 8 seconds.','Nothing.'],
+    decline:['Declined','Counted without a cookie','Nothing is saved. No cookie and no browser storage.','Anonymously, with a code that <b>changes every day</b>.','Same day only. Tomorrow this looks like a new visitor.','Google Analytics, Tag Manager and Clarity stay off.','Location, a saved test version and reliable weekly counts.'],
+    ignore:['Ignored','Treated as a decline','Nothing is saved. No cookie and no browser storage.','Anonymously, after the first scroll or 10 seconds.','Same day only. An Accept later upgrades tracking.','Google Analytics, Tag Manager and Clarity stay off.','Location, a saved test version and reliable weekly counts.']
+  };
+  const out=consent.querySelector('.consent-out'),reset=consent.querySelector('.consent-reset');
+  const show=name=>{
+    const [chip,title,...rows]=states[name];
+    consent.dataset.state=name;
+    out.querySelector('.consent-state').textContent=chip;
+    out.querySelector('h4').textContent=title;
+    ['device','count','link','tools','lose'].forEach((row,i)=>out.querySelector(`[data-row=${row}]`).innerHTML=rows[i]);
+    consent.querySelectorAll('[data-consent]').forEach(button=>button.setAttribute('aria-pressed',button.dataset.consent===name));
+    reset.hidden=name==='pending';
+    out.classList.remove('swap');void out.offsetWidth;out.classList.add('swap');
+  };
+  consent.addEventListener('click',event=>{
+    const button=event.target.closest('[data-consent]');
+    if(button)show(button.dataset.consent);
+    else if(event.target===reset){show('pending');consent.querySelector('[data-consent]').focus()}
+  });
+}

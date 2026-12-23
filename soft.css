@@ -43,8 +43,11 @@ header nav>a:not(.button,.brand){text-decoration:none}
 header nav>a:not(.button,.brand):hover,.chapters summary:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
 .brand{gap:0;font:400 33px/1 Hand,cursive;letter-spacing:0;padding-block:6px}
 @property --turn{syntax:'<angle>';inherits:false;initial-value:0deg}
-.brand img{box-sizing:border-box;width:46px;height:46px;margin-right:11px;padding:3px;border-radius:50%;object-fit:cover;background:conic-gradient(from var(--turn),#ffb9ad,#cfc3ef,#b7e0c5,#bcdcf6,#ffb9ad);transition:--turn .9s var(--ease),scale .35s var(--ease)}
-.brand:is(:hover,:focus-visible) img{--turn:300deg;scale:1.06;transform:none}
+.brand{position:relative}
+.brand:before{content:'';position:absolute;left:0;bottom:8px;width:46px;height:46px;border-radius:50%;background:conic-gradient(from var(--turn),#ffb9ad,#cfc3ef,#b7e0c5,#bcdcf6,#ffb9ad);transition:--turn .9s var(--ease)}
+.brand img{position:relative;width:46px;height:58px;margin-right:11px;border-radius:0 0 23px 23px;object-fit:cover;transform-origin:50% 100%;transition:scale .4s var(--ease),rotate .4s var(--ease)}
+.brand:is(:hover,:focus-visible):before{--turn:300deg}
+.brand:is(:hover,:focus-visible) img{scale:1.1;rotate:-3deg;transform:none}
 .brand span:first-of-type{color:#ea7a68}
 .brand span+span{color:#58a67a;margin-left:.03em}
 .brand i{color:#9683d6;font-style:normal}
@@ -164,6 +167,10 @@ nav a:not(.button,.brand):hover,.text-link:hover,footer a:hover,.next:hover{colo
 /* Home: about */
 .bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:8%;padding-bottom:var(--gap)}
 .bio-copy p{max-width:36em;margin-top:16px;font-size:16px}
+.me{position:relative;width:132px;margin:0 0 26px;isolation:isolate}
+.me:before{content:'';position:absolute;inset:auto 0 0;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 40deg,#ffb9ad,#cfc3ef,#b7e0c5,#bcdcf6,#ffb9ad);z-index:-1}
+.me img{display:block;width:100%;height:auto;aspect-ratio:132/150;object-fit:cover;object-position:50% 0;border-radius:0 0 66px 66px}
+.me-note{position:absolute;left:112%;top:34%;width:max-content;rotate:-5deg;font:400 24px/1 Hand,cursive;color:#9683d6}
 .timeline{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .timeline li{width:76%;padding:22px 24px;border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--rose) 56%,#fff),color-mix(in srgb,var(--lav) 40%,#fff));color:var(--muted);font-size:14px;line-height:1.5}
 .timeline li:nth-child(2){margin-left:12%;background:linear-gradient(135deg,color-mix(in srgb,var(--lav) 56%,#fff),color-mix(in srgb,var(--mint) 44%,#fff))}
@@ -377,7 +384,8 @@ html .case.case .ask h2{margin:8px 0 0}
   .wrap{width:calc(100% - 40px)}
   nav{min-height:68px;gap:16px}
   .brand{font-size:29px}
-  .brand img{width:40px;height:40px;margin-right:9px}
+  .brand img{width:40px;height:51px;margin-right:9px;border-radius:0 0 20px 20px}
+  .brand:before{width:40px;height:40px}
   #top nav>a:not(.brand,.button){display:none}
   .tiles,.bring-grid,.elsewhere{grid-template-columns:minmax(0,1fr)}
   .timeline li{width:86%}
@@ -658,3 +666,92 @@ header{view-transition-name:site-header}
 @keyframes march{to{background-position:12px 0}}
 @keyframes glance{30%{translate:-4px 0}65%{translate:4px 0}}
 @keyframes jot{50%{translate:-3px 3px}}
+
+/* Case studies: one reading layout. Text sits in one left column, figures and cards use the full width. */
+main.case{--read:720px;--chapter:clamp(56px,6.4vw,92px)}
+main.case>:is(h2,h3,p,small,ul,ol),main.case .field-notes{max-width:var(--read);margin-inline:0}
+main.case>small{display:block;max-width:none;margin-top:var(--chapter);padding-top:28px;border-top:var(--rule);color:var(--muted)}
+main.case>h2{margin:10px 0 0}
+main.case :is(.project-story,.sm-intro,.essay,.system-study,:where(#screens) .phase,.shift,.kit,.dossier,.consent){display:block;margin:var(--chapter) 0 0;padding:28px 0 0;border-top:var(--rule)}
+main.case :is(.project-story,.sm-intro,.essay,.system-study,:where(#screens) .phase,.shift,.kit,.dossier,.consent)>:is(small,h2,h3,p,ul,ol,div:not([class]),a.text-link){max-width:var(--read)}
+main.case :is(.project-story,.sm-intro,.essay,.system-study,:where(#screens) .phase,.shift,.kit,.dossier,.consent,.brief,.design-evidence,.decision-title,.verdict) small{display:block;color:var(--muted)}
+html main.case :is(.project-story,.sm-intro,.essay,.system-study,:where(#screens) .phase,.shift,.kit,.dossier,.consent,.brief,.decision-title,.verdict) h2{margin:10px 0 0;max-width:var(--read);font:400 clamp(26px,2.5vw,32px)/1.25 var(--sans);font-stretch:normal;letter-spacing:-.03em;text-wrap:balance}
+html main.case :is(.project-story,.sm-intro,.essay,.system-study,:where(#screens) .phase,.field-notes) h3,html main.case>h3{margin:34px 0 0;font:500 22px/1.3 var(--sans);letter-spacing:-.015em}
+html main.case :is(.design-evidence,.decision-note,.decision-grid,.mobile-booking) h3{margin:10px 0 0;font:500 22px/1.3 var(--sans);letter-spacing:-.015em}
+main.case>p,main.case :is(.project-story,.sm-intro,.essay,.system-study,:where(#screens) .phase,.shift,.dossier,.consent,.field-notes,.design-evidence,.brief,.decision-title,.decision-grid,.verdict) p{margin:14px 0 0;font-size:16px;line-height:1.65;color:#3b3938}
+main.case :is(.project-story,.sm-intro,.essay) h2+p,main.case :is(.sm-intro,.essay)>div>p:first-child{margin-top:18px;font-size:16px;color:#3b3938}
+main.case :is(.project-story,.sm-intro,.essay,.system-study,.brief,.verdict) .text-link{display:inline-block;margin-top:20px;font-size:15px}
+main.case :is(.brief,.design-evidence){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start;gap:clamp(28px,5vw,72px);margin:var(--chapter) 0 0;padding:28px 0 0;border-top:var(--rule)}
+main.case .design-process .brief{margin-top:0}
+main.case .decision-title{margin:var(--chapter) 0 28px;max-width:var(--read)}
+main.case .verdict{margin:var(--chapter) 0 0}
+main.case .field-notes{margin-block:28px 0}
+main.case .field-notes p{margin:14px 0 0}
+main.case .field-notes[open]{padding-bottom:22px}
+main.case .snapshot+:is(.dossier,.shift){margin-top:clamp(44px,5vw,72px)}
+main.case figcaption,main.case .honest,main.case .ph-note{font-size:14px}
+@media(max-width:900px){main.case :is(.brief,.design-evidence){grid-template-columns:minmax(0,1fr);gap:26px}}
+
+/* Case studies: project details. The same sheet on every project. */
+.sheet-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0 28px;margin:28px 0 0}
+.sheet-facts div{padding:16px 0 18px;border-top:var(--line)}
+.sheet-facts dt{color:var(--muted)}
+.sheet-facts dd{margin:6px 0 0;font-size:15px;line-height:1.5}
+html main.case .dossier>.sheet-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;max-width:none;margin:34px 0 0;padding:0;list-style:none;counter-reset:step}
+@media(max-width:1100px){html main.case .dossier>.sheet-steps{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+.sheet-steps li{position:relative;padding:20px 20px 22px;border:var(--line);border-radius:12px;background:#fff;counter-increment:step;transition:translate .35s var(--ease),box-shadow .35s var(--ease)}
+.sheet-steps li:before{content:counter(step,decimal-leading-zero);display:grid;place-items:center;width:34px;height:34px;margin-bottom:16px;border-radius:50%;background:var(--c,var(--lav));font:500 11px var(--mono)}
+.sheet-steps li:nth-child(4n+2){--c:var(--mint)}.sheet-steps li:nth-child(4n+3){--c:var(--rose)}.sheet-steps li:nth-child(4n+4){--c:var(--sky)}
+.sheet-steps b{display:block;font-size:16px;font-weight:500;line-height:1.3}
+main.case .sheet-steps p{margin-top:8px;font-size:14px;line-height:1.55;color:var(--muted)}
+.sheet-steps li:hover{translate:0 -4px;box-shadow:0 18px 30px -22px #1e1e1e55}
+.sheet-note{margin-top:20px;padding-left:14px;border-left:2px solid var(--rose);font-size:14px;font-style:italic;color:var(--muted)}
+
+/* SalesMind: what the cookie banner changes. */
+.consent-demo{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3vw,40px);margin:30px 0 0;padding:clamp(18px,2.4vw,30px);border:var(--line);border-radius:12px;background:linear-gradient(135deg,#fff3f0,#f4f0fc 55%,#eef7f1)}
+.site-mock{position:relative;display:flex;flex-direction:column;min-height:320px;border:var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.site-mock>i{display:flex;gap:5px;padding:11px 12px;border-bottom:var(--rule)}
+.site-mock>i:before,.site-mock>i:after,.site-mock>i b{content:'';width:8px;height:8px;border-radius:50%;background:var(--rose)}
+.site-mock>i b{background:var(--butter)}.site-mock>i:after{background:var(--mint)}
+.site-mock .lines{display:grid;gap:10px;padding:22px 20px}
+.site-mock .lines span{height:9px;border-radius:9px;background:var(--panel)}
+.site-mock .lines span:first-child{width:58%;height:15px;background:#e6e1df}.site-mock .lines span:nth-child(3){width:82%}.site-mock .lines span:nth-child(4){width:44%}
+.banner{margin:auto 12px 12px;padding:14px;border:1px solid var(--ink);border-radius:12px;background:#fff;box-shadow:0 14px 26px -18px #1e1e1e80}
+main.case .banner p{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--ink)}
+.banner div{display:flex;flex-wrap:wrap;gap:8px}
+.banner button,.consent-reset{min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:100px;background:#fff;color:var(--ink);font:600 14px var(--sans);cursor:pointer;transition:background .2s,translate .2s}
+.banner button[data-consent=accept]{background:var(--rose)}
+.banner button:hover,.consent-reset:hover{background:#ededed}.banner button[data-consent=accept]:hover{background:var(--rose-deep)}
+.banner button:active{translate:0 1px}
+.banner button[aria-pressed=true]{background:var(--ink);color:#fff}
+.banner .wait{flex-basis:100%;min-height:44px;padding:0;border:0;background:none;text-align:left;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.banner .wait:hover{background:none;color:var(--clay)}
+.consent-out{display:flex;flex-direction:column;min-width:0}
+.consent-out h4{margin:6px 0 0;font:500 20px/1.3 var(--sans);letter-spacing:-.01em}
+.consent-out dl{display:grid;margin:14px 0 0}
+.consent-out dl div{display:grid;grid-template-columns:minmax(96px,.42fr) minmax(0,1fr);gap:12px;padding:11px 0;border-top:var(--line)}
+.consent-out dt{color:var(--muted);padding-top:3px}
+.consent-out dd{margin:0;font-size:15px;line-height:1.45}
+.consent-out dd b{font-weight:600}
+.consent-state{align-self:flex-start;padding:4px 10px;border-radius:4px;background:var(--panel);font:500 11px var(--mono);letter-spacing:.04em;text-transform:uppercase}
+[data-state=accept] .consent-state{background:var(--mint)}[data-state=decline] .consent-state,[data-state=ignore] .consent-state{background:var(--lav)}
+.consent-reset{align-self:flex-start;margin-top:16px}
+.consent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 0}
+.consent-grid article{padding:20px;border-radius:12px;background:color-mix(in srgb,var(--c) 34%,#fff)}
+.consent-grid h4{margin:10px 0 0;font:500 17px/1.3 var(--sans)}
+main.case .consent-grid p{margin-top:8px;font-size:14px;line-height:1.55}
+.limits{display:grid;gap:0;margin:22px 0 0;padding:0;list-style:none;max-width:var(--read)}
+.limits li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:12px 0;border-top:var(--line);font-size:15px;line-height:1.5}
+.limits li:before{content:'';width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--rose-deep)}
+@media(max-width:900px){.consent-demo,.consent-grid{grid-template-columns:minmax(0,1fr)}.site-mock{min-height:280px}}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.still) .dossier.in-view .sheet-steps li{animation:fade-up .7s var(--ease) backwards}
+  html:not(.still) .dossier.in-view .sheet-steps li:nth-child(2){animation-delay:.08s}html:not(.still) .dossier.in-view .sheet-steps li:nth-child(3){animation-delay:.16s}html:not(.still) .dossier.in-view .sheet-steps li:nth-child(4){animation-delay:.24s}html:not(.still) .dossier.in-view .sheet-steps li:nth-child(5){animation-delay:.32s}
+  html:not(.still) .consent-out.swap>*{animation:fade-up .45s var(--ease) backwards}
+  html:not(.still) .banner{animation:fade-up .6s var(--ease) backwards}
+}
+html main.case .role-map h3{font:500 22px/1.3 var(--sans);letter-spacing:-.015em}
+main.case .verdict p{max-width:var(--read)}
+html main.case .consent>h3{font:500 22px/1.3 var(--sans);letter-spacing:-.01em;margin:44px 0 14px}
+html main.case .consent>.consent-grid+h3{margin-top:52px}
+html main.case #screens>p{max-width:var(--read);font-size:16px}
