@@ -12,11 +12,79 @@ if (stage) {
 }
 
 const computer=document.querySelector('.art');
+const scene=document.querySelector('.scene');
+const still=()=>document.body.classList.contains('paused');
+// A few paper shapes fly out when the computer shows its heart.
+function celebrate(from){
+  const box=from.getBoundingClientRect();
+  const colours=['#ffb9ad','#b7e0c5','#cfc3ef','#f6e3a6','#bcdcf6'];
+  for(let i=0;i<16;i++){
+    const bit=document.createElement('i');
+    bit.className='bit';
+    bit.style.cssText=`left:${box.left+box.width/2}px;top:${box.top+box.height*.42}px;background:${colours[i%5]};border-radius:${i%3?'50%':'3px'}`;
+    document.body.append(bit);
+    const angle=Math.PI*2*i/16+Math.random()*.4, reach=110+Math.random()*130;
+    bit.animate([
+      {transform:'translate(-50%,-50%) scale(.3)',opacity:1},
+      {transform:`translate(calc(-50% + ${Math.cos(angle)*reach}px),calc(-50% + ${Math.sin(angle)*reach-40}px)) rotate(${Math.random()*360}deg)`,opacity:1,offset:.7},
+      {transform:`translate(calc(-50% + ${Math.cos(angle)*reach*1.1}px),calc(-50% + ${Math.sin(angle)*reach+50}px)) rotate(${Math.random()*540}deg)`,opacity:0}
+    ],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>bit.remove();
+  }
+}
 if(computer)computer.onclick=()=>{
   const showHeart=computer.getAttribute('aria-pressed')!=='true';
   computer.setAttribute('aria-pressed',showHeart);
   computer.setAttribute('aria-label',showHeart?'Bring back the smile':'Show a pixel heart on the computer');
+  scene?.classList.add('played');
+  if(showHeart&&!still())celebrate(computer);
 };
+if(scene){
+  // The cards are stickers. A mouse or pen can move them around the computer.
+  for(const card of scene.querySelectorAll('.note-card')){
+    let start;
+    card.onpointerdown=event=>{
+      if(event.pointerType==='touch'||event.button)return;
+      card.setPointerCapture(event.pointerId);
+      start=[event.clientX-(parseFloat(card.style.getPropertyValue('--tx'))||0),event.clientY-(parseFloat(card.style.getPropertyValue('--ty'))||0)];
+      card.classList.add('held');
+      scene.classList.add('played');
+    };
+    card.onpointermove=event=>{
+      if(!start)return;
+      card.style.setProperty('--tx',event.clientX-start[0]+'px');
+      card.style.setProperty('--ty',event.clientY-start[1]+'px');
+    };
+    card.onpointerup=card.onpointercancel=()=>{start=null;card.classList.remove('held')};
+  }
+  // Each highlighted word in the headline points at its card.
+  for(const word of document.querySelectorAll('.hl')){
+    const card=scene.querySelector('.'+word.dataset.card);
+    word.onpointerenter=()=>card.classList.add('lit');
+    word.onpointerleave=()=>card.classList.remove('lit');
+  }
+}
+// Project artwork leans toward the pointer.
+for(const panel of document.querySelectorAll('.feature-art,.tile-art')){
+  panel.onpointermove=event=>{
+    if(event.pointerType!=='mouse'||still())return;
+    const box=panel.getBoundingClientRect();
+    panel.style.setProperty('--ax',((event.clientX-box.left)/box.width-.5).toFixed(3));
+    panel.style.setProperty('--ay',((event.clientY-box.top)/box.height-.5).toFixed(3));
+  };
+  panel.onpointerleave=()=>{panel.style.removeProperty('--ax');panel.style.removeProperty('--ay')};
+}
+// Copying is quicker than opening a mail app.
+const mail=document.querySelector('.foot-cta a[href^="mailto:"]');
+if(mail&&navigator.clipboard){
+  mail.insertAdjacentHTML('afterend','<button class="button plain copy-email" type="button">Copy email</button>');
+  const copy=mail.nextElementSibling;
+  copy.onclick=async()=>{
+    await navigator.clipboard.writeText(mail.href.slice(7));
+    copy.textContent='Copied';
+    copy.dataset.done='';
+    setTimeout(()=>{copy.textContent='Copy email';delete copy.dataset.done},1800);
+  };
+}
 
 // Drag, tap or use the arrow keys to compare two versions of a screen.
 const slides=[...document.querySelectorAll('.slide')];
@@ -61,12 +129,9 @@ if(study){
   next.id ||= 'next-case';
   study.querySelector('[data-journey]')?.insertAdjacentHTML('afterbegin',
     `<a class="skip-board" href="#${next.id}">Skip interactive screens ↓</a>`);
-  const covers={
-    'salesmind':'site-home','onboarding':'setup-light-3','snowflake':'work-snow',
-    'au-quest':'work-quest','toway':'work-tow','kelapa':'work-kelapa'
-  };
+  const tints={salesmind:'lav',onboarding:'rose',snowflake:'sky','au-quest':'lav',toway:'butter',kelapa:'mint'};
   const slug=next.getAttribute('href').split('.')[0];
-  next.insertAdjacentHTML('beforeend',`<img src="screens/${covers[slug]}.webp" loading="lazy" alt="">`);
+  next.insertAdjacentHTML('beforeend',`<span class="next-art ${tints[slug]}"><img src="art/${slug}.svg" width="620" height="400" loading="lazy" alt=""></span>`);
   const title=study.querySelector('h1').textContent.replace(/\.$/,'');
   const front=study.querySelector('.case-front');
   if(front){
@@ -95,7 +160,7 @@ if(study){
         tabs.children[i].setAttribute('aria-pressed',i===to);
       });
     };
-    const stop=()=>clearInterval(turns);
+    const stop=()=>{clearInterval(turns);plates.parentElement.classList.add('played')};
     links.forEach((link,i)=>{
       tabs.insertAdjacentHTML('beforeend',`<button type="button" aria-label="${link.dataset.label}"><i>0${i+1}</i><span>${link.dataset.label}</span></button>`);
       tabs.lastChild.onclick=()=>{stop();show(i)};
@@ -108,6 +173,15 @@ if(study){
     });
     plates.classList.add('deck');
     plates.after(tabs);
+    tabs.insertAdjacentHTML('afterend','<p class="hint deck-hint" aria-hidden="true"><svg viewBox="0 0 60 60"><path d="M50 56C22 52 10 34 16 8M6 20 16 6l12 12"/></svg><span>tap a phone</span></p>');
+    // The phones shift a little with the pointer.
+    plates.onpointermove=event=>{
+      if(event.pointerType!=='mouse'||document.body.classList.contains('paused'))return;
+      const box=plates.getBoundingClientRect();
+      plates.style.setProperty('--px',((event.clientX-box.left)/box.width-.5).toFixed(3));
+      plates.style.setProperty('--py',((event.clientY-box.top)/box.height-.5).toFixed(3));
+    };
+    plates.onpointerleave=()=>{plates.style.removeProperty('--px');plates.style.removeProperty('--py')};
     show(0);
     turns=setInterval(()=>{
       if(document.body.classList.contains('paused')||plates.parentElement.matches(':hover,:focus-within'))return;
@@ -177,8 +251,7 @@ ring.className = 'pointer-ring';
 ring.setAttribute('aria-hidden', 'true');
 document.body.append(ring);
 function resetPointer() {
-  art?.style.removeProperty('--dx');
-  art?.style.removeProperty('--dy');
+  for(const el of [art,scene]) el?.style.removeProperty('--dx'),el?.style.removeProperty('--dy');
   ring.classList.remove('tracking');
 }
 function clearGlow() {
@@ -209,8 +282,8 @@ window.addEventListener('pointermove', event => {
   for (const surface of glow) surface.style.setProperty('--mx',x+'px'),surface.style.setProperty('--my',y+'px');
   ring.classList.toggle('tracking',!event.target.closest('.device,.capture,.setup-grid,.tracking-demo'));
   ring.classList.toggle('over', !!event.target.closest('a,button'));
-  art?.style.setProperty('--dx', x / innerWidth - .5);
-  art?.style.setProperty('--dy', y / innerHeight - .5);
+  ring.classList.toggle('view', !!event.target.closest('.feature-art,.tile-art,.next-art'));
+  for(const el of [art,scene]) el?.style.setProperty('--dx', x / innerWidth - .5),el?.style.setProperty('--dy', y / innerHeight - .5);
 });
 document.documentElement.addEventListener('pointerleave', resetPointer);
 window.addEventListener('blur', resetPointer);

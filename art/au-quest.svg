@@ -4,9 +4,9 @@
 <path d="M164 112h230V66a18 18 0 0 0-18-18H182a18 18 0 0 0-18 18Z" fill="#cfc3ef"/>
 <path d="M188 82h96" stroke-width="8"/><circle cx="364" cy="80" r="12" fill="#fff"/>
 <circle cx="204" cy="150" r="15" fill="#b7e0c5"/><text x="204" y="155" text-anchor="middle" font-size="14" fill="#1e1e1e" stroke="none">A</text><path d="M234 144h96" stroke="#1e1e1e" stroke-width="7"/><path d="M234 158h68" stroke="#ebe6e6" stroke-width="7"/><circle cx="204" cy="194" r="15" fill="#bcdcf6"/><text x="204" y="199" text-anchor="middle" font-size="14" fill="#1e1e1e" stroke="none">B</text><path d="M234 188h78" stroke="#1e1e1e" stroke-width="7"/><path d="M234 202h50" stroke="#ebe6e6" stroke-width="7"/><circle cx="204" cy="238" r="15" fill="#f6e3a6"/><text x="204" y="243" text-anchor="middle" font-size="14" fill="#1e1e1e" stroke="none">W</text><path d="M234 232h54" stroke="#1e1e1e" stroke-width="7"/><path d="M234 246h26" stroke="#ebe6e6" stroke-width="7"/><circle cx="204" cy="282" r="15" fill="#ffb9ad"/><text x="204" y="287" text-anchor="middle" font-size="14" fill="#1e1e1e" stroke="none">F</text><path d="M234 276h66" stroke="#1e1e1e" stroke-width="7"/><path d="M234 290h38" stroke="#ebe6e6" stroke-width="7"/></g>
-<g transform="translate(486 128)"><path d="M-52-14-28-48h56l24 34L0 58Z" fill="#cfc3ef"/><path d="M-52-14h104M-28-48-12-14 0 58 12-14 28-48M-12-14 0-48 12-14"/></g>
-<g transform="translate(456 296)"><rect x="-96" y="-17" width="192" height="34" rx="17" fill="#fff"/><rect x="-90" y="-11" width="118" height="22" rx="11" fill="#b7e0c5" stroke-width="2"/>
+<g class="m bob"><g transform="translate(486 128)"><path d="M-52-14-28-48h56l24 34L0 58Z" fill="#cfc3ef"/><path d="M-52-14h104M-28-48-12-14 0 58 12-14 28-48M-12-14 0-48 12-14"/></g></g>
+<g transform="translate(456 296)"><rect x="-96" y="-17" width="192" height="34" rx="17" fill="#fff"/><rect class="m fill" x="-90" y="-11" width="118" height="22" rx="11" fill="#b7e0c5" stroke-width="2"/>
 <text x="62" y="5" text-anchor="middle" font-size="13" fill="#1e1e1e" stroke="none">XP</text></g>
-<g transform="translate(88 282)"><circle r="40" fill="#f6e3a6"/><path d="M0-20l6 13 14 2-10.500 9.500 3 14L0 11.500-12.500 18.500l3-14L-20-5l14-2z" fill="#fff"/></g>
-<path d="M92 88v28M78 102h28M548 214v20M538 224h20" stroke-width="2"/>
+<g class="m flip"><g transform="translate(88 282)"><circle r="40" fill="#f6e3a6"/><path d="M0-20l6 13 14 2-10.500 9.500 3 14L0 11.500-12.500 18.500l3-14L-20-5l14-2z" fill="#fff"/></g></g>
+<path class="m twinkle" d="M92 88v28M78 102h28" stroke-width="2"/><path class="m twinkle late" d="M548 214v20M538 224h20" stroke-width="2"/>
 </svg>

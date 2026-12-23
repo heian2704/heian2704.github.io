@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" role="img" aria-label="A coconut-shell lamp and bowl beside a receipt with a 5% pledge" fill="none" stroke="#1e1e1e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" font-family="DM Mono,ui-monospace,Menlo,monospace" font-weight="500">
-<circle cx="214" cy="170" r="118" fill="#f6e3a6" stroke="none" opacity=".6"/>
-<path d="M214 20v70"/>
+<circle class="m halo" cx="214" cy="170" r="118" fill="#f6e3a6" stroke="none" opacity=".6"/>
+<g class="m swing"><path d="M214 20v70"/>
 <path d="M134 172a80 80 0 0 1 160 0Z" fill="#c9a184"/>
 <path d="M150 140q64-34 128 0M140 158q74-26 148 0" stroke-width="1.800"/>
 <path d="M190 172a24 24 0 0 0 48 0Z" fill="#fff6ea"/>
-<path d="M214 210v22M170 200l-12 18M258 200l12 18" stroke-width="2"/>
+<path class="m glow" d="M214 210v22M170 200l-12 18M258 200l12 18" stroke-width="2"/></g>
 <path d="M70 300a96 44 0 0 0 192 0Z" fill="#c9a184"/>
 <ellipse cx="166" cy="300" rx="96" ry="22" fill="#fff6ea"/>
 <path d="M112 344h108" stroke-width="3"/>
-<g transform="translate(408 98) rotate(6)"><g stroke="none" fill="#1e1e1e" opacity=".1" transform="translate(7 9)"><path d="M0 0h112v150l-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10Z"/></g><g fill="#fff"><path d="M0 0h112v150l-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10Z"/></g>
+<g class="m drift"><g transform="translate(408 98) rotate(6)"><g stroke="none" fill="#1e1e1e" opacity=".1" transform="translate(7 9)"><path d="M0 0h112v150l-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10Z"/></g><g fill="#fff"><path d="M0 0h112v150l-14-10-14 10-14-10-14 10-14-10-14 10-14-10-14 10Z"/></g>
 <path d="M18 28h52" stroke="#1e1e1e" stroke-width="7"/><path d="M18 52h76" stroke="#ebe6e6" stroke-width="7"/><path d="M18 68h60" stroke="#ebe6e6" stroke-width="7"/>
 <path d="M18 92h76" stroke="#ebe6e6"/>
-<circle cx="78" cy="118" r="21" fill="#b7e0c5"/><text x="78" y="123" text-anchor="middle" font-size="14" fill="#1e1e1e" stroke="none">5%</text>
-<path d="M18 112h30" stroke="#1e1e1e" stroke-width="7"/><path d="M18 126h22" stroke="#ebe6e6" stroke-width="7"/></g>
-<g transform="translate(326 318)"><path d="M0 0c-10-50 20-84 66-92-2 50-22 82-66 92Z" fill="#b7e0c5"/><path d="M0 0c16-36 36-60 60-84"/></g>
-<path d="M560 60v24M548 72h24" stroke-width="2"/>
+<g class="m pop"><circle cx="78" cy="118" r="21" fill="#b7e0c5"/><text x="78" y="123" text-anchor="middle" font-size="14" fill="#1e1e1e" stroke="none">5%</text></g>
+<path d="M18 112h30" stroke="#1e1e1e" stroke-width="7"/><path d="M18 126h22" stroke="#ebe6e6" stroke-width="7"/></g></g>
+<g class="m sway"><g transform="translate(326 318)"><path d="M0 0c-10-50 20-84 66-92-2 50-22 82-66 92Z" fill="#b7e0c5"/><path d="M0 0c16-36 36-60 60-84"/></g></g>
+<path class="m twinkle" d="M560 60v24M548 72h24" stroke-width="2"/>
 </svg>
